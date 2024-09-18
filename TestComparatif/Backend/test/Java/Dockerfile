@@ -1,5 +1,5 @@
 # Utilise une image de base avec OpenJDK
-FROM openjdk:17
+FROM openjdk:24-slim-bullseye
 
 # Installer des utilitaires nécessaires comme curl, git
 RUN apt-get update && apt-get install -y \
