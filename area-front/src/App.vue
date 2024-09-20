@@ -1,19 +1,19 @@
 <template>
   <v-app>
     <v-main>
-      <HelloWorld/>
+      <Login/>
     </v-main>
   </v-app>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import Login from './components/login/loginpage.vue'
 
 export default {
   name: 'App',
 
   components: {
-    HelloWorld,
+    Login,
   },
 
   data: () => ({
