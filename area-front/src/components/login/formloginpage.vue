@@ -1,31 +1,35 @@
 <template>
-    <v-card>
-      <h1 class="display-1 text-center">AREA CONNECT</h1>
-      <v-card-title class="text-h5 text-center justify-center">Login</v-card-title>
-      <v-card-text>
-        <v-text-field v-model="email" label="Email" outlined required></v-text-field>
-        <v-text-field v-model="password" label="Password" type="password" outlined required></v-text-field>
+  <div>
+    <v-img class="mx-auto my-6" max-width="228" src="../../assets/logo areaconnect.png"></v-img>
+    <v-card class="mx-auto pa-12 pb-8" elevation="8" max-width="448" rounded="lg">
+      <div class="text-subtitle-1 text-medium-emphasis">Account</div>
+      <v-text-field density="compact" placeholder="Email address" prepend-inner-icon="mdi-email-outline"
+        variant="outlined"> </v-text-field>
+      <div class="text-subtitle-1 text-medium-emphasis d-flex align-center justify-space-between">Password</div>
+      <v-text-field :type="visible ? 'text' : 'password'" density="compact" 
+      placeholder="Enter your password" prepend-inner-icon="mdi-lock-outline"  
+      variant="outlined"></v-text-field>
+      <v-btn class="mb-8" color="blue" size="large" variant="tonal" block @click="handleLogin"> Log In </v-btn>
+      <v-card-text class="text-center">
+        <a class="text-blue text-decoration-none" href="#" rel="noopener noreferrer" target="_blank"> Sign up now
+          <v-icon icon="mdi-chevron-right"></v-icon> </a>
       </v-card-text>
-      <v-card-actions class="justify-center">
-        <v-btn color="primary" @click="handleLogin">Login</v-btn>
-      </v-card-actions>
     </v-card>
-  </template>
-  
-  <script>
-  export default {
-    name: 'LoginForm',
-    data() {
-      return {
-        email: '',
-        password: '',
-      };
+  </div>
+</template>
+<script> 
+export default {
+  name: 'LoginForm',
+  data() {
+    return {
+      email: '',
+      password: '',
+    };
+  },
+  methods: {
+    handleLogin() {
+      this.$emit('login', { email: this.email, password: this.password });
     },
-    methods: {
-      handleLogin() {
-        this.$emit('login', { email: this.email, password: this.password });
-      },
-    },
-  }
-  </script>
-  
+  },
+}
+</script>

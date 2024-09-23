@@ -6,7 +6,7 @@
   
   <style scoped>
   .background {
-    background-color: #3f259b;
+    background-color: #ffffff;
     min-height: 100vh;
   }
   </style>
