@@ -1,23 +1,11 @@
 <template>
   <v-app>
-    <v-main>
-      <Login/>
-    </v-main>
+    <router-view />
   </v-app>
 </template>
 
 <script>
-import Login from './components/login/loginpage.vue'
-
 export default {
   name: 'App',
-
-  components: {
-    Login,
-  },
-
-  data: () => ({
-    //
-  }),
 }
 </script>
