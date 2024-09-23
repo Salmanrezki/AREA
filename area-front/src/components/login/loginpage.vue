@@ -19,15 +19,9 @@ export default {
     LoginForm,
   },
   methods: {
-    handleLogin(credentials) {
-      alert(`Email: ${credentials.email}, Password: ${credentials.password}`);
+    handleLogin() {
+      this.$router.push('/dashboard');
     },
   },
 }
 </script>
-
-<style scoped>
-.fill-height {
-  min-height: 100vh;
-}
-</style>
