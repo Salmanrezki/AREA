@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-img class="mx-auto my-6" max-width="228" src="../../assets/logo_area_connect.png"></v-img>
+    <v-img class="mx-auto my-6" max-width="228" :src="logo" alt="Logo Area Connect"></v-img>
     <v-card class="mx-auto pa-12 pb-8" elevation="8" max-width="448" rounded="lg">
     <div class="text-subtitle-1 text-medium-emphasis">Account</div>
       <v-text-field density="compact" placeholder="Email address" prepend-inner-icon="mdi-email-outline"
@@ -17,11 +17,14 @@
     </v-card>
   </div>
 </template>
-<script> 
+
+<script>
+import logo from '../../assets/areaconnectlogo.png';
 export default {
   name: 'LoginForm',
   data() {
     return {
+      logo,
       email: '',
       password: '',
     };

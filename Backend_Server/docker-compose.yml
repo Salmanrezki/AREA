@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    container_name: area
+    build:
+      context: ./
+    ports:
+      - '4242:4242'
+    environment:
+      - DATABASE_HOST=db_area
+      - DATABASE_USER=sammy
+      - DATABASE_PASSWORD=password
+      - DATABASE_NAME=AREA_DB
+      - DATABASE_PORT=3306
+    restart: unless-stopped
+    depends_on:
+      - db
+
+  db:
+    hostname: db_area
+    image: mysql:5.7
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: AREA_DB
+      MYSQL_USER: sammy
+      MYSQL_PASSWORD: password
+    ports:
+      - '3307:3306'
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./DB/dump.sql:/docker-entrypoint-initdb.d/dump.sql
+
+volumes:
+  db_data:
