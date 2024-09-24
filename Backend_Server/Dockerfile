@@ -12,6 +12,8 @@ RUN npm install
 RUN npm install googleapis
 RUN npm install express open
 RUN npm install mysql2
+RUN npm install jsonwebtoken
+RUN npm install dotenv
 
 # Copier tout le reste du code source
 COPY . .
