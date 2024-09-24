@@ -13,7 +13,9 @@ show_help() {
     echo -e "${GREEN}Options :${NC}"
     echo -e "  -h, --help          Affiche ce message d'aide"
     echo -e "  -s, --start         Démarre le serveur"
-    echo -e "  -r, --reset         Réinitialise le serveur (pour recreer les DB)"
+    echo -e "  -r, --reset         Réinitialise le serveur (pour recreer la DB)"
+    echo -e "  -b, --build         Build le docker"
+    echo -e "  -rb, --reset-build  Réinitialise le serveur et build le docker"
 }
 
 # Fonction pour run le docker
@@ -23,14 +25,19 @@ start() {
 
 # Fonction pour installer les dépendances
 reset () {
-    sudo docker-compose down
-    sudo docker volume rm backend_server_db_data
-    sudo docker-compose up --build
+    docker-compose down
+    docker volume rm backend_server_db_data
+    docker-compose up --build
 }
 
 # Fonction pour build le docker
 build() {
     sudo docker-compose up --build
+}
+
+resetbuilde() {
+    docker-compose down
+    docker-compose up --build
 }
 
 # Vérifie les options
@@ -49,6 +56,10 @@ case "$1" in
         ;;
     -b|--build)
         build
+        exit 0
+        ;;
+    -rb|--reset-build)
+        resetbuilde
         exit 0
         ;;
 esac

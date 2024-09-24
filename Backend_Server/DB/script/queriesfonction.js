@@ -1,0 +1,53 @@
+/*
+** EPITECH PROJECT, 2024
+** B-DEV-500-LIL-5-1-area-salman.rezki
+** File description:
+** queriesfonction
+*/
+
+const queries = require('./queries');
+const { query } = require('./database');
+
+/**
+ * Verifie si l'utilisateur existe dans la base de donnée en comparant l'email et le mot de passe.
+ * @param {Object} user - Les informations de l'utilisateur à verifier: email et mot de passe
+ */
+const loginUser = async user => {
+    const loginanswer = await query(queries.login, [user.email, user.password]);
+
+    if (loginanswer.length === 0) {
+        return { error: 'Utilisateur non existant' };
+    }
+    return {};
+};
+
+/**
+ * Insère un nouvel utilisateur dans la base de données.
+ * @param {Object} user - Les informations de l'utilisateur à enregistrer: nom, prénom, email et mot de passe.
+ */
+const registerUser = async user => {
+    // Vérifier si l'utilisateur existe déjà
+    const userExists = await query(queries.registerCheck, [user.email]);
+    if (userExists.length > 0) {
+        return { error: 'Cet utilisateur existe déjà.' };
+    }
+    await query(queries.register, [user.name, user.email, user.password]);
+    return {};
+};
+
+/**
+ * Réccupère les informations de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const getProfile = async user => {
+    const profile = await query(queries.getProfile, [user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+};
+
+module.exports = {
+    loginUser,
+    registerUser,
+    getProfile
+};
