@@ -1,5 +1,5 @@
 /**
- * Requêtes SQL pour la gestion des tokens.
+ * Requêtes SQL pour la base de donnée mysql.
  */
 const queries = {
     insertToken: 'INSERT INTO tokens (app_type, token) VALUES (?, ?)',
