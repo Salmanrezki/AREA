@@ -3,7 +3,14 @@
 # Couleurs
 RED='\033[0;31m'
 GREEN='\033[0;32m'
-NC='\033[0m' # Réinitialisation de la couleur
+NC='\033[0m'
+
+BASE_URL="http://localhost:4242"
+TOKEN="token"
+NAME="John"
+SURNAME="Doe"
+EMAIL="johndoe@example.com"
+PASSWORD="123456"
 
 # Fonction pour afficher l'aide
 show_help() {
@@ -40,6 +47,52 @@ resetbuilde() {
     docker-compose up --build
 }
 
+register() {
+    echo "=== Inscription de l'utilisateur ==="
+    RESPONSE=$(curl -H "Authorization: Bearer $TOKEN" \
+                    "$BASE_URL/register?name=$NAME&surname=$SURNAME&email=$EMAIL&password=$PASSWORD" \
+                    -s)
+
+    echo "Réponse de l'inscription :"
+    echo "$RESPONSE"
+}
+
+login() {
+    echo "=== Connexion de l'utilisateur ==="
+    RESPONSE=$(curl -H "Authorization: Bearer $TOKEN" \
+                    "$BASE_URL/login?email=$EMAIL&password=$PASSWORD" \
+                    -s)
+
+    echo "Réponse de la connexion :"
+    echo "$RESPONSE"
+
+    # Extraction du token de connexion depuis la réponse JSON
+    LOGIN_TOKEN=$(echo "$RESPONSE" | grep -o '"token":"[^"]*' | cut -d'"' -f4)
+
+    if [ -n "$LOGIN_TOKEN" ]; then
+        echo "Connexion réussie. Token : $LOGIN_TOKEN"
+    else
+        echo "Erreur lors de la connexion"
+        exit 1
+    fi
+}
+
+test_user_access() {
+    echo "=== Test d'accès à /user ==="
+    RESPONSE=$(curl -H "Authorization: Bearer $LOGIN_TOKEN" \
+                    "$BASE_URL/user" \
+                    -s)
+
+    echo "Réponse du test /user :"
+    echo "$RESPONSE"
+}
+
+test() {
+    register
+    login
+    test_user_access
+}
+
 # Vérifie les options
 case "$1" in
     -h|--help)
@@ -60,6 +113,10 @@ case "$1" in
         ;;
     -rb|--reset-build)
         resetbuilde
+        exit 0
+        ;;
+    -t|--test)
+        test
         exit 0
         ;;
 esac
