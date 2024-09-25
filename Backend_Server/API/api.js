@@ -23,6 +23,11 @@ routes.forEach(route => app.use('/', route));
 
 /**
  * Démarre l'API sur le port spécifié.
+ * @function startApi
+ * @returns {void}
+ * @example
+ * // Démarrer l'API sur le port 3000
+ * startApi();
  */
 function startApi() {
     app.listen(API_PORT, async () => {
