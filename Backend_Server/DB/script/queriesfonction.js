@@ -7,18 +7,23 @@
 
 const queries = require('./queries');
 const { query } = require('./database');
+const bcrypt = require('bcrypt');
 
 /**
  * Verifie si l'utilisateur existe dans la base de donnée en comparant l'email et le mot de passe.
  * @param {Object} user - Les informations de l'utilisateur à verifier: email et mot de passe
  */
 const loginUser = async user => {
-    const loginanswer = await query(queries.login, [user.email, user.password]);
-
-    if (loginanswer.length === 0) {
+    const loginQuery = await query(queries.getProfile, [user.email]);
+    if (loginQuery.length === 0) {
         return { error: 'Utilisateur non existant' };
     }
-    return {};
+    const storedUser = loginQuery[0];
+    const isPasswordValid = await bcrypt.compare(user.password, storedUser.password);
+    if (!isPasswordValid) {
+        return { error: 'Mot de passe incorrect' };
+    }
+    return { id: storedUser.id, email: storedUser.email };
 };
 
 /**

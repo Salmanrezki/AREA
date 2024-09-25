@@ -6,7 +6,7 @@ GREEN='\033[0;32m'
 NC='\033[0m'
 
 BASE_URL="http://localhost:4242"
-TOKEN="0c07640786c368ba073b6e8a1a2a74f8969de0d44fc83241ec2da1a388efbdcc"
+TOKEN="token"
 NAME="John"
 SURNAME="Doe"
 EMAIL="johndoe@example.com"

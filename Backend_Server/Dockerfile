@@ -15,6 +15,7 @@ RUN npm install mysql2
 RUN npm install jsonwebtoken
 RUN npm install dotenv
 RUN npm install cors
+RUN npm install bcrypt
 
 # Copier tout le reste du code source
 COPY . .

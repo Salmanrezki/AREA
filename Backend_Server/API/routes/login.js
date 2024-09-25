@@ -32,7 +32,6 @@ async function loginUserHandler(req, res) {
         email: req.query.email,
         password: req.query.password
     };
-
     if (!user.email || !user.password) {
         return res.status(400).json({ message: 'Veuillez fournir toutes les informations nécessaires.' });
     }
@@ -54,6 +53,6 @@ async function loginUserHandler(req, res) {
     }
 }
 
-router.get('/login', verifyToken, loginUserHandler);
+router.post('/login', verifyToken, loginUserHandler);
 
 module.exports = router;
