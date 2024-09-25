@@ -16,6 +16,7 @@ const routes = [
     './routes/login',
     './routes/register',
     './routes/user',
+    './routes/eraseAccount',
 ].map(require);
 
 routes.forEach(route => app.use('/', route));
