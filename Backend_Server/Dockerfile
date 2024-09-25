@@ -1,5 +1,5 @@
 # Utiliser une image Node.js officielle comme image de base
-FROM node:16
+FROM node:latest
 
 # Définir le répertoire de travail
 WORKDIR /usr/src/app
@@ -14,6 +14,7 @@ RUN npm install express open
 RUN npm install mysql2
 RUN npm install jsonwebtoken
 RUN npm install dotenv
+RUN npm install cors
 
 # Copier tout le reste du code source
 COPY . .
