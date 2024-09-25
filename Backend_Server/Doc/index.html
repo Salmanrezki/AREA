@@ -2,35 +2,47 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>JSDoc: Home</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Home - Documentation</title>
 
-    <script src="scripts/prettify/prettify.js"> </script>
-    <script src="scripts/prettify/lang-css.js"> </script>
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
     <!--[if lt IE 9]>
       <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
+    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
     <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
 </head>
-
 <body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav>
+    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading"><a href="global.html">Globals</a></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#closeConnection">closeConnection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccount">eraseAccount</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#generateToken">generateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getProfile">getProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getToken">getToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getUserProfile">getUserProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleTokens">handleTokens</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#insertToken">insertToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUser">loginUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUserHandler">loginUserHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#queries">queries</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerNewUser">registerNewUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerUser">registerUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startApi">startApi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyToken">verifyToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyUserToken">verifyUserToken</a></span></li>
+</nav>
 
 <div id="main">
 
-    <h1 class="page-title">Backend Server</h1>
+  <h1 class="page-title">Backend Server</h1>
 
-    <p>C'est le serveur backend de l'application AREA, développé en JavaScript et utilisant une base de données MySQL. Il est conteneurisé à l'aide de Docker et orchestré avec Docker Compose pour une gestion simplifiée.</p>
+  <p>C'est le serveur backend de l'application AREA, développé en JavaScript et utilisant une base de données MySQL. Il est conteneurisé à l'aide de Docker et orchestré avec Docker Compose pour une gestion simplifiée.</p>
 
-    <h2>Prérequis</h2>
-    <p>Avant de commencer, assurez-vous d'avoir installé <strong>Docker</strong> et <strong>Docker Compose</strong> sur votre machine. Vous pouvez trouver les instructions d'installation en suivant les liens ci-dessous :</p>
-    <ul>
-        <li><a href="https://docs.docker.com/get-docker/">Installer Docker</a></li>
-        <li><a href="https://docs.docker.com/compose/install/">Installer Docker Compose</a></li>
-    </ul>
+  <h2>Prérequis</h2>
+  <p>Avant de commencer, assurez-vous d'avoir installé <strong>Docker</strong> et <strong>Docker Compose</strong> sur votre machine. Vous pouvez trouver les instructions d'installation en suivant les liens ci-dessous :</p>
+  <ul>
+      <li><a href="https://docs.docker.com/get-docker/">Installer Docker</a></li>
+      <li><a href="https://docs.docker.com/compose/install/">Installer Docker Compose</a></li>
+  </ul>
 
-    <h2>Fichier <code>.env</code></h2>
-    <p>Un fichier <code>.env</code> doit être présent à la racine de votre projet. Ce fichier contient des informations de configuration sensibles et doit être configuré comme suit :</p>
-    <pre><code>
+  <h2>Fichier <code>.env</code></h2>
+  <p>Un fichier <code>.env</code> doit être présent à la racine de votre projet. Ce fichier contient des informations de configuration sensibles et doit être configuré comme suit :</p>
+  <pre><code>
 SECRET_KEY=1234567
 API_PORT=4242
 JWT_EXPIRATION=1h
@@ -44,58 +56,61 @@ MYSQL_ROOT_PASSWORD=password
 MYSQL_DATABASE=AREA_DB
 MYSQL_USER=sammy
 MYSQL_PASSWORD=password
-    </code></pre>
-    <p>Assurez-vous de ne pas partager ce fichier publiquement, car il contient des informations sensibles.</p>
+  </code></pre>
+  <p>Assurez-vous de ne pas partager ce fichier publiquement, car il contient des informations sensibles.</p>
 
-    <h2>Démarrage du Serveur</h2>
-    <p>Pour exécuter le programme, il vous suffit d'exécuter le script <code>docker.sh</code> avec les options appropriées. Utilisez la commande suivante :</p>
-    <pre><code>./docker.sh -rb</code></pre>
+  <h2>Démarrage du Serveur</h2>
+  <p>Pour exécuter le programme, il vous suffit d'exécuter le script <code>docker.sh</code> avec les options appropriées. Utilisez la commande suivante :</p>
+  <pre><code>./docker.sh -rb</code></pre>
 
-    <h2>Options du script <code>docker.sh</code></h2>
-    <pre><code>
+  <h2>Options du script <code>docker.sh</code></h2>
+  <pre><code>
 -r: Réinitialise le serveur (pour recréer la DB).
 -b: Build le docker.
 -h: Pour en savoir plus
-    </code></pre>
+  </code></pre>
 
-    <h2>Fonctionnement du Login/Register</h2>
-    <p>Exemple ici avec l'utilisation de <code>curl</code></p>
+  <h2>Fonctionnement du Login/Register</h2>
+  <p>Exemple ici avec l'utilisation de <code>curl</code></p>
 
-    <h3>Inscription</h3>
-    <p>Pour s'inscrire et créer un compte, vous pouvez utiliser <code>curl</code> avec la commande suivante :</p>
-    <pre><code>
+  <h3>Inscription</h3>
+  <p>Pour s'inscrire et créer un compte, vous pouvez utiliser <code>curl</code> avec la commande suivante :</p>
+  <pre><code>
 curl -H "Authorization: Bearer &lt;token si mobile/web (fournis dans la DB et affiché au démarrage du serveur)&gt;" \
-     "http://localhost:4242/register?name=John&amp;surname=Doe&amp;email=johndoe@example.com&amp;password=123456"
-    </code></pre>
+   "http://localhost:4242/register?name=John&amp;surname=Doe&amp;email=johndoe@example.com&amp;password=123456"
+  </code></pre>
 
-    <h3>Connexion</h3>
-    <p>Après avoir créé un compte, vous pouvez vous connecter avec la commande suivante :</p>
-    <pre><code>
+  <h3>Connexion</h3>
+  <p>Après avoir créé un compte, vous pouvez vous connecter avec la commande suivante :</p>
+  <pre><code>
 curl -H "Authorization: Bearer &lt;token si mobile/web (fournis dans la DB et affiché au démarrage du serveur)&gt;" \
-     "http://localhost:4242/login?email=johndoe@example.com&amp;password=123456"
-    </code></pre>
+   "http://localhost:4242/login?email=johndoe@example.com&amp;password=123456"
+  </code></pre>
 
-    <h3>Réponse de Connexion</h3>
-    <p>Une fois connecté, un token devrait vous être retourné, sous cette forme :</p>
-    <pre><code>
+  <h3>Réponse de Connexion</h3>
+  <p>Une fois connecté, un token devrait vous être retourné, sous cette forme :</p>
+  <pre><code>
 {
-    "message": "Connexion réussie pour johndoe@example.com.",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  "message": "Connexion réussie pour johndoe@example.com.",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
-    </code></pre>
+  </code></pre>
 
-    <h3>Accès aux Autres Pages</h3>
-    <p>Une fois connecté, pour accéder aux autres pages, vous devrez utiliser le nouveau token (valide 1 heure). Par exemple, pour accéder à votre profil utilisateur :</p>
-    <pre><code>
+  <h3>Accès aux Autres Pages</h3>
+  <p>Une fois connecté, pour accéder aux autres pages, vous devrez utiliser le nouveau token (valide 1 heure). Par exemple, pour accéder à votre profil utilisateur :</p>
+  <pre><code>
 curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
-     "http://localhost:4242/user"
-    </code></pre>
+   "http://localhost:4242/user"
+  </code></pre>
 
-    <h2>Sauvegarde de la base de données</h2>
-    <p>Les sauvegardes de la base de données se trouvent dans le dossier <code>/DB/db_backup</code>. Ce dossier contient des fichiers <code>.sql</code> qui représentent l'état de votre base de données au moment où le serveur a été exécuté.</p>
+  <h2>Sauvegarde de la base de données</h2>
+  <p>Les sauvegardes de la base de données se trouvent dans le dossier <code>/DB/db_backup</code>. Ce dossier contient des fichiers <code>.sql</code> qui représentent l'état de votre base de données au moment où le serveur a été exécuté.</p>
 
-    <h2>Structure du projet</h2>
-    <pre><code>
+  <h2>Documentation</h2>
+  <p>Pour accéder à la documentation complète des fonctions générée avec JSDoc, cliquez sur <a href="./out/index.html">index.html</a>.</p>
+
+  <h2>Structure du projet</h2>
+  <pre><code>
 .
 ├── API
 │   ├── middleware
@@ -114,29 +129,25 @@ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
 ├── package.json
 ├── README.md
 └── server.js
-    </code></pre>
+  </code></pre>
 
-    <h2>Remarques</h2>
-    <ul>
-        <li>Assurez-vous que votre fichier de sauvegarde est accessible et correctement monté dans le conteneur pour une restauration réussie.</li>
-        <li>Si vous rencontrez des problèmes ou des erreurs, consultez les logs du conteneur Docker pour plus de détails.</li>
-        <li>N'oubliez pas de créer le fichier <code>.env</code>. Le dossier <code>/DB/db_backup</code> se génère automatiquement.</li>
-        <li>Si tout de même un problème subsiste, contactez-moi.</li>
-    </ul>
+  <h2>Remarques</h2>
+  <ul>
+      <li>Assurez-vous que votre fichier de sauvegarde est accessible et correctement monté dans le conteneur pour une restauration réussie.</li>
+      <li>Si vous rencontrez des problèmes ou des erreurs, consultez les logs du conteneur Docker pour plus de détails.</li>
+      <li>N'oubliez pas de créer le fichier <code>.env</code>. Le dossier <code>/DB/db_backup</code> se génère automatiquement.</li>
+      <li>Si tout de même un problème subsiste, contactez-moi.</li>
+  </ul>
 
 </div>
-
-<nav>
-    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#closeConnection">closeConnection</a></li><li><a href="global.html#eraseAccount">eraseAccount</a></li><li><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></li><li><a href="global.html#generateToken">generateToken</a></li><li><a href="global.html#getProfile">getProfile</a></li><li><a href="global.html#getToken">getToken</a></li><li><a href="global.html#getUserProfile">getUserProfile</a></li><li><a href="global.html#handleTokens">handleTokens</a></li><li><a href="global.html#insertToken">insertToken</a></li><li><a href="global.html#loginUser">loginUser</a></li><li><a href="global.html#loginUserHandler">loginUserHandler</a></li><li><a href="global.html#queries">queries</a></li><li><a href="global.html#registerNewUser">registerNewUser</a></li><li><a href="global.html#registerUser">registerUser</a></li><li><a href="global.html#startApi">startApi</a></li><li><a href="global.html#verifyToken">verifyToken</a></li><li><a href="global.html#verifyUserToken">verifyUserToken</a></li></ul>
-</nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.3</a> on Wed Sep 25 2024 14:29:18 GMT+0200 (heure d’été d’Europe centrale)
+    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.3</a> on Wed Sep 25 2024 15:09:48 GMT+0200 (heure d’été d’Europe centrale) using the Minami theme.
 </footer>
 
-<script> prettyPrint(); </script>
-<script src="scripts/linenumber.js"> </script>
+<script>prettyPrint();</script>
+<script src="scripts/linenumber.js"></script>
 </body>
 </html>
