@@ -1,5 +1,6 @@
 <template>
   <div class="account-settings">
+    <HeaderPage />
     <h2>Paramètre du compte</h2>
     <!-- Modification de l'email -->
     <div class="setting">
@@ -80,7 +81,11 @@
 </template>
 
 <script>
+import HeaderPage from '../header.vue';
 export default {
+  components: {
+    HeaderPage,
+  },
   data() {
     return {
       user: {

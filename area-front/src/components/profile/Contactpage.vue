@@ -1,5 +1,6 @@
 <template>
   <div>
+    <HeaderPage />
     <div class="privacy-container">
       <h1 class="title">Contact</h1>
       <p class="section-title">Contact</p>
@@ -30,8 +31,12 @@
 </template>
 
 <script>
+import HeaderPage from '../header.vue';
 export default {
   name: 'Contact',
+  components: {
+    HeaderPage,
+  },
 };
 </script>
 

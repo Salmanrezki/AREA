@@ -1,5 +1,6 @@
 <template>
   <div>
+    <HeaderPage />
     <div class="privacy-container">
       <h1 class="title">À propos</h1>
       <p class="section-title">Information du projet</p>
@@ -11,8 +12,12 @@
 </template>
 
 <script>
+import HeaderPage from '../header.vue';
 export default {
 name: 'PrivacyPolicy',
+components: {
+    HeaderPage,
+},
 };
 </script>
 
