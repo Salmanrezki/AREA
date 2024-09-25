@@ -1,29 +1,42 @@
 <template>
   <div>
-    <HeaderPage />
-    <v-container>
-      <h1>Actions & Reactions</h1>
-      <div 
-        class="rectangle-container" 
-        @mousemove="dragRectangle"
-        @mouseup="stopDragging"
-        @mouseleave="stopDragging"
-      >
-        <!-- Canvas pour dessiner les lignes -->
-        <canvas ref="canvas" class="connection-canvas"></canvas>
+    <HeaderPage />  
+    <v-container class="mt-5">
+      <!-- Titre principal -->
+      <v-row justify="center">
+        <v-col cols="12" class="text-center">
+          <h1>Actions & Reactions</h1>
+        </v-col>
+      </v-row>
 
-        <!-- Rectangles -->
-        <div 
-          class="rectangle" 
-          v-for="rect in rectangles" 
-          :key="rect.id" 
-          :style="rect.style"
-          @mousedown="startDragging(rect.id, $event)"
-          @click="selectRectangle(rect.id)"
-        >
-          <span class="rectangle-name">{{ rect.name }}</span>
-        </div>
-      </div>
+      <!-- Conteneur des rectangles et du canvas -->
+      <v-row justify="center">
+        <v-col cols="12" md="8" class="rectangle-container-wrapper">
+          <v-sheet
+            elevation="2"
+            rounded="lg"
+            class="rectangle-container"
+            @mousemove="dragRectangle"
+            @mouseup="stopDragging"
+            @mouseleave="stopDragging"
+          >
+            <!-- Canvas pour dessiner les lignes -->
+            <canvas ref="canvas" class="connection-canvas"></canvas>
+
+            <!-- Rectangles générés dynamiquement -->
+            <div 
+              v-for="rect in rectangles" 
+              :key="rect.id"
+              :style="rect.style"
+              class="rectangle"
+              @mousedown="startDragging(rect.id, $event)"
+              @click="selectRectangle(rect.id)"
+            >
+              <span class="rectangle-name">{{ rect.name }}</span>
+            </div>
+          </v-sheet>
+        </v-col>
+      </v-row>
     </v-container>
   </div>
 </template>
@@ -55,14 +68,14 @@ export default {
   methods: {
     // Crée les rectangles au démarrage
     createRectangles() {
-      const names = ['Insta', 'Facebook', 'Google', 'Discord', 'youtube'];
+      const names = ['Insta', 'Facebook', 'Google', 'Discord', 'YouTube'];
       for (let i = 0; i < 5; i++) {
         this.rectangles.push({
           id: i,
           name: names[i],
           style: {
-            width: '50px',
-            height: '50px',
+            width: '80px',
+            height: '80px',
             backgroundColor: '#42a5f5',
             position: 'absolute',
             top: `${Math.random() * 350}px`,
@@ -73,6 +86,9 @@ export default {
             color: '#fff',
             fontWeight: 'bold',
             textAlign: 'center',
+            borderRadius: '8px',  // Bordures arrondies
+            boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
+
           },
         });
       }
@@ -186,13 +202,21 @@ export default {
 </script>
 
 <style scoped>
+.rectangle-container-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* Pour centrer verticalement */
+}
+
 .rectangle-container {
   position: relative;
   width: 600px;
   height: 400px;
-  border: 1px solid #ccc;
+  background-color: #f9f9f9; /* Couleur de fond douce */
   overflow: hidden;
 }
+
 .connection-canvas {
   position: absolute;
   top: 0;
@@ -203,8 +227,9 @@ export default {
 }
 .rectangle {
   cursor: pointer;
-  transition: top 0.05s, left 0.05s;
+  transition: top 0.1s ease, left 0.1s ease;
 }
+
 .rectangle-name {
   font-size: 14px;
   color: white;
