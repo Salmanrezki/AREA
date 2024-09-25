@@ -1,86 +1,115 @@
 <template>
-  <div class="account-settings">
-    <h2>Paramètre du compte</h2>
-    <!-- Modification de l'email -->
-    <div class="setting">
-      <label for="email">Email:</label>
-      <div class="input-group">
-        <input type="email" v-model="user.email" :readonly="!editMode.email" placeholder="Votre nouvel email" />
-        <button @click="toggleEdit('email')" class="edit-button">
-          {{ editMode.email ? 'Enregistrer' : 'Modifier' }}
-        </button>
-      </div>
-    </div>
-
-    <!-- Modification du mot de passe -->
-    <div class="setting">
-      <label for="password">Mot de passe:</label>
-      <div class="input-group">
-        <input type="password" v-model="user.password" :readonly="!editMode.password" placeholder="Nouveau mot de passe" />
-      </div>
-      <div class="input-group">
-        <input type="password" v-model="user.confirmPassword" :readonly="!editMode.password" placeholder="Confirmer le mot de passe" />
-      </div>
-      <button @click="toggleEdit('password')" class="edit-button">
-        {{ editMode.password ? 'Enregistrer' : 'Modifier' }}
-      </button>
-    </div>
-    
-    <!-- Modification du nom -->
-    <div class="setting">
-      <label for="name">Nom:</label>
-      <div class="input-group">
-        <input type="text" v-model="user.name" :readonly="!editMode.name" placeholder="Votre nom" />
-        <button @click="toggleEdit('name')" class="edit-button">
-          {{ editMode.name ? 'Enregistrer' : 'Modifier' }}
-        </button>
-      </div>
-    </div>
-    
-    <!-- Modification du genre -->
-    <div class="setting">
-      <label for="gender">Genre:</label>
-      <div class="input-group">
-        <select v-model="user.gender" :disabled="!editMode.gender">
-          <option value="male">Homme</option>
-          <option value="female">Femme</option>
-          <option value="other">Autre</option>
-        </select>
-        <button @click="toggleEdit('gender')" class="edit-button">
-          {{ editMode.gender ? 'Enregistrer' : 'Modifier' }}
-        </button>
-      </div>
-    </div>
-    
-    <!-- Modification du travail -->
-    <div class="setting">
-      <label for="job">Travail:</label>
-      <div class="input-group">
-        <input type="text" v-model="user.job" :readonly="!editMode.job" placeholder="Votre travail" />
-        <button @click="toggleEdit('job')" class="edit-button">
-          {{ editMode.job ? 'Enregistrer' : 'Modifier' }}
-        </button>
-      </div>
-    </div>
-
-    <!-- Retour au tableau de bord -->
-    <button @click="returnDashboard" class="edit-button-return">Retour au tableau de bord</button>
-
-    <!-- Texte cliquable pour supprimer le compte -->
-    <div class="delete-account-text" @click="deleteAccount">Supprimer le compte</div>
-  </div>
-
-  <!-- Popup de confirmation -->
-  <div v-if="showPopup" class="popup-overlay">
-    <div class="popup">
-      <p>{{ popupMessage }}</p>
-      <button @click="closePopup">OK</button>
-    </div>
-  </div>
-</template>
+    <v-container class="account-settings">
+      <HeaderPage />
+  
+      <v-row>
+        <v-col cols="12">
+          <h2 class="text-center">Paramètre du compte</h2>
+        </v-col>
+      </v-row>
+  
+      <!-- Modification de l'email -->
+      <v-row class="setting">
+        <v-col cols="12" md="6">
+          <v-text-field 
+            label="Email" 
+            v-model="user.email" 
+            :readonly="!editMode.email"
+            placeholder="Votre nouvel email"
+            outlined
+          />
+        </v-col>
+        <v-col cols="12" md="6">
+          <v-btn @click="toggleEdit('email')" color="primary">
+            {{ editMode.email ? 'Enregistrer' : 'Modifier' }}
+          </v-btn>
+        </v-col>
+      </v-row>
+  
+      <!-- Modification du mot de passe -->
+      <v-row class="setting">
+        <v-col cols="12" md="6">
+          <v-text-field 
+            label="Mot de passe"
+            type="password"
+            v-model="user.password"
+            :readonly="!editMode.password"
+            placeholder="Nouveau mot de passe"
+            outlined
+          />
+        </v-col>
+        <v-col cols="12" md="6">
+          <v-text-field 
+            label="Confirmer le mot de passe"
+            type="password"
+            v-model="user.confirmPassword"
+            :readonly="!editMode.password"
+            placeholder="Confirmer le mot de passe"
+            outlined
+          />
+        </v-col>
+        <v-col cols="12" class="text-right">
+          <v-btn @click="toggleEdit('password')" color="primary">
+            {{ editMode.password ? 'Enregistrer' : 'Modifier' }}
+          </v-btn>
+        </v-col>
+      </v-row>
+  
+      <!-- Modification du nom -->
+      <v-row class="setting">
+        <v-col cols="12" md="6">
+          <v-text-field 
+            label="Nom"
+            v-model="user.name"
+            :readonly="!editMode.name"
+            placeholder="Votre nom"
+            outlined
+          />
+        </v-col>
+        <v-col cols="12" md="6">
+          <v-btn @click="toggleEdit('name')" color="primary">
+            {{ editMode.name ? 'Enregistrer' : 'Modifier' }}
+          </v-btn>
+        </v-col>
+      </v-row>
+  
+      <!-- Retour au tableau de bord -->
+      <v-row>
+        <v-col cols="12">
+          <v-btn @click="returnDashboard" color="primary" block>
+            Retour au tableau de bord
+          </v-btn>
+        </v-col>
+      </v-row>
+  
+      <!-- Supprimer le compte -->
+      <v-row>
+        <v-col cols="12" class="text-right">
+          <v-btn text @click="deleteAccount" color="red">
+            Supprimer le compte
+          </v-btn>
+        </v-col>
+      </v-row>
+  
+      <!-- Popup de confirmation -->
+      <v-dialog v-model="showPopup" persistent max-width="400px">
+        <v-card>
+          <v-card-text>{{ popupMessage }}</v-card-text>
+          <v-card-actions>
+            <v-btn color="primary" text @click="closePopup">OK</v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+    </v-container>
+  </template>
+  
 
 <script>
+import HeaderPage from '../header.vue';
 export default {
+  components: {
+    HeaderPage,
+  },
   data() {
     return {
       user: {

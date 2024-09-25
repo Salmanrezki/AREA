@@ -45,8 +45,10 @@ Pour exécuter le programme, il vous suffit d'exécuter le script `docker.sh` av
 
 ```bash
 -r: Réinitialise le serveur (pour recreer la DB).
+-rb: rebuild le projet
 -b: Build le docker.
 -h: Pour en savoir plus
+-t: Test simple de creation de user et de login
 ```
 
 ## Fonctionnement du Login/Register
@@ -94,6 +96,11 @@ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6
 ## Sauvegarde de la base de données
 
 Les sauvegardes de la base de données se trouvent dans le dossier /DB/db_backup. Ce dossier contient des fichiers .sql qui représentent l'état de votre base de données au moment ou le server a était executé.
+
+## Documentation
+
+Pour accéder à la documentation complète des fonctions générée avec JSDoc, cliquez sur [index.html](./Doc/index.html). (/doc/index.html)
+
 
 ## Structure du projet
 

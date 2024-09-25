@@ -88,6 +88,7 @@ export default {
             textAlign: 'center',
             borderRadius: '8px',  // Bordures arrondies
             boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
+
           },
         });
       }
@@ -224,7 +225,6 @@ export default {
   height: 100%;
   pointer-events: none; /* Pour que le canvas n'interfère pas avec les événements des rectangles */
 }
-
 .rectangle {
   cursor: pointer;
   transition: top 0.1s ease, left 0.1s ease;

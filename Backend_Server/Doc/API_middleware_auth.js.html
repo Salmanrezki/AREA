@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>API/middleware/auth.js - Documentation</title>
+
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav>
+    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading"><a href="global.html">Globals</a></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#closeConnection">closeConnection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccount">eraseAccount</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#generateToken">generateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getProfile">getProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getToken">getToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getUserProfile">getUserProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleTokens">handleTokens</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#insertToken">insertToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUser">loginUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUserHandler">loginUserHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#queries">queries</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerNewUser">registerNewUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerUser">registerUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startApi">startApi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyToken">verifyToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyUserToken">verifyUserToken</a></span></li>
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">API/middleware/auth.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/*
+** EPITECH PROJECT, 2024
+** B-DEV-500-LIL-5-1-area-salman.rezki
+** File description:
+** auth
+*/
+
+const jwt = require('jsonwebtoken');
+const { handleTokens } = require('../../DB/script/database');
+require('dotenv').config();
+const SECRET_KEY = process.env.SECRET_KEY;
+
+
+/**
+ * Middleware pour vérifier le token d'application (mobile ou web).
+ * Ce middleware extrait le token d'application depuis l'en-tête d'autorisation et le compare avec les tokens valides stockés.
+ * Il détermine ensuite si l'application est de type "mobile" ou "web" en fonction du token fourni.
+ *
+ * @async
+ * @function verifyToken
+ * @param {Object} req - L'objet de requête d'Express, qui contient les en-têtes HTTP et d'autres informations relatives à la requête.
+ * @param {Object} res - L'objet de réponse d'Express, utilisé pour envoyer des réponses HTTP au client.
+ * @param {Function} next - La fonction middleware suivante à appeler si l'authentification est réussie.
+ *
+ * @returns {Promise&lt;void>} - Si l'authentification échoue, renvoie une réponse JSON avec un message d'erreur et un statut HTTP 401 ou 403.
+ *                            Si elle réussit, la fonction continue vers le middleware suivant.
+ *
+ * @throws {Error} Si une erreur survient lors de la vérification du token, une réponse avec un message d'erreur et un statut HTTP 403 est renvoyée.
+ *
+ * @example
+ * // Utilisation dans une route protégée
+ * router.get('/protected-route', verifyToken, (req, res) => {
+ *     res.send(`L'application est de type ${req.appType}`);
+ * });
+ */
+async function verifyToken(req, res, next) {
+    const { mobileAppToken, webAppToken } = await handleTokens();
+    const tokenFromRequest = req.headers['authorization'];
+
+    if (!tokenFromRequest)
+        return res.status(401).json({ message: 'App Token manquant' });
+
+    if (tokenFromRequest === `Bearer ${mobileAppToken}`)
+        req.appType = 'mobile';
+    else if (tokenFromRequest === `Bearer ${webAppToken}`)
+        req.appType = 'web';
+    else
+        return res.status(403).json({ message: 'App Token invalide' });
+
+    next();
+}
+
+
+/**
+ * Middleware pour vérifier et valider le token JWT d'un utilisateur.
+ * Ce middleware extrait le token JWT de l'en-tête d'autorisation, le valide en utilisant la clé secrète, et 
+ * décode les informations utilisateur, qui sont ensuite stockées dans l'objet `req`.
+ *
+ * @function verifyUserToken
+ * @param {Object} req - L'objet de requête d'Express, contenant l'en-tête HTTP où est stocké le token JWT.
+ * @param {Object} res - L'objet de réponse d'Express, utilisé pour envoyer des messages HTTP au client.
+ * @param {Function} next - La fonction middleware suivante à exécuter si la vérification est réussie.
+ *
+ * @returns {void} - Si la validation échoue, une réponse JSON avec un message d'erreur et un statut HTTP 401 ou 403 est renvoyée.
+ *                   Si elle réussit, les informations décryptées de l'utilisateur sont ajoutées à `req.user`.
+ *
+ * @throws {Error} Si le token JWT est invalide ou absent, une réponse avec un message d'erreur est envoyée.
+ *
+ * @example
+ * // Utilisation dans une route protégée
+ * router.get('/protected-user', verifyUserToken, (req, res) => {
+ *     res.send(`Utilisateur connecté: ${req.user.email}`);
+ * });
+ */
+function verifyUserToken(req, res, next) {
+    const token = req.headers['authorization'];
+
+    if (!token) {
+        return res.status(401).json({ message: 'User Token manquant' });
+    }
+
+    const userToken = token.split(' ')[1];  // Supposons que le token soit envoyé comme `Bearer &lt;token>`
+
+    jwt.verify(userToken, SECRET_KEY, (err, decoded) => {
+        if (err) {
+            return res.status(403).json({ message: 'User Token invalide' });
+        }
+
+        req.user = decoded;  // Stocker les infos décodées de l'utilisateur dans la requête
+        next();
+    });
+}
+
+module.exports = { verifyToken, verifyUserToken };
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<br class="clear">
+
+<footer>
+    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.3</a> on Wed Sep 25 2024 15:09:47 GMT+0200 (heure d’été d’Europe centrale) using the Minami theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/linenumber.js"></script>
+</body>
+</html>

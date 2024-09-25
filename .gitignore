@@ -1,3 +1,5 @@
 doc
-TestComparatif
+./TestComparatif
 package-lock.json
+node_modules
+package.json
