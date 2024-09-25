@@ -7,4 +7,13 @@
 
 const { startApi } = require('./API/api');
 
-startApi();
+/*
+ * Démarrer le serveur en appelant la fonction startApi.
+ * @function startServer
+ * @returns {void}
+*/
+function startServer() {
+    startApi();
+}
+
+startServer();
