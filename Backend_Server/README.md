@@ -99,7 +99,7 @@ Les sauvegardes de la base de données se trouvent dans le dossier /DB/db_backup
 
 ## Documentation
 
-Pour accéder à la documentation complète des fonctions générée avec JSDoc, cliquez sur [index.html](./out/index.html). (/doc/index.html)
+Pour accéder à la documentation complète des fonctions générée avec JSDoc, cliquez sur [index.html](./Doc/index.html). (/doc/index.html)
 
 
 ## Structure du projet
