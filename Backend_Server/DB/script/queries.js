@@ -8,6 +8,7 @@ const queries = {
     registerCheck: 'SELECT * FROM users WHERE email = ?',
     login: 'SELECT * FROM users WHERE email = ? AND password = ?',
     getProfile: 'SELECT * FROM users WHERE email = ?',
+    eraseAccount: 'DELETE FROM users WHERE email = ?',
 };
 
 module.exports = queries;

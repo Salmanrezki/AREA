@@ -46,8 +46,20 @@ const getProfile = async user => {
     return profile;
 };
 
+/**
+ * Supprime le compte de l'utilisateur dans la DB.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const eraseAccount = async user => {
+    const profile = await query(queries.eraseAccount, [user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
 module.exports = {
     loginUser,
     registerUser,
-    getProfile
+    getProfile,
+    eraseAccount
 };
