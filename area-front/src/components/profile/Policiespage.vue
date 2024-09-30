@@ -8,7 +8,6 @@
             <v-card-title class="title text-h4">Politique de confidentialité</v-card-title>
             <v-card-text>
               <v-divider class="mb-5"></v-divider>
-
               <p class="section-title text-h5">Politique générale</p>
               <p>
                 La présente politique de confidentialité décrit la manière dont le projet AREA recueille, utilise et
@@ -17,25 +16,21 @@
                 nous fournir des informations. En utilisant le site, vous acceptez les pratiques décrites dans la
                 présente politique de confidentialité.
               </p>
-
               <p class="section-title text-h5">Collecte et utilisation des informations</p>
               <p>
                 Nous ne recueillons aucune information permettant d'identifier personnellement les utilisateurs de notre
                 site. Lorsque vous naviguez sur notre site, aucune donnée personnelle n'est collectée, stockée ou
                 transmise à des tiers.
               </p>
-
               <p class="section-title text-h5">Cookies</p>
               <p>
                 Ce site n'utilise pas de cookies pour collecter des informations personnelles.
               </p>
-
               <p class="section-title text-h5">Partage d'informations</p>
               <p>
                 Étant donné que nous ne recueillons aucune information permettant d'identifier une personne, nous ne
                 partageons aucune information avec des tiers.
               </p>
-
               <p class="section-title text-h5">Sécurité</p>
               <p>
                 Nous nous engageons à protéger vos informations personnelles, même lorsque nous ne les collectons pas.
@@ -43,14 +38,12 @@
                 protéger les informations que nous ne collectons pas contre tout accès, modification, divulgation ou
                 destruction non autorisés.
               </p>
-
               <p class="section-title text-h5">Modifications de la politique de confidentialité</p>
               <p>
                 Nous nous réservons le droit de modifier la présente politique de confidentialité à tout moment. Les
                 modifications entreront en vigueur dès leur publication sur le site. En continuant à utiliser le site,
                 vous acceptez d'être lié par toute modification de la présente politique de confidentialité.
               </p>
-
               <p class="section-title text-h5">Contact</p>
               <p>
                 Si vous avez des questions concernant la présente politique de confidentialité, vous pouvez nous
