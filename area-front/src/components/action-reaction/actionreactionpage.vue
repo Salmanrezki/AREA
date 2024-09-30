@@ -29,8 +29,8 @@
               :key="rect.id"
               :style="rect.style"
               class="rectangle"
-              @mousedown="startDragging(rect.id, $event)"
-              @click="selectRectangle(rect.id)"
+              @mousedown.left="startDragging(rect.id, $event)"
+              @contextmenu.prevent="selectRectangle(rect.id, $event)"
             >
               <span class="rectangle-name">{{ rect.name }}</span>
             </div>
@@ -51,6 +51,13 @@ export default {
   },
   data() {
     return {
+      nodes: [
+        { id: 1, name: 'Instagram', x: 100, y: 100 },
+        { id: 2, name: 'Facebook', x: 200, y: 200 },
+        { id: 3, name: 'Google', x: 300, y: 300 },
+        { id: 4, name: 'Discord', x: 400, y: 50 },
+        { id: 5, name: 'YouTube', x: 60, y: 190 },
+      ],
       rectangles: [],
       dragging: false,
       draggedRectangleId: null,
@@ -58,28 +65,29 @@ export default {
       offsetY: 0,
       selectedRectangles: [],  // Rectangles sélectionnés pour créer une connexion
       connections: [],  // Liste des connexions (lignes) entre rectangles
+      dashOffset: 0,  // Décalage pour l'animation des pointillés
     };
   },
   mounted() {
     this.createRectangles();
     this.resizeCanvas();
     window.addEventListener('resize', this.resizeCanvas);
+    this.animate();  // Démarrer l'animation
   },
   methods: {
     // Crée les rectangles au démarrage
     createRectangles() {
-      const names = ['Insta', 'Facebook', 'Google', 'Discord', 'YouTube'];
-      for (let i = 0; i < 5; i++) {
+      for (let node of this.nodes) {
         this.rectangles.push({
-          id: i,
-          name: names[i],
+          id: node.id,
+          name: node.name,
           style: {
             width: '80px',
             height: '80px',
             backgroundColor: '#42a5f5',
             position: 'absolute',
-            top: `${Math.random() * 350}px`,
-            left: `${Math.random() * 550}px`,
+            top: `${node.y}px`,
+            left: `${node.x}px`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -88,7 +96,6 @@ export default {
             textAlign: 'center',
             borderRadius: '8px',  // Bordures arrondies
             boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
-
           },
         });
       }
@@ -104,28 +111,32 @@ export default {
     },
 
     // Sélectionne un rectangle pour le connecter à un autre
-    selectRectangle(id) {
+    selectRectangle(id, event) {
+      event.preventDefault(); // Empêcher le menu contextuel par défaut
       this.selectedRectangles.push(id);
       if (this.selectedRectangles.length === 2) {
         this.createConnection(this.selectedRectangles[0], this.selectedRectangles[1]);
         this.selectedRectangles = [];  // Réinitialiser après avoir sélectionné deux rectangles
       }
+      this.drawConnections();
     },
 
     // Crée une connexion (ligne) entre deux rectangles
     createConnection(rectId1, rectId2) {
-      if (rectId1 !== rectId2) {
-        this.connections.push({ from: rectId1, to: rectId2 });
-        this.drawConnections(); // Redessiner les connexions après création
+      if (this.connections.some(c => c.from === rectId1 && c.to === rectId2)) {
+        this.connections = this.connections.filter(c => c.from !== rectId1 || c.to !== rectId2);
+        return;
       }
+      if (rectId1 !== rectId2)
+        this.connections.push({ from: rectId1, to: rectId2 });
     },
 
     // Dessine toutes les connexions (lignes) sur le canvas
     drawConnections() {
       const canvas = this.$refs.canvas;
       const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);  // Effacer le canvas avant de redessiner
-
+      
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       this.connections.forEach((connection) => {
         const rect1 = this.rectangles.find(r => r.id === connection.from);
         const rect2 = this.rectangles.find(r => r.id === connection.to);
@@ -133,13 +144,8 @@ export default {
         const rect1Center = this.getRectangleCenter(rect1);
         const rect2Center = this.getRectangleCenter(rect2);
 
-        // Dessiner la ligne entre les centres des deux rectangles
-        ctx.beginPath();
-        ctx.moveTo(rect1Center.x, rect1Center.y);
-        ctx.lineTo(rect2Center.x, rect2Center.y);
-        ctx.strokeStyle = '#ff0000';  // Couleur des lignes
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        // Dessiner la courbe de Bézier entre les centres des deux rectangles
+        this.drawDashedBezierCurve(ctx, rect1Center.x, rect1Center.y, rect2Center.x, rect2Center.y);
       });
     },
 
@@ -156,8 +162,57 @@ export default {
       };
     },
 
+    // Dessine une courbe de Bézier avec des pointillés entre deux points
+    drawDashedBezierCurve(ctx, fromX, fromY, toX, toY) {
+      const cp1X = fromX + (toX - fromX) / 2;
+      const cp1Y = fromY;
+      const cp2X = fromX + (toX - fromX) / 2;
+      const cp2Y = toY;
+
+      ctx.beginPath();
+      ctx.setLineDash([5, 15]);  // Définir les pointillés
+      ctx.lineDashOffset = this.dashOffset;  // Définir le décalage pour l'animation
+      ctx.moveTo(fromX, fromY);
+      ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, toX, toY);
+      ctx.strokeStyle = '#444';  // Couleur des lignes
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      // Dessiner la tête de la flèche
+      this.drawArrowDots(ctx, fromX, fromY, toX, toY);
+    },
+
+    // Dessine la tête de la flèche
+    drawArrowDots(ctx, fromX, fromY, toX, toY) {
+      // determine the intersection point on the two rectangles borders and draw dots (circles) there
+
+      const dx = toX - fromX;
+      const dy = toY - fromY;
+      const angle = Math.atan2(dy, dx);
+
+      const radius = 5;
+      const arrowLength = 10;
+
+      // Draw dots on the first rectangle
+      const dot1X = fromX + Math.cos(angle) * radius;
+      const dot1Y = fromY + Math.sin(angle) * radius;
+      ctx.beginPath();
+      ctx.arc(dot1X, dot1Y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#444';
+      ctx.fill();
+
+      // Draw dots on the second rectangle
+      const dot2X = toX - Math.cos(angle) * radius;
+      const dot2Y = toY - Math.sin(angle) * radius;
+      ctx.beginPath();
+      ctx.arc(dot2X, dot2Y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    },
+
     // Commence le déplacement d'un rectangle
     startDragging(id, event) {
+      if (event.button !== 0) return; // Ne pas démarrer le déplacement si ce n'est pas un clic gauche
+
       this.dragging = true;
       this.draggedRectangleId = id;
 
@@ -193,6 +248,13 @@ export default {
     stopDragging() {
       this.dragging = false;
       this.draggedRectangleId = null;
+    },
+
+    // Anime les pointillés
+    animate() {
+      this.dashOffset -= 1;  // Déplacer les pointillés
+      this.drawConnections();  // Redessiner les connexions
+      requestAnimationFrame(this.animate);  // Continuer l'animation
     },
   },
   beforeDestroy() {
