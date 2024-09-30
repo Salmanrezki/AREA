@@ -3,7 +3,7 @@
     <HeaderPage />
     <v-container class="privacy-container" fluid>
       <v-row justify="center">
-        <v-col cols="12" md="8">
+        <v-col cols="12" md="10">
           <v-card class="pa-5" elevation="2">
             <v-card-title class="title text-h4">Politique de confidentialité</v-card-title>
             <v-card-text>
