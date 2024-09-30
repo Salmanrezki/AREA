@@ -83,9 +83,6 @@ const getUserPassword = async user => {
         return { error: 'Utilisateur non existant' };
     const storedUser = profile[0];
     const isPasswordValid = await bcrypt.compare(user.actualPassword, storedUser.password);
-    console.log('isPasswordValid', isPasswordValid);
-    console.log('user.actualPassword', user.actualPassword);
-    console.log('storedUser.password', storedUser.password);
     if (!isPasswordValid) {
         return { error: 'Mot de passe incorrect' };
     }

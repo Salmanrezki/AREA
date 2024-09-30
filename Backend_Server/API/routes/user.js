@@ -73,7 +73,6 @@ async function updateuserPassword(req, res) {
         if (!userInfo || userInfo.error) {
             return res.status(400).json({ message: userInfo.error });
         }
-        console.log('userInfo', userInfo);
         res.status(200).json({ message: 'Mot de passe mis à jour avec succès.', userInfo });
     } catch (error) {
         res.status(500).json({ message: 'Erreur interne du serveur.' });
