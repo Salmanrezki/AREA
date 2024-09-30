@@ -62,9 +62,65 @@ const eraseAccount = async user => {
     return profile;
 }
 
+/**
+ * Met à jour le mot de passe de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const updatePassword = async user => {
+    const profile = await query(queries.updatePassword, [user.password, user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère le mot de passe de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const getUserPassword = async user => {
+    const profile = await query(queries.getPassword, [user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    const storedUser = profile[0];
+    const isPasswordValid = await bcrypt.compare(user.actualPassword, storedUser.password);
+    console.log('isPasswordValid', isPasswordValid);
+    console.log('user.actualPassword', user.actualPassword);
+    console.log('storedUser.password', storedUser.password);
+    if (!isPasswordValid) {
+        return { error: 'Mot de passe incorrect' };
+    }
+    return profile;
+}
+
+/**
+ * Met à jour le nom de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const updateName = async user => {
+    const profile = await query(queries.updateName, [user.name, user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Met à jour l'email de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const updateEmail = async user => {
+    const profile = await query(queries.updateEmail, [user.newEmail, user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
 module.exports = {
     loginUser,
     registerUser,
     getProfile,
-    eraseAccount
+    eraseAccount,
+    updatePassword,
+    getUserPassword,
+    updateName,
+    updateEmail
 };

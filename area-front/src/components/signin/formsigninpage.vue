@@ -74,7 +74,8 @@ export default {
       password: '',
       confirmPassword: '',
       errorMessage: '',
-      bearerToken: import.meta.env.VITE_BEARER_TOKEN, // Utilisez import.meta.env
+      bearerToken: import.meta.env.VITE_BEARER_TOKEN,
+      serverUrl: import.meta.env.VITE_SERVER_URL,
     };
   },
   methods: {
@@ -93,7 +94,7 @@ export default {
           return;
       }
       const hashedPassword = await bcrypt.hash(this.password, 10);
-      const url = `http://localhost:4242/register?name=${encodeURIComponent(this.name)}&email=${encodeURIComponent(this.email)}&password=${encodeURIComponent(hashedPassword)}`;
+      const url = this.serverUrl + `/register?name=${encodeURIComponent(this.name)}&email=${encodeURIComponent(this.email)}&password=${encodeURIComponent(hashedPassword)}`;
       axios.post(url, null, {
           headers: {
               'Authorization': `Bearer ${this.bearerToken}`,

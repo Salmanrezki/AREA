@@ -59,6 +59,7 @@ export default {
       visible: false,
       errorMessage: '',
       bearerToken: import.meta.env.VITE_BEARER_TOKEN,
+      serverUrl: import.meta.env.VITE_SERVER_URL,
     };
   },
   methods: {
@@ -72,7 +73,7 @@ export default {
         this.errorMessage = 'Please enter both email and password.';
         return;
       }
-      const url = `http://localhost:4242/login?email=${encodeURIComponent(this.email)}&password=${encodeURIComponent(this.password)}`;
+      const url = this.serverUrl + `/login?email=${encodeURIComponent(this.email)}&password=${encodeURIComponent(this.password)}`;
 
       try {
         const response = await axios.post(url, null, {

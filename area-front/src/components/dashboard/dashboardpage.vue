@@ -7,32 +7,6 @@
         <v-btn color="primary">Load Config</v-btn>
         <v-btn color="primary">Save Config</v-btn>
       </div>
-      <!-- afficher les info -->
-      <v-card>
-        <v-card-title>Information</v-card-title>
-        <v-card-text>
-          <v-list>
-            <v-list-item>
-              <v-list-item-content>
-                <v-list-item-title>Username</v-list-item-title>
-                <v-list-item-subtitle>{{ info.username }}</v-list-item-subtitle>
-              </v-list-item-content>
-            </v-list-item>
-            <v-list-item>
-              <v-list-item-content>
-                <v-list-item-title>Email</v-list-item-title>
-                <v-list-item-subtitle>{{ info.email }}</v-list-item-subtitle>
-              </v-list-item-content>
-            </v-list-item>
-            <v-list-item>
-              <v-list-item-content>
-                <v-list-item-title>mot de passe</v-list-item-title>
-                <v-list-item-subtitle>{{ info.password }}</v-list-item-subtitle>
-              </v-list-item-content>
-            </v-list-item>
-          </v-list>
-        </v-card-text>
-      </v-card>
 
       <!-- block displayed elements -->
       <div class="modules-list">
