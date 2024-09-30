@@ -1,33 +1,33 @@
 <template>
-  <div>
+  <v-container>
     <HeaderPage />
-    <div class="privacy-container">
-      <h1 class="title">Contact</h1>
-      <p class="section-title">Contact</p>
-      <p>
-        Une question, une suggestion, ou simplement envie de discuter ? Nous sommes là pour vous !
-      </p>
-      <p>
-        N’hésitez pas à nous contacter par email ou par téléphone.
-      </p>
-      <p>
-        Nous serons ravis de vous répondre dans les plus brefs délais !        </p>
-      <p>
-        Vous pouvez également nous suivre sur nos réseaux sociaux pour rester informé de nos nouveautés et actualités. Rejoignez notre communauté et ne manquez rien !
-      </p>
-      <div class="social-media">
-        <a href="https://www.facebook.com" target="_blank">
-          <img src="../../assets/facebook.png" class="logo" alt="Facebook"/>
-        </a>
-        <a href="https://www.instagram.com" target="_blank">
-          <img src="../../assets/instagram.png" class="logo" alt="Instagram"/>
-        </a>
-        <a href="https://www.twitter.com" target="_blank">
-          <img src="../../assets/x.png" class="logo" alt="Twitter"/>
-        </a>
-      </div>
-    </div>
-  </div>
+    <v-row justify="center">
+      <v-col cols="12" sm="10" md="8" lg="6">
+        <v-card class="pa-4">
+          <v-card-title class="text-h4 mb-4 text-center">Contact</v-card-title>          <v-card-text>
+            <v-card-text>
+              <p>Une question, une suggestion, ou simplement envie de discuter ? Nous sommes là pour vous !</p>
+              <p>N'hésitez pas à nous contacter par email ou par téléphone.</p>
+              <p>Nous serons ravis de vous répondre dans les plus brefs délais !</p>
+              <p>Vous pouvez également nous suivre sur nos réseaux sociaux pour rester informé de nos nouveautés et
+                actualités. Rejoignez notre communauté et ne manquez rien !</p>
+            </v-card-text>
+            <v-card-actions class="justify-center">
+              <v-btn icon href="https://www.facebook.com" target="_blank">
+                <img src="../../assets/facebook.png" alt="Logo facebook" width="30" height="30" />
+              </v-btn>
+              <v-btn icon href="https://www.instagram.com" target="_blank">
+                <img src="../../assets/instagram.png" alt="Logo instagral" width="30" height="30" />
+              </v-btn>
+              <v-btn icon href="https://www.twitter.com" target="_blank">
+                <img src="../../assets/x.png" alt="Logo X" width="30" height="30" />
+              </v-btn>
+            </v-card-actions>
+          </v-card-text>
+        </v-card>
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
 
 <script>
