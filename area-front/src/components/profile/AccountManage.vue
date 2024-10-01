@@ -186,56 +186,71 @@ export default {
       try {
         const token = sessionStorage.getItem('authToken');
         const hashedPassword = await bcrypt.hash(this.user.password, 10);
-        const url = this.serverUrl + `/user/updatePassword?actualpassword=${encodeURIComponent(this.user.actualPassword)}&Newpassword=${encodeURIComponent(hashedPassword)}`;
-        const response = await axios.post(url, null, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
+        const url = this.serverUrl + '/user/updatePassword';
+        const data = {
+            actualpassword: this.user.actualPassword,
+            Newpassword: hashedPassword
+        };
+        const response = await axios.post(url, data, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
         });
         if (response.data.error) {
-          this.showPopupMessage(response.data.error);
+            this.showPopupMessage(response.data.error);
         } else {
-          this.showPopupMessage('Votre mot de passe a été mis à jour.');
+            this.showPopupMessage('Votre mot de passe a été mis à jour.');
         }
       } catch (error) {
-        console.error('Error during password update:', error);
-        this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
+          console.error('Error during password update:', error);
+          this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
       }
     },
     async updateName() {
       try {
         const token = sessionStorage.getItem('authToken');
-        const url = this.serverUrl + `/user/updateName?newName=${encodeURIComponent(this.user.name)}`;
-        const response = await axios.post(url, null, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
+        const url = this.serverUrl + '/user/updateName';
+        const data = {
+            newName: this.user.name
+        };
+        const response = await axios.post(url, data, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
         });
         if (response.data.error) {
-          this.showPopupMessage(response.data.error);
+            this.showPopupMessage(response.data.error);
         } else {
-          this.showPopupMessage('Votre nom a été mis à jour.');
+            this.showPopupMessage('Votre nom a été mis à jour.');
         }
       } catch (error) {
-        console.error('Error during name update:', error);
-        this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
+          console.error('Error during name update:', error);
+          this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
       }
     },
     async updateEmail() {
       const token = sessionStorage.getItem('authToken');
-      const url = this.serverUrl + `/user/updateEmail?newEmail=${encodeURIComponent(this.user.email)}`;
+      const url = this.serverUrl + '/user/updateEmail';
+      const data = {
+          newEmail: this.user.email
+      };
 
       try {
-        const response = await axios.post(url, null, {
-          headers: {
-              'Authorization': `Bearer ${token}`,
-          },
-        })
-        sessionStorage.setItem('authToken', response.data.token);
-        this.showPopupMessage('Votre email a été mis à jour.');
+          const response = await axios.post(url, data, {
+              headers: {
+                  'Authorization': `Bearer ${token}`,
+                  'Content-Type': 'application/json'
+              },
+          });
+          if (response.data.token) {
+              sessionStorage.setItem('authToken', response.data.token);
+          }
+          this.showPopupMessage('Votre email a été mis à jour.');
       } catch (error) {
-        console.error('Error during email update:', error);
-        this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
+          console.error('Error during email update:', error);
+          this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
       }
     },
     async deleteAcount() {
@@ -281,7 +296,7 @@ export default {
   async mounted(){
     try {
         const token = sessionStorage.getItem('authToken');
-        const response = await axios.get('http://localhost:4242/user', {
+        const response = await axios.get(this.serverUrl + '/user', {
           headers: {
             Authorization: `Bearer ${token}`,
           },

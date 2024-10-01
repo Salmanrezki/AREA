@@ -74,7 +74,6 @@ export default {
       password: '',
       confirmPassword: '',
       errorMessage: '',
-      bearerToken: import.meta.env.VITE_BEARER_TOKEN,
       serverUrl: import.meta.env.VITE_SERVER_URL,
     };
   },
@@ -83,31 +82,37 @@ export default {
       this.visible = !this.visible;
     },
     async handleSubmit() {
-      this.errorMessage = '';
+        this.errorMessage = '';
 
-      if (this.password.length < 6) {
-          this.errorMessage = 'Password must be at least 6 characters long.';
-          return;
-      }
-      if (this.password !== this.confirmPassword) {
-          this.errorMessage = 'Passwords do not match.';
-          return;
-      }
-      const hashedPassword = await bcrypt.hash(this.password, 10);
-      const url = this.serverUrl + `/register?name=${encodeURIComponent(this.name)}&email=${encodeURIComponent(this.email)}&password=${encodeURIComponent(hashedPassword)}`;
-      axios.post(url, null, {
-          headers: {
-              'Authorization': `Bearer ${this.bearerToken}`,
-          },
-      })
-      .then((response) => {
-          console.log(response.data);
-          this.$router.push('/');
-      })
-      .catch((error) => {
-          console.error(error);
-          this.errorMessage = 'An error occurred while registering. Please try again.';
-      });
+        if (this.password.length < 6) {
+            this.errorMessage = 'Password must be at least 6 characters long.';
+            return;
+        }
+        if (this.password !== this.confirmPassword) {
+            this.errorMessage = 'Passwords do not match.';
+            return;
+        }
+        const hashedPassword = await bcrypt.hash(this.password, 10);
+        const url = this.serverUrl + '/register';
+        const data = {
+            name: this.name,
+            email: this.email,
+            password: hashedPassword
+        };
+
+        axios.post(url, data, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then((response) => {
+            console.log(response.data);
+            this.$router.push('/');
+        })
+        .catch((error) => {
+            console.error(error);
+            this.errorMessage = 'An error occurred while registering. Please try again.';
+        });
     },
   },
 }
