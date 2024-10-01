@@ -43,7 +43,7 @@ function startApi() {
     app.listen(API_PORT, async () => {
         console.log(`API démarrée sur le port ${API_PORT} et l'IP http://localhost:${API_PORT}`);
         const tokens = await handleTokens();
-        console.log('Tokens actuels :', tokens);
+        // console.log('Tokens actuels :', tokens);
     });
 }
 

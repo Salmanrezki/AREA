@@ -61,8 +61,8 @@ router.get('/user', verifyUserToken, getUserProfile);
 async function updateuserPassword(req, res) {
     const user = {
         email: req.user.email,
-        password: req.query.Newpassword,
-        actualPassword: req.query.actualpassword,
+        password: req.body.Newpassword,
+        actualPassword: req.body.actualpassword,
     };
     try {
         const getpassword = await getUserPassword(user);
@@ -94,7 +94,7 @@ router.post('/user/updatePassword', verifyUserToken, updateuserPassword);
 async function updateuserName(req, res) {
     const user = {
         email: req.user.email,
-        name: req.query.newName,
+        name: req.body.newName,
     };
     try {
         const userInfo = await updateName(user);
@@ -123,7 +123,7 @@ router.post('/user/updateName', verifyUserToken, updateuserName);
 async function updateuserEmail(req, res) {
     const user = {
         email: req.user.email,
-        newEmail: req.query.newEmail,
+        newEmail: req.body.newEmail,
     };
     try {
         const userInfo = await updateEmail(user);

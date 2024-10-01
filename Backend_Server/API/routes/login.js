@@ -29,8 +29,8 @@ const JWT_EXPIRATION = process.env.JWT_EXPIRATION;
  */
 async function loginUserHandler(req, res) {
     const user = {
-        email: req.query.email,
-        password: req.query.password
+        email: req.body.email,
+        password: req.body.password
     };
     if (!user.email || !user.password) {
         return res.status(400).json({ message: 'Veuillez fournir toutes les informations nécessaires.' });
@@ -53,6 +53,6 @@ async function loginUserHandler(req, res) {
     }
 }
 
-router.post('/login', verifyToken, loginUserHandler);
+router.post('/login', loginUserHandler);
 
 module.exports = router;

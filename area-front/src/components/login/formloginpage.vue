@@ -58,7 +58,6 @@ export default {
       password: '',
       visible: false,
       errorMessage: '',
-      bearerToken: import.meta.env.VITE_BEARER_TOKEN,
       serverUrl: import.meta.env.VITE_SERVER_URL,
     };
   },
@@ -70,23 +69,25 @@ export default {
       this.errorMessage = '';
 
       if (!this.email || !this.password) {
-        this.errorMessage = 'Please enter both email and password.';
+        this.errorMessage = 'Veuillez remplir tous les champs.';
         return;
       }
-      const url = this.serverUrl + `/login?email=${encodeURIComponent(this.email)}&password=${encodeURIComponent(this.password)}`;
-
+      const url = this.serverUrl + '/login';
+      const data = {
+          email: this.email,
+          password: this.password
+      };
       try {
-        const response = await axios.post(url, null, {
-          headers: {
-              'Authorization': `Bearer ${this.bearerToken}`,
-          },
-        })
-        console.log(response.data);
+        const response = await axios.post(url, data, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
         sessionStorage.setItem('authToken', response.data.token);
         this.$router.push('/dashboard');
       } catch (error) {
         console.error(error);
-        this.errorMessage = 'Login failed. Please check your credentials and try again.';
+        this.errorMessage = 'Connection echouée, veuillez verifier votre email et mot de passe, puis réessayer.';
       }
     },
     goToSignUp() {

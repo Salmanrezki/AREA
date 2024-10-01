@@ -25,9 +25,9 @@ const { verifyToken } = require('../middleware/auth');
  */
 async function registerNewUser(req, res) {
     const user = {
-        name: req.query.name,
-        email: req.query.email,
-        password: req.query.password
+        name: req.body.name,
+        email: req.body.email,
+        password: req.body.password
     };
     if (!user.name || !user.email || !user.password) {
         return res.status(400).json({ message: 'Veuillez fournir toutes les informations nécessaires.' });
@@ -52,6 +52,6 @@ async function registerNewUser(req, res) {
     }
 }
 
-router.post('/register', verifyToken, registerNewUser);
+router.post('/register', registerNewUser);
 
 module.exports = router;

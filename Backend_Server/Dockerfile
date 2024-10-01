@@ -16,6 +16,7 @@ RUN npm install jsonwebtoken
 RUN npm install dotenv
 RUN npm install cors
 RUN npm install bcrypt
+RUN npm install --save-dev supertest jest
 
 # Copier tout le reste du code source
 COPY . .
