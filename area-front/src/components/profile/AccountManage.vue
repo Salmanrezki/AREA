@@ -281,7 +281,7 @@ export default {
   async mounted(){
     try {
         const token = sessionStorage.getItem('authToken');
-        const response = await axios.get('http://localhost:4242/user', {
+        const response = await axios.get(this.serverUrl + '/user', {
           headers: {
             Authorization: `Bearer ${token}`,
           },

@@ -44,11 +44,11 @@ export default {
   },
   data() {
     return {
-      info: {
-        username: '',
-        email: '',
-        role: '',
-      },
+      // info: {
+      //   username: '',
+      //   email: '',
+      //   role: '',
+      // },
       modules: [
         {
           background: 'red',
@@ -68,29 +68,28 @@ export default {
         // autres modules...
       ],
     };
-  },
-  async mounted(){
-    // Appel de l'API pour obtenir les informations utilisateur dès que la page est montée
-    try {
-        const token = sessionStorage.getItem('authToken');
-        console.log(token);
-        const response = await axios.get('http://localhost:4242/user', {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-        const userData = response.data.userInfo[0]; // Accès à l'utilisateur via le tableau
-        console.log('User data:', userData);
-
-        // Stockage des informations utilisateur
-        this.info.username = userData.name;
-        this.info.email = userData.email;
-        this.info.password = userData.password;
-
-      } catch (error) {
-        console.error('Error fetching user info:', error);
-      }
   }
+  // async mounted(){
+  //   try {
+  //       const token = sessionStorage.getItem('authToken');
+  //       console.log(token);
+  //       const response = await axios.get('http://localhost:4242/user', {
+  //         headers: {
+  //           Authorization: `Bearer ${token}`,
+  //         },
+  //       });
+  //       const userData = response.data.userInfo[0]; // Accès à l'utilisateur via le tableau
+  //       console.log('User data:', userData);
+
+  //       // Stockage des informations utilisateur
+  //       this.info.username = userData.name;
+  //       this.info.email = userData.email;
+  //       this.info.password = userData.password;
+
+  //     } catch (error) {
+  //       console.error('Error fetching user info:', error);
+  //     }
+  // }
 };
 </script>
 
