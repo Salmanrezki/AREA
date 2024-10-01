@@ -20,13 +20,11 @@ const JWT_EXPIRATION = process.env.JWT_EXPIRATION;
 
 /**
  * Récupère les informations du profil de l'utilisateur connecté.
- *
  * @async
  * @function getUserProfile
  * @param {Object} req - L'objet request d'Express, contenant les informations de l'utilisateur connecté.
  * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
  * @returns {Promise<void>} Renvoie une réponse HTTP avec les informations utilisateur ou une erreur.
- *
  * @example
  * // Route protégée pour récupérer le profil utilisateur
  * router.get('/user', verifyUserToken, getUserProfile);
@@ -118,7 +116,6 @@ router.post('/user/updateName', verifyUserToken, updateuserName);
  * @example
  * // Route pour mettre à jour l'email de l'utilisateur
  * router.post('/user/updateEmail', verifyUserToken, updateuserEmail);
- *
  */
 async function updateuserEmail(req, res) {
     const user = {

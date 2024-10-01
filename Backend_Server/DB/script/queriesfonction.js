@@ -111,6 +111,101 @@ const updateEmail = async user => {
     return profile;
 }
 
+/**
+ * Insère le token google dans la base de données.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ * Besoin de:
+ * - user_id
+ * - user_email
+ * - access_token
+ * - refresh_token
+ * - scope
+ * - token_type
+ * - expiry_date
+ */
+const googleAddTokenDB = async user => {
+    const profile = await query(queries.googleAddTokenDB, [user.user_id, user.user_email, user.access_token, user.refresh_token, user.scope, user.token_type, user.expiry_date]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère la liste des actions.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const getActions = async action => {
+    const profile = await query(queries.getActions);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère l'action en fonction de son id.
+ * @param {Object} action - Les informations de l'action necessaire : id
+ */
+const getActionFromId = async action => {
+    const profile = await query(queries.getActionFromId, [action.id])
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère l'action en fonction de son composant.
+ * @param {Object} action - Les informations de l'action necessaire : component
+ */
+const getActionFromComponent = async action => {
+    const profile = await query(queries.getActionFromComponent, [action.component])
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère l'action en fonction de son nom.
+ * @param {Object} action - Les informations de l'action necessaire : name
+ */
+const getActionFromName = async action => {
+    const profile = await query(queries.getActionFromName, [action.name])
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Insère une nouvelle action dans la base de données.
+ * @param {Object} action - Les informations de l'action necessaire : component, name, action
+ */
+const setActions = async action => {
+    const profile = await query(queries.setActions, [action.component, action.name, action.action])
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Met à jour les actions.
+ * @param {Object} action - Les informations de l'action necessaire : component, name, action, id
+ */
+const updateActions = async action => {
+    const profile = await query(queries.updateActions, [action.component, action.name, action.action, action.id])
+    if (profile.length === 0)
+        return { error: 'Action non existante' };
+    return profile;
+}
+
+/**
+ * Verifie si l'action existe dans la base de donnée.
+ * @param {Object} action - Les informations de l'action necessaire : component, name
+ */
+const Actionexist = async action => {
+    const profile = await query(queries.Actionexist, [action.component, action.name]);
+    return profile.length !== 0;
+}
+
+
 module.exports = {
     loginUser,
     registerUser,
@@ -119,5 +214,13 @@ module.exports = {
     updatePassword,
     getUserPassword,
     updateName,
-    updateEmail
+    updateEmail,
+    googleAddTokenDB,
+    getActions,
+    getActionFromId,
+    getActionFromComponent,
+    getActionFromName,
+    setActions,
+    updateActions,
+    Actionexist
 };

@@ -1,5 +1,3 @@
--- createDB.sql
-
 CREATE DATABASE IF NOT EXISTS AREA_DB;
 
 USE AREA_DB;
@@ -17,4 +15,32 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS googleToken (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    user_mail VARCHAR(255) NOT NULL,
+    access_token VARCHAR(255) NOT NULL,
+    refresh_token VARCHAR(255) NOT NULL,
+    scope VARCHAR(255) NOT NULL,
+    token_type VARCHAR(255) NOT NULL,
+    expiry_date INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS actionReaction (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    user_mail VARCHAR(255) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    assignments TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS actions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    component VARCHAR(255) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    action VARCHAR(255) NOT NULL
 );

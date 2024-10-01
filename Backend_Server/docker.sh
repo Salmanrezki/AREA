@@ -32,7 +32,7 @@ start() {
 
 # Fonction pour installer les dépendances
 reset () {
-    docker-compose down
+    docker-compose down -v
     docker volume rm backend_server_db_data
     docker-compose up --build
 }
@@ -42,7 +42,7 @@ build() {
     sudo docker-compose up --build
 }
 
-resetbuilde() {
+resetbuild() {
     docker-compose down
     docker-compose up --build
 }
@@ -74,7 +74,7 @@ case "$1" in
         exit 0
         ;;
     -rb|--reset-build)
-        resetbuilde
+        resetbuild
         exit 0
         ;;
     -t|--test)

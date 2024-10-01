@@ -69,7 +69,6 @@ async function handleTokens() {
         const newWebToken = generateToken();
         await insertToken('mobile', newMobileToken);
         await insertToken('web', newWebToken);
-        console.log('Nouveaux tokens générés et sauvegardés dans la base de données.');
         return { mobileAppToken: newMobileToken, webAppToken: newWebToken };
     }
     return { mobileAppToken, webAppToken };
