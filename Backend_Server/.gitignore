@@ -1,3 +1,4 @@
 .env
 DB/db_backups
 package-lock.json
+node_modules

@@ -9,6 +9,16 @@ const { handleTokens } = require('../DB/script/database');
 const app = express();
 require('dotenv').config();
 const API_PORT = process.env.API_PORT;
+const cors = require('cors');
+
+/**
+ * Middleware pour autoriser les requêtes CORS.
+ */
+app.use(cors({
+    origin: 'http://localhost:5173',
+    methods: ['GET', 'POST'],
+    allowedHeaders: ['Authorization', 'Content-Type'],
+}));
 
 app.use(express.json());
 

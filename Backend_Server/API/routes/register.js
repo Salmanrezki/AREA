@@ -52,6 +52,6 @@ async function registerNewUser(req, res) {
     }
 }
 
-router.get('/register', verifyToken, registerNewUser);
+router.post('/register', verifyToken, registerNewUser);
 
 module.exports = router;
