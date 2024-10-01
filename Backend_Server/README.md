@@ -48,8 +48,33 @@ Pour exécuter le programme, il vous suffit d'exécuter le script `docker.sh` av
 -rb: rebuild le projet
 -b: Build le docker.
 -h: Pour en savoir plus
--t: Test simple de creation de user et de login
+-t: Test
 ```
+
+## Test avec jest
+
+Des tests sont réalisés avec Jest, et ils sont situés dans le même dossier que les fichiers correspondants. Par exemple, le fichier `login.js` aura son test dans `login.test.js`.
+
+### Exécution des Tests
+
+Pour exécuter les tests, vous pouvez utiliser le script `docker.sh` avec l'option `-t`. Cela exécutera tous les tests à l'intérieur du conteneur Docker. Utilisez la commande suivante :
+
+```bash
+./docker.sh -t
+```
+
+### Structure des Tests
+
+Chaque route ou fonctionnalité importante du backend doit avoir son propre fichier de test, par exemple :
+
+- `login.test.js` pour les tests de connexion
+- `register.test.js` pour les tests d'inscription
+
+Les tests incluent des scénarios pour les réponses réussies, ainsi que pour les erreurs potentielles, ce qui garantit que l'application se comporte comme prévu dans différentes situations.
+
+### Note
+
+Assurez-vous que les bases de données de test sont configurées correctement et que les utilisateurs de test sont créés avant d'exécuter les tests, afin d'éviter des échecs dus à des données manquantes.
 
 ## Fonctionnement du Login/Register
 
