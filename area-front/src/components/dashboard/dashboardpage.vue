@@ -7,6 +7,7 @@
         <v-btn color="primary">Load Config</v-btn>
         <v-btn color="primary">Save Config</v-btn>
       </div>
+
       <!-- block displayed elements -->
       <div class="modules-list">
         <v-card>
@@ -20,8 +21,7 @@
                       <v-img :src="module.icon" class="module-image"></v-img>
                       <v-list-item-title>{{ module.name }}</v-list-item-title>
                     </v-content>
-                    <v-spacer class="d-spacer">
-                    </v-spacer>
+                    <v-spacer class="d-spacer"></v-spacer>
                   </v-list-item-content>
                 </v-list-item>
               </v-list-item-group>
@@ -35,6 +35,7 @@
 
 <script>
 import HeaderPage from '../header.vue';
+import axios from 'axios';
 
 export default {
   name: 'DashboardPage',
@@ -43,79 +44,54 @@ export default {
   },
   data() {
     return {
+      info: {
+        username: '',
+        email: '',
+        role: '',
+      },
       modules: [
         {
           background: 'red',
           name: 'Youtube',
-          icon: 'src/assets/modules/youtube.webp'
+          icon: 'src/assets/modules/youtube.webp',
         },
         {
           background: 'linear-gradient(to right, #833ab4, #fd1d1d, #fcb045)',
           name: '2',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
+          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0',
         },
         {
           background: '#6441a5',
           name: 'Twitch',
-          icon: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/twitch-white-icon.png'
+          icon: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/twitch-white-icon.png',
         },
-        {
-          name: 'Module 4',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 1',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 2',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 3',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Moduuuuuuule 4',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Instagram',
-          background: 'linear-gradient(to right, #833ab4, #fd1d1d, #fcb045)',
-          icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4vtphMtxRWfK6nO2CIbGfSETyEs79Dr6oPw&s'
-        },
-        {
-          name: '2',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 3',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 4',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 1',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 2',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Module 3',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        },
-        {
-          name: 'Moduuuuuuule 4',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0'
-        }
-      ]
-    }
+        // autres modules...
+      ],
+    };
+  },
+  async mounted(){
+    // Appel de l'API pour obtenir les informations utilisateur dès que la page est montée
+    try {
+        const token = sessionStorage.getItem('authToken');
+        console.log(token);
+        const response = await axios.get('http://localhost:4242/user', {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        const userData = response.data.userInfo[0]; // Accès à l'utilisateur via le tableau
+        console.log('User data:', userData);
+
+        // Stockage des informations utilisateur
+        this.info.username = userData.name;
+        this.info.email = userData.email;
+        this.info.password = userData.password;
+
+      } catch (error) {
+        console.error('Error fetching user info:', error);
+      }
   }
-}
+};
 </script>
 
 <style scoped>

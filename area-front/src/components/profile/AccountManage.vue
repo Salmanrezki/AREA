@@ -7,13 +7,12 @@
           <h2 class="text-center">Paramètre du compte</h2>
         </v-col>
       </v-row>
-  
       <!-- Modification de l'email -->
       <v-row class="setting">
         <v-col cols="12" md="6">
-          <v-text-field 
-            label="Email" 
-            v-model="user.email" 
+          <v-text-field
+            label="Email"
+            v-model="user.email"
             :readonly="!editMode.email"
             placeholder="Votre nouvel email"
             outlined
@@ -25,35 +24,48 @@
           </v-btn>
         </v-col>
       </v-row>
-  
-      <!-- Modification du mot de passe -->
-      <v-row class="setting">
-        <v-col cols="12" md="6">
-          <v-text-field 
-            label="Mot de passe"
-            type="password"
-            v-model="user.password"
-            :readonly="!editMode.password"
-            placeholder="Nouveau mot de passe"
-            outlined
-          />
-        </v-col>
-        <v-col cols="12" md="6">
-          <v-text-field 
-            label="Confirmer le mot de passe"
-            type="password"
-            v-model="user.confirmPassword"
-            :readonly="!editMode.password"
-            placeholder="Confirmer le mot de passe"
-            outlined
-          />
-        </v-col>
-        <v-col cols="12" class="text-right">
-          <v-btn @click="toggleEdit('password')" color="primary">
-            {{ editMode.password ? 'Enregistrer' : 'Modifier' }}
-          </v-btn>
-        </v-col>
-      </v-row>
+
+    <!-- Modification du mot de passe -->
+    <v-row class="setting">
+      <v-col cols="12" md="6">
+        <v-text-field
+          :type="showPassword ? 'text' : 'password'"
+          label="Mot de passe actuel"
+          v-model="user.actualPassword"
+          placeholder="Votre mot de passe actuel"
+          outlined
+          append-icon="mdi-eye"
+          @click:append="togglePasswordVisibility"
+        />
+      </v-col>
+      <v-col cols="12" md="6">
+        <v-text-field
+          :type="showPassword ? 'text' : 'password'"
+          label="Nouveau mot de passe"
+          v-model="user.password"
+          placeholder="Nouveau mot de passe"
+          outlined
+          append-icon="mdi-eye"
+          @click:append="togglePasswordVisibility"
+        />
+      </v-col>
+      <v-col cols="12" md="6">
+        <v-text-field
+          :type="showConfirmPassword ? 'text' : 'password'"
+          label="Confirmer le mot de passe"
+          v-model="user.confirmPassword"
+          placeholder="Confirmer le mot de passe"
+          outlined
+          append-icon="mdi-eye"
+          @click:append="toggleConfirmPasswordVisibility"
+        />
+      </v-col>
+      <v-col cols="12" class="text-left">
+        <v-btn @click="updateField('password')" color="primary">
+          Enregistrer
+        </v-btn>
+      </v-col>
+    </v-row>
   
       <!-- Modification du nom -->
       <v-row class="setting">
@@ -85,7 +97,7 @@
       <!-- Supprimer le compte -->
       <v-row>
         <v-col cols="12" class="text-right">
-          <v-btn text @click="deleteAccount" color="red">
+          <v-btn text @click="toggleEdit('deleteAccount')" color="red">
             Supprimer le compte
           </v-btn>
         </v-col>
@@ -102,10 +114,12 @@
       </v-dialog>
     </v-container>
   </template>
-  
 
 <script>
 import HeaderPage from '../header.vue';
+import axios from 'axios';
+import bcrypt from 'bcryptjs';
+
 export default {
   components: {
     HeaderPage,
@@ -114,11 +128,16 @@ export default {
     return {
       user: {
         email: '',
+        actualPassword: '',
         password: '',
         confirmPassword: '',
         name: '',
         gender: 'male',
         job: ''
+      },
+      info: {
+        username: '',
+        email: '',
       },
       editMode: {
         email: false,
@@ -127,36 +146,129 @@ export default {
         gender: false,
         job: false
       },
+      showPassword: false,
+      showConfirmPassword: false,
       showPopup: false,
-      popupMessage: ''
+      popupMessage: '',
+      serverUrl: import.meta.env.VITE_SERVER_URL,
     };
   },
   methods: {
+    togglePasswordVisibility() {
+      this.showPassword = !this.showPassword;
+    },
+    toggleConfirmPasswordVisibility() {
+      this.showConfirmPassword = !this.showConfirmPassword;
+    },
     toggleEdit(field) {
       if (this.editMode[field]) {
-        // Vérifie si les mots de passe correspondent lors de la modification
-        if (field === 'password' && this.user.password !== this.user.confirmPassword) {
-          this.showPopupMessage("Les mots de passe ne correspondent pas.");
+        if (field === 'email' && this.user.email === this.info.email) {
+          this.showPopupMessage("Votre email n'a pas changé.");
+          return;
+        }
+        if (field === 'name' && this.user.name === this.info.username) {
+          this.showPopupMessage("Votre nom n'a pas changé.");
           return;
         }
         this.updateField(field);
       }
       this.editMode[field] = !this.editMode[field];
     },
+    async updatePassword() {
+      if (!this.user.actualPassword || !this.user.password || !this.user.confirmPassword) {
+        this.showPopupMessage("Veuillez remplir tous les champs.");
+        return;
+      }
+      if (this.user.password !== this.user.confirmPassword) {
+        this.showPopupMessage("Les mots de passe ne correspondent pas.");
+        return;
+      }
+      try {
+        const token = sessionStorage.getItem('authToken');
+        const hashedPassword = await bcrypt.hash(this.user.password, 10);
+        const url = this.serverUrl + `/user/updatePassword?actualpassword=${encodeURIComponent(this.user.actualPassword)}&Newpassword=${encodeURIComponent(hashedPassword)}`;
+        const response = await axios.post(url, null, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+          },
+        });
+        if (response.data.error) {
+          this.showPopupMessage(response.data.error);
+        } else {
+          this.showPopupMessage('Votre mot de passe a été mis à jour.');
+        }
+      } catch (error) {
+        console.error('Error during password update:', error);
+        this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
+      }
+    },
+    async updateName() {
+      try {
+        const token = sessionStorage.getItem('authToken');
+        const url = this.serverUrl + `/user/updateName?newName=${encodeURIComponent(this.user.name)}`;
+        const response = await axios.post(url, null, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+          },
+        });
+        if (response.data.error) {
+          this.showPopupMessage(response.data.error);
+        } else {
+          this.showPopupMessage('Votre nom a été mis à jour.');
+        }
+      } catch (error) {
+        console.error('Error during name update:', error);
+        this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
+      }
+    },
+    async updateEmail() {
+      const token = sessionStorage.getItem('authToken');
+      const url = this.serverUrl + `/user/updateEmail?newEmail=${encodeURIComponent(this.user.email)}`;
+
+      try {
+        const response = await axios.post(url, null, {
+          headers: {
+              'Authorization': `Bearer ${token}`,
+          },
+        })
+        sessionStorage.setItem('authToken', response.data.token);
+        this.showPopupMessage('Votre email a été mis à jour.');
+      } catch (error) {
+        console.error('Error during email update:', error);
+        this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
+      }
+    },
+    async deleteAcount() {
+      try  {
+        const token = sessionStorage.getItem('authToken');
+        const url = this.serverUrl + '/eraseAccount';
+        const response = await axios.get(url, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+          },
+        });
+      } catch (error) {
+        console.error('Error during name update:', error);
+        this.showPopupMessage("Une erreur est survenue. Veuillez réessayer.");
+      }
+    },
     updateField(field) {
-      // Logique pour mettre à jour une information du compte
-      console.log(`Information "${field}" mise à jour:`, this.user[field]);
-      this.showPopupMessage(`Votre ${field} a été mis à jour.`);
+      if (field === 'password') {
+        this.updatePassword();
+      } else if (field === 'name') {
+        this.updateName();
+      } else if (field === 'email') {
+        this.updateEmail();
+      } else if (field === 'deleteAccount') {
+        if (confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.')) {
+          this.deleteAcount();
+          this.showPopupMessage('Votre compte a été supprimé.');
+          this.$router.push('/');
+        }
+      }
     },
     returnDashboard() {
       this.$router.push('/dashboard');
-    },
-    deleteAccount() {
-      // Logique pour supprimer le compte
-      if (confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.')) {
-        console.log('Compte supprimé.');
-        this.showPopupMessage('Votre compte a été supprimé.');
-      }
     },
     showPopupMessage(message) {
       this.popupMessage = message;
@@ -165,6 +277,21 @@ export default {
     closePopup() {
       this.showPopup = false;
     }
+  },
+  async mounted(){
+    try {
+        const token = sessionStorage.getItem('authToken');
+        const response = await axios.get('http://localhost:4242/user', {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        const userData = response.data.userInfo[0];
+        this.user.name = userData.name;
+        this.user.email = userData.email;
+      } catch (error) {
+        console.error('Error fetching user info:', error);
+      }
   }
 };
 </script>
