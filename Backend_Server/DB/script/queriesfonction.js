@@ -131,6 +131,17 @@ const googleAddTokenDB = async user => {
 }
 
 /**
+ * Verifie si le token google existe dans la base de donnée.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ * Besoin de:
+ * - user_id
+ */
+const googleTokenExist = async user => {
+    const profile = await query(queries.googleTokenExist, [user.user_id]);
+    return profile.length !== 0;
+}
+
+/**
  * Récupère la liste des actions.
  * @param {Object} user - Les informations de l'utilisateur necessaire : email
  */
@@ -205,6 +216,49 @@ const Actionexist = async action => {
     return profile.length !== 0;
 }
 
+/**
+ * Insère une nouvelle actionReaction dans la base de données.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id, user_mail, name, assignments, links
+ */
+const setActionReaction = async action => {
+    const profile = await query(queries.setActionReaction, [action.user_id, action.user_email, action.name, action.assignments, action.links]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Récupère l'actionReaction en fonction de l'action.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id
+ */
+const getActionReaction = async action => {
+    const profile = await query(queries.getActionReaction, [action.user_id, action.name]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Récupère toutes les actionsReaction de l'utilisateur.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id
+ */
+const getAllActionReaction = async action => {
+    const profile = await query(queries.getAllActionReaction, [action.user_id]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Supprime l'actionReaction dans la base de données.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id, name
+ */
+const removeActionReaction = async action => {
+    const profile = await query(queries.removeActionReaction, [action.user_id, action.name]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
 
 module.exports = {
     loginUser,
@@ -222,5 +276,10 @@ module.exports = {
     getActionFromName,
     setActions,
     updateActions,
-    Actionexist
+    Actionexist,
+    googleTokenExist,
+    setActionReaction,
+    getActionReaction,
+    removeActionReaction,
+    getAllActionReaction
 };

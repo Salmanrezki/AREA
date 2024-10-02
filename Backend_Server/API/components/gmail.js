@@ -10,32 +10,14 @@ const router = express.Router();
 const { google } = require('googleapis');
 const { googleAddTokenDB } = require('../../DB/script/queriesfonction');
 const { getActionFromComponent } = require('../../DB/script/queriesfonction');
+const { verifyUserToken } = require('../middleware/auth');
+const { getProfile } = require('../../DB/script/queriesfonction');
+const { googleTokenExist } = require('../../DB/script/queriesfonction');
 
 const SCOPES = [
     'https://www.googleapis.com/auth/gmail.readonly',
     'https://www.googleapis.com/auth/calendar.events'
 ];
-
-// token.json
-// {"access_token":"ya29.a0AcM612wpgzECZ9skeC-fXZ6rvG82yXTWIYLwvrXiY3KVn9d1PyjVQ1YhSSG25CQ8cJra8D_WQovzaXwkS2rPn3veIXgRhM0nlqFbQk26vRmR4CEeH3ReEZSerdOK1ZGSqLIX9KokazFZmN7_vT2qoIJ3McvIQaiie8q48C9zaCgYKAdgSARMSFQHGX2Mi7Rc7nH3nUrhqamBs4QYZlw0175","refresh_token":"1//03QRXNAB5s_7ZCgYIARAAGAMSNwF-L9IrAVmcVIKNN3d8jIFgYmdKQSY_-GNoU9OzdTObBjd2fUlTjECOPeVg2fRSVt6II7ipGxc","scope":"https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/gmail.readonly","token_type":"Bearer","expiry_date":1727096308319}
-
-// credentials.json
-// {
-//     "installed":
-//     {
-//         "client_id":"1052613902930-imbaod2evqvckj9j2lte9idlv4lcjs66.apps.googleusercontent.com",
-//         "project_id":"area-436507",
-//         "auth_uri":"https://accounts.google.com/o/oauth2/auth",
-//         "token_uri":"https://oauth2.googleapis.com/token",
-//         "auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs",
-//         "client_secret":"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",
-//         "redirect_uris":["http://localhost:3000/oauth2callback"]
-//     }
-// }
-
-async function addtokenkDB() {
-
-}
 
 /**
  * Connecte l'utilisateur à son compte Google.
@@ -67,16 +49,48 @@ async function connectionGoogle(req, res) {
         client_secret: req.body.client_secret,
         redirect_uris: req.body.redirect_uris,
     };
-
     const { client_id, client_secret, redirect_uris } = credentials;
     const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
-    const authUrl = oAuth2Client.generateAuthUrl({
-        access_type: 'offline',
-        scope: SCOPES,
-    });
+    const profile = await getProfile(req.user);
+    if (!profile || profile.error) {
+        res.status(400).json({ error: 'Utilisateur non existant' });
+        return;
+    }
+    credentials.redirect_uris = "http://localhost:4242/oauth2callback";
+    const user = { user_id: profile[0].id, user_email: profile[0].email };
+    const tokenExist = await googleTokenExist(user);
+    if (tokenExist) {
+        res.status(200).json({ message: 'Token existant' });
+        return;
+    }
+    const authUrl = oAuth2Client.generateAuthUrl({ access_type: 'offline', scope: SCOPES });
     res.status(200).json({ authUrl });
+    return new Promise((resolve, reject) => {
+        router.get('/oauth2callback', async (req, res) => {
+            const code = req.query.code;
+            res.send('Authentication successful! You can close this window.');
+            try {
+                const { tokens } = await oAuth2Client.getToken(code);
+                oAuth2Client.setCredentials(tokens);
+                const user = {
+                    user_id: profile[0].id,
+                    user_email: profile[0].email,
+                    access_token: tokens.access_token,
+                    refresh_token: tokens.refresh_token,
+                    scope: tokens.scope,
+                    token_type: tokens.token_type,
+                    expiry_date: tokens.expiry_date,
+                };
+                await googleAddTokenDB(user);
+                resolve(oAuth2Client);
+            } catch (error) {
+                reject('Error retrieving access token', error);
+            }
+        }
+        );
+    });
 }
-router.post('/components/gmail/connect', connectionGoogle);
+router.post('/components/gmail/connect', verifyUserToken, connectionGoogle);
 
 /**
  * Récupère la liste des composants Gmail disponibles.
@@ -94,6 +108,6 @@ async function getGmailComponents(req, res) {
     const actionList = await getActionFromComponent(action);
     res.status(200).json(actionList);
 }
-router.get('/components/gmail', getGmailComponents);
+router.get('/components/gmail', verifyUserToken, getGmailComponents);
 
 module.exports = router;

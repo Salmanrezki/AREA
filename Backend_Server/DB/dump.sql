@@ -19,13 +19,13 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE TABLE IF NOT EXISTS googleToken (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    user_mail VARCHAR(255) NOT NULL,
+    user_id VARCHAR(255) NOT NULL,
+    user_email VARCHAR(255) NOT NULL,
     access_token VARCHAR(255) NOT NULL,
     refresh_token VARCHAR(255) NOT NULL,
     scope VARCHAR(255) NOT NULL,
     token_type VARCHAR(255) NOT NULL,
-    expiry_date INT NOT NULL,
+    expiry_date VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS actionReaction (
     user_mail VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
     assignments TEXT NOT NULL,
+    links TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

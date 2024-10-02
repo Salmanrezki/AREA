@@ -8,6 +8,7 @@
 const express = require('express');
 const router = express.Router();
 const { getActions } = require('../../DB/script/queriesfonction');
+const { verifyUserToken } = require('../middleware/auth');
 
 /**
  * Récupère la liste des composants disponibles.
@@ -30,6 +31,6 @@ async function getComponents(req, res) {
     }
     res.status(200).json(comp);
 }
-router.get('/components', getComponents);
+router.get('/components', verifyUserToken, getComponents);
 
 module.exports = router;

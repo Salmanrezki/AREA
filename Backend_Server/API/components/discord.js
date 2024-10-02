@@ -8,6 +8,7 @@
 const express = require('express');
 const router = express.Router();
 const { getActionFromComponent } = require('../../DB/script/queriesfonction');
+const { verifyUserToken } = require('../middleware/auth');
 
 /**
  * Récupère la liste des composants Discord disponibles.
@@ -25,6 +26,6 @@ async function getDiscordComponents(req, res) {
     const actionList = await getActionFromComponent(action);
     res.status(200).json(actionList);
 }
-router.get('/components/discord', getDiscordComponents);
+router.get('/components/discord', verifyUserToken, getDiscordComponents);
 
 module.exports = router;

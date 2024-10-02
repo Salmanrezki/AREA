@@ -37,6 +37,7 @@ const routes = [
     './components/components',
     './components/gmail',
     './components/discord',
+    './action_reaction/action_reaction',
 ].map(require);
 
 routes.forEach(route => app.use('/', route));

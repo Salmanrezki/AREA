@@ -6,7 +6,7 @@
     },
     {
         "component": "gmail",
-        "name": "getmail",
+        "name": "waitemail",
         "action": "getmail.js"
     },
     {

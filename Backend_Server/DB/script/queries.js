@@ -14,6 +14,7 @@ const queries = {
     updateEmail: 'UPDATE users SET email = ? WHERE email = ?',
     updateName: 'UPDATE users SET name = ? WHERE email = ?',
     googleAddTokenDB: 'INSERT INTO googleToken (user_id, user_email, access_token, refresh_token, scope, token_type, expiry_date) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    googleTokenExist: 'SELECT * FROM googleToken WHERE user_id = ?',
     getActions: 'SELECT * FROM actions',
     getActionFromId: 'SELECT * FROM actions WHERE id = ?',
     getActionFromComponent: 'SELECT * FROM actions WHERE component = ?',
@@ -21,6 +22,10 @@ const queries = {
     Actionexist: 'SELECT * FROM actions WHERE component = ? AND name = ?',
     setActions: 'INSERT INTO actions (component, name, action) VALUES (?, ?, ?)',
     updateActions: 'UPDATE actions SET component = ?, name = ?, action = ? WHERE id = ?',
+    setActionReaction: 'INSERT INTO actionReaction (user_id, user_mail, name, assignments, links) VALUES (?, ?, ?, ?, ?)',
+    getActionReaction: 'SELECT * FROM actionReaction WHERE user_id = ? and name = ?',
+    getAllActionReaction: 'SELECT * FROM actionReaction WHERE user_id = ?',
+    removeActionReaction: 'DELETE FROM actionReaction WHERE user_id = ? and name = ?',
 };
 
 module.exports = queries;
