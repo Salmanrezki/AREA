@@ -7,6 +7,7 @@ import PoliciesPage from '../components/profile/Policiespage.vue';
 import AccountManagePage from '../components/profile/AccountManage.vue';
 import AboutPage from '../components/profile/Aboutpage.vue';
 import ContactPage from '../components/profile/Contactpage.vue';
+import FileParserPage from '../components/Parser/ParseCredentials.vue';
 import axios from 'axios';
 
 const routes = [
@@ -18,6 +19,8 @@ const routes = [
   { path: '/account-management', component: AccountManagePage},
   { path: '/contact', component: ContactPage},
   { path: '/privacy-policies', component: PoliciesPage},
+  { path: '/parser', component: FileParserPage},
+
 ];
 
 const router = createRouter({
