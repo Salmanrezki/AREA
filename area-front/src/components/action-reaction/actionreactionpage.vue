@@ -1,4 +1,41 @@
 <template>
+  <div class="d-block modules-menu">
+    <div v-for="(moduleData, moduleName) in modules_data_dict" :key="moduleName">
+      <v-btn class="mr-2">
+        <v-icon class="menu-status"
+          :color="moduleData.status === 'connected' ? 'green' : '#a11'"
+        >
+          mdi-circle
+        </v-icon>
+        {{ moduleName }}
+      </v-btn>
+      <v-if v-show="moduleData.status === 'connected'">
+        <div v-for="node in moduleData.data" :key="node.id" class="module-block"
+        @click="rectangles.push({
+          id: rectangles.length + 1,
+          name: node.name,
+          style: {
+            width: '80px',
+            height: '80px',
+            backgroundColor: '#42a5f5',
+            position: 'absolute',
+            top: '100px',
+            left: '100px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#fff',
+            fontWeight: 'bold',
+            textAlign: 'center',
+            borderRadius: '8px',  // Bordures arrondies
+            boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
+          },
+        })">
+          {{ node.name }}
+        </div>
+      </v-if>
+    </div>
+  </div>
   <div>
     <HeaderPage />  
     <v-container class="mt-5">
@@ -43,6 +80,7 @@
 
 <script>
 import HeaderPage from '../header.vue';
+import axios from 'axios';
 
 export default {
   name: 'ActionReactionPage',
@@ -51,13 +89,9 @@ export default {
   },
   data() {
     return {
-      nodes: [
-        { id: 1, name: 'Instagram', x: 100, y: 100 },
-        { id: 2, name: 'Facebook', x: 200, y: 200 },
-        { id: 3, name: 'Google', x: 300, y: 300 },
-        { id: 4, name: 'Discord', x: 400, y: 50 },
-        { id: 5, name: 'YouTube', x: 60, y: 190 },
-      ],
+      modules: [],
+      modules_data_dict: {},
+      nodes: [],
       rectangles: [],
       dragging: false,
       draggedRectangleId: null,
@@ -66,38 +100,111 @@ export default {
       selectedRectangles: [],  // Rectangles sélectionnés pour créer une connexion
       connections: [],  // Liste des connexions (lignes) entre rectangles
       dashOffset: 0,  // Décalage pour l'animation des pointillés
+      serverUrl: import.meta.env.VITE_SERVER_URL
     };
   },
   mounted() {
+    this.updateData();
     this.createRectangles();
     this.resizeCanvas();
     window.addEventListener('resize', this.resizeCanvas);
     this.animate();  // Démarrer l'animation
   },
   methods: {
-    // Crée les rectangles au démarrage
+
+    
+    async getModuleAssets(module) {
+      try {
+        const token = sessionStorage.getItem('authToken');
+        const url = this.serverUrl + '/components/' + module;
+        const response = await axios.get(url, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+              },
+            });
+          console.log(response.data);
+          return response.data;
+      } catch (error) {
+        console.error('Error during password update:', error);
+          return;
+      }
+    },
+
+    async updateData() {
+      this.modules = await this.getComponents();
+      for (let component of this.modules) {
+        this.modules_data_dict[component] = {
+          data: this.modules[component],
+          status: await this.getComponentStatus(component)
+        };
+        this.modules_data_dict[component].data = [];
+        if (this.modules_data_dict[component].status === 'connected')
+          for (let node of await this.getModuleAssets(component)) {
+            this.modules_data_dict[component].data.push({
+              id: node.id,
+              name: node.name,
+              action: node.action
+            });
+          }
+      }
+    },
+
+    async getComponents() {
+      try {
+        const token = sessionStorage.getItem('authToken');
+        const url = this.serverUrl + '/components';
+        const response = await axios.get(url, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+              },
+            });
+          return response.data;
+      } catch (error) {
+          console.error('Error during password update:', error);
+          return;
+      }
+    },
+
+    async getComponentStatus(component) {
+      try {
+        const token = sessionStorage.getItem('authToken');
+        const url = this.serverUrl + '/components/' + component + '/status';
+        const response = await axios.get(url, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+              },
+            });
+          return response.data.message;
+      } catch (error) {
+          console.error('Error during password update:', error);
+          return;
+      }
+    },
+
     createRectangles() {
-      for (let node of this.nodes) {
-        this.rectangles.push({
-          id: node.id,
-          name: node.name,
-          style: {
-            width: '80px',
-            height: '80px',
-            backgroundColor: '#42a5f5',
-            position: 'absolute',
-            top: `${node.y}px`,
-            left: `${node.x}px`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#fff',
-            fontWeight: 'bold',
-            textAlign: 'center',
-            borderRadius: '8px',  // Bordures arrondies
-            boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
-          },
-        });
+      for (let row of this.nodes) {
+        for (let node of row) {
+          this.rectangles.push({
+            id: node.id,
+            name: node.name,
+            style: {
+              width: '80px',
+              height: '80px',
+              backgroundColor: '#42a5f5',
+              position: 'absolute',
+              top: `${node.y}px`,
+              left: `${node.x}px`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#fff',
+              fontWeight: 'bold',
+              textAlign: 'center',
+              borderRadius: '8px',  // Bordures arrondies
+              boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
+            },
+          });
+        }
       }
     },
 
@@ -170,43 +277,13 @@ export default {
       const cp2Y = toY;
 
       ctx.beginPath();
-      ctx.setLineDash([5, 15]);  // Définir les pointillés
+      ctx.setLineDash([10, 15]);  // Définir les pointillés
       ctx.lineDashOffset = this.dashOffset;  // Définir le décalage pour l'animation
       ctx.moveTo(fromX, fromY);
       ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, toX, toY);
       ctx.strokeStyle = '#444';  // Couleur des lignes
       ctx.lineWidth = 5;
       ctx.stroke();
-
-      // Dessiner la tête de la flèche
-      this.drawArrowDots(ctx, fromX, fromY, toX, toY);
-    },
-
-    // Dessine la tête de la flèche
-    drawArrowDots(ctx, fromX, fromY, toX, toY) {
-      // determine the intersection point on the two rectangles borders and draw dots (circles) there
-
-      const dx = toX - fromX;
-      const dy = toY - fromY;
-      const angle = Math.atan2(dy, dx);
-
-      const radius = 5;
-      const arrowLength = 10;
-
-      // Draw dots on the first rectangle
-      const dot1X = fromX + Math.cos(angle) * radius;
-      const dot1Y = fromY + Math.sin(angle) * radius;
-      ctx.beginPath();
-      ctx.arc(dot1X, dot1Y, 3, 0, Math.PI * 2);
-      ctx.fillStyle = '#444';
-      ctx.fill();
-
-      // Draw dots on the second rectangle
-      const dot2X = toX - Math.cos(angle) * radius;
-      const dot2Y = toY - Math.sin(angle) * radius;
-      ctx.beginPath();
-      ctx.arc(dot2X, dot2Y, 3, 0, Math.PI * 2);
-      ctx.fill();
     },
 
     // Commence le déplacement d'un rectangle
@@ -296,4 +373,62 @@ export default {
   font-size: 14px;
   color: white;
 }
+
+.modules-menu {
+  position: absolute;
+  background-color: #f3f3f3;
+  display: block;
+  width: 200px;
+  height: calc(100% - 64px);
+  justify-content: center;
+  margin-top: 0px;
+  padding: 10px;
+}
+
+.modules-menu .v-btn {
+  width: 100%;
+  height: 30px;
+  background-color: #0059ce;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.menu-status {
+  color: green;
+  position: absolute;
+  left: 5px;
+}
+
+.module-block {
+  position: relative;
+  background-color: white;
+  height: 100px;
+  color: rgb(68, 68, 68);
+  margin-left: auto;
+  padding-left: 5px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  /* text-align: center; */
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.module-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background-color: #3e92ff;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.module-block:hover {
+  background-color: #3e92ff;
+  color: white;
+  cursor: pointer;
+}
+
 </style>
