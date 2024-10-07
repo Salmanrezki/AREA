@@ -105,6 +105,7 @@ export default {
   },
   mounted() {
     this.updateData();
+    this.getProfile();
     this.createRectangles();
     this.resizeCanvas();
     window.addEventListener('resize', this.resizeCanvas);
@@ -175,6 +176,23 @@ export default {
               },
             });
           return response.data.message;
+      } catch (error) {
+          console.error('Error during password update:', error);
+          return;
+      }
+    },
+
+    async getProfile() {
+      try {
+        const token = sessionStorage.getItem('authToken');
+        const url = this.serverUrl + '/getActionReaction';
+        const response = await axios.post(url, null, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+              },
+            });
+          console.log(response.data);
+          return response.data;
       } catch (error) {
           console.error('Error during password update:', error);
           return;
