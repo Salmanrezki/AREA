@@ -2,7 +2,13 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** gmail
+** fichier contenant les routes pour les composants Gmail
+** les routes sont protégées par un token
+** voici les routes disponibles:
+** - /components/gmail
+** - /components/gmail/connect
+** - /components/gmail/disconnect
+** - /components/gmail/status
 */
 
 const express = require('express');
@@ -13,11 +19,31 @@ const { getActionFromComponent } = require('../../DB/script/queriesfonction');
 const { verifyUserToken } = require('../middleware/auth');
 const { getProfile } = require('../../DB/script/queriesfonction');
 const { googleTokenExist } = require('../../DB/script/queriesfonction');
+const { deleteGoogleToken } = require('../../DB/script/queriesfonction');
+require('dotenv').config();
 
 const SCOPES = [
     'https://www.googleapis.com/auth/gmail.readonly',
-    'https://www.googleapis.com/auth/calendar.events'
+    'https://www.googleapis.com/auth/gmail.send'
 ];
+
+/**
+ * Récupère la liste des composants Gmail disponibles.
+ * @async
+ * @function getGmailComponents
+ * @param {Object} req - L'objet request d'Express, contenant les informations de la requête.
+ * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
+ * @returns {Promise<void>} Renvoie une réponse HTTP avec la liste des composants Gmail disponibles.
+ * @example
+ * // Route pour récupérer la liste des composants Gmail
+ * router.get('/components/gmail', getGmailComponents);
+ */
+async function getGmailComponents(req, res) {
+    const action = { component: "gmail" };
+    const actionList = await getActionFromComponent(action);
+    res.status(200).json(actionList);
+}
+router.get('/components/gmail', verifyUserToken, getGmailComponents);
 
 /**
  * Connecte l'utilisateur à son compte Google.
@@ -56,7 +82,10 @@ async function connectionGoogle(req, res) {
         res.status(400).json({ error: 'Utilisateur non existant' });
         return;
     }
-    credentials.redirect_uris = "http://localhost:4242/oauth2callback";
+    credentials.redirect_uris = "http://${process.env.IP_SERVER}:${process.env.API_PORT}/oauth2callback";
+    const clientid = client_id;
+    const clientsecret = client_secret;
+    const redirecturis = credentials.redirect_uris;
     const user = { user_id: profile[0].id, user_email: profile[0].email };
     const tokenExist = await googleTokenExist(user);
     if (tokenExist) {
@@ -80,6 +109,9 @@ async function connectionGoogle(req, res) {
                     scope: tokens.scope,
                     token_type: tokens.token_type,
                     expiry_date: tokens.expiry_date,
+                    client_id: clientid,
+                    client_secret: clientsecret,
+                    redirect_uris: redirecturis,
                 };
                 await googleAddTokenDB(user);
                 resolve(oAuth2Client);
@@ -93,21 +125,54 @@ async function connectionGoogle(req, res) {
 router.post('/components/gmail/connect', verifyUserToken, connectionGoogle);
 
 /**
- * Récupère la liste des composants Gmail disponibles.
+ * Déconnecte l'utilisateur de son compte Google.
  * @async
- * @function getGmailComponents
+ * @function disconnectGoogle
  * @param {Object} req - L'objet request d'Express, contenant les informations de la requête.
  * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
- * @returns {Promise<void>} Renvoie une réponse HTTP avec la liste des composants Gmail disponibles.
+ * @returns {Promise<void>} Renvoie une réponse HTTP avec un message de confirmation.
  * @example
- * // Route pour récupérer la liste des composants Gmail
- * router.get('/components/gmail', getGmailComponents);
+ * // Route pour déconnecter l'utilisateur de son compte Google
+ * router.get('/components/gmail/disconnect', disconnectGoogle);
+ * // Renvoie une réponse HTTP avec un message de confirmation
+ * res.status(200).json({ message: 'Token supprimé' });
  */
-async function getGmailComponents(req, res) {
-    const action = { component: "gmail" };
-    const actionList = await getActionFromComponent(action);
-    res.status(200).json(actionList);
+async function disconnectGoogle(req, res) {
+    const profile = await getProfile(req.user);
+    if (!profile || profile.error) {
+        return res.status(400).json({ error: 'Utilisateur non existant' });
+    }
+    const user = { user_id: profile[0].id, user_email: profile[0].email };
+    const tokenExist = await googleTokenExist(user);
+    if (!tokenExist)
+        return res.status(400).json({ message: 'Token inexistant' });
+    await deleteGoogleToken(user);
+    res.status(200).json({ message: 'Token supprimé' });
 }
-router.get('/components/gmail', verifyUserToken, getGmailComponents);
+router.get('/components/gmail/disconnect', verifyUserToken, disconnectGoogle);
+
+/**
+ * Récupère le status de la connexion Gmail de l'utilisateur.
+ * @async
+ * @function getGmailstatus
+ * @param {Object} req - L'objet request d'Express, contenant les informations de la requête.
+ * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
+ * @returns {Promise<void>} Renvoie une réponse HTTP avec le status de la connexion Gmail.
+ * @example
+ * // Route pour récupérer le status de la connexion Gmail
+ * router.get('/components/gmail/status', getGmailstatus);
+ */
+async function getGmailstatus(req, res) {
+    const profile = await getProfile(req.user);
+    if (!profile || profile.error) {
+        return res.status(400).json({ error: 'Utilisateur non existant' });
+    }
+    const user = { user_id: profile[0].id, user_email: profile[0].email };
+    const tokenExist = await googleTokenExist(user);
+    if (!tokenExist)
+        return res.status(400).json({ message: 'disconnected' });
+    res.status(200).json({ message: 'connected' });
+}
+router.get('/components/gmail/status', verifyUserToken, getGmailstatus);
 
 module.exports = router;

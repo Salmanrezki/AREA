@@ -28,6 +28,8 @@ MYSQL_ROOT_PASSWORD=password
 MYSQL_DATABASE=AREA_DB
 MYSQL_USER=sammy
 MYSQL_PASSWORD=password
+
+IP_SERVER=localhost
 ```
 
 Assurez-vous de ne pas partager ce fichier publiquement, car il contient des informations sensibles.

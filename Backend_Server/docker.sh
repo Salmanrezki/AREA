@@ -5,12 +5,7 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 NC='\033[0m'
 
-BASE_URL="http://localhost:4242"
-TOKEN="token"
-NAME="John"
-SURNAME="Doe"
-EMAIL="johndoe@example.com"
-PASSWORD="123456"
+PASSWORD="password"
 
 # Fonction pour afficher l'aide
 show_help() {
@@ -32,7 +27,23 @@ start() {
 
 # Fonction pour installer les dépendances
 reset () {
-    docker-compose down -v
+    # demander une confirmation avec un mot de passe
+    echo -e "${RED}ATTENTION : Cette action va supprimer toutes les données de la base de données.${NC}"
+    read -p "Voulez-vous continuer ? (y/n) " -n 1 -r
+    echo
+    if [[ ! $REPLY =~ ^[Yy]$ ]]
+    then
+        exit 1
+    fi
+    # demander le mot de passe pour confirmer, contenu dans la variable PASSWORD
+    read -p "Entrez le mot de passe : " -s
+    echo
+    if [[ ! $REPLY == $PASSWORD ]]
+    then
+        echo -e "${RED}Mot de passe incorrect.${NC}"
+        exit 1
+    fi
+    docker-compose down
     docker volume rm backend_server_db_data
     docker-compose up --build
 }

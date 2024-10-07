@@ -2,7 +2,10 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** all
+** fichier contenant les routes pour les composants en général
+** les routes sont protégées par un token
+** voici les routes disponibles:
+** - /components
 */
 
 const express = require('express');

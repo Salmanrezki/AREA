@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** database
+** fichier contenant les fonctions pour stocker et récupérer les tokens de l'application
 */
 
 const mysql = require('mysql2');

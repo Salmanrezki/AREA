@@ -26,6 +26,9 @@ CREATE TABLE IF NOT EXISTS googleToken (
     scope VARCHAR(255) NOT NULL,
     token_type VARCHAR(255) NOT NULL,
     expiry_date VARCHAR(255) NOT NULL,
+    client_id VARCHAR(255) NOT NULL,
+    client_secret VARCHAR(255) NOT NULL,
+    redirect_uris VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -43,5 +46,6 @@ CREATE TABLE IF NOT EXISTS actions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     component VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
-    action VARCHAR(255) NOT NULL
+    action VARCHAR(255) NOT NULL,
+    params TEXT NOT NULL
 );

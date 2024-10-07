@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** queriesfonction
+** fichier contenant les fonctions pour les requêtes à la base de données
 */
 
 const queries = require('./queries');
@@ -124,7 +124,7 @@ const updateEmail = async user => {
  * - expiry_date
  */
 const googleAddTokenDB = async user => {
-    const profile = await query(queries.googleAddTokenDB, [user.user_id, user.user_email, user.access_token, user.refresh_token, user.scope, user.token_type, user.expiry_date]);
+    const profile = await query(queries.googleAddTokenDB, [user.user_id, user.user_email, user.access_token, user.refresh_token, user.scope, user.token_type, user.expiry_date, user.client_id, user.client_secret, user.redirect_uris]);
     if (profile.length === 0)
         return { error: 'Utilisateur non existant' };
     return profile;
@@ -139,6 +139,32 @@ const googleAddTokenDB = async user => {
 const googleTokenExist = async user => {
     const profile = await query(queries.googleTokenExist, [user.user_id]);
     return profile.length !== 0;
+}
+
+/**
+  * Supprime le token google de l'utilisateur.
+  * @param {Object} user - Les informations de l'utilisateur necessaire : email
+  * Besoin de:
+  * - user_id
+  */
+const deleteGoogleToken = async user => {
+    const profile = await query(queries.deleteGoogleToken, [user.user_id]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère le token google de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ * Besoin de:
+ * - user_email
+ */
+const getGoogleToken = async user => {
+    const profile = await query(queries.getGoogleToken, [user.user_email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
 }
 
 /**
@@ -190,7 +216,7 @@ const getActionFromName = async action => {
  * @param {Object} action - Les informations de l'action necessaire : component, name, action
  */
 const setActions = async action => {
-    const profile = await query(queries.setActions, [action.component, action.name, action.action])
+    const profile = await query(queries.setActions, [action.component, action.name, action.action, action.params])
     if (profile.length === 0)
         return { error: 'Action impossible' };
     return profile;
@@ -211,8 +237,8 @@ const updateActions = async action => {
  * Verifie si l'action existe dans la base de donnée.
  * @param {Object} action - Les informations de l'action necessaire : component, name
  */
-const Actionexist = async action => {
-    const profile = await query(queries.Actionexist, [action.component, action.name]);
+const ActionExist = async action => {
+    const profile = await query(queries.Actionexist, [action.component, action.name])
     return profile.length !== 0;
 }
 
@@ -260,6 +286,16 @@ const removeActionReaction = async action => {
     return profile;
 }
 
+/**
+ * Récupère toutes les actionsReaction de la base de données.
+ */
+const getActionReactionForServer = async () => {
+    const profile = await query(queries.getActionReactionForServer);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
 module.exports = {
     loginUser,
     registerUser,
@@ -276,10 +312,13 @@ module.exports = {
     getActionFromName,
     setActions,
     updateActions,
-    Actionexist,
+    ActionExist,
     googleTokenExist,
     setActionReaction,
     getActionReaction,
     removeActionReaction,
-    getAllActionReaction
+    getAllActionReaction,
+    getActionReactionForServer,
+    getGoogleToken,
+    deleteGoogleToken
 };

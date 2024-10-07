@@ -1,0 +1,33 @@
+[
+    {
+        "component": "gmail",
+        "name": "sendmail",
+        "action": "sendMail",
+        "params": [
+            {
+                "name": "to",
+                "type": "string"
+            },
+            {
+                "name": "subject",
+                "type": "string"
+            },
+            {
+                "name": "body",
+                "type": "string"
+            }
+        ]
+    },
+    {
+        "component": "gmail",
+        "name": "waitemail",
+        "action": "checkNewEmails",
+        "params": []
+    },
+    {
+        "component": "discord",
+        "name": "waitmessage",
+        "action": "waitmessage",
+        "params": []
+    }
+]

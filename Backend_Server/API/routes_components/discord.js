@@ -2,7 +2,10 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** discord
+** fichier contenant les routes pour les composants discord
+** les routes sont protégées par un token
+** voici les routes disponibles:
+** - /components/discord
 */
 
 const express = require('express');
