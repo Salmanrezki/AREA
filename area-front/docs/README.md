@@ -48,9 +48,15 @@ Cette page permet à l'utilisateur de s'inscrire sur l'application en fournissan
 
 # Dashboard
 
+Cette page constitue la page d'accueil du projet.
+
 # Action & Réaction
 
+Cette page sert à gérer les différentes actions et réactions. Elle propose une liste de services qui peuvent être connectés entre eux via des liens.
+
 # Profil
+
+Cette page contient des sous pages telques **Paramètre du compte** , **A propos**, **Contact**, **Politique privée**.
 
 ## Remarques
 
