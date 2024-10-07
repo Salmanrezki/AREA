@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** information
+** fichier contenant les routes pour les utilisateurs
 */
 
 const express = require('express');
@@ -20,13 +20,11 @@ const JWT_EXPIRATION = process.env.JWT_EXPIRATION;
 
 /**
  * Récupère les informations du profil de l'utilisateur connecté.
- *
  * @async
  * @function getUserProfile
  * @param {Object} req - L'objet request d'Express, contenant les informations de l'utilisateur connecté.
  * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
  * @returns {Promise<void>} Renvoie une réponse HTTP avec les informations utilisateur ou une erreur.
- *
  * @example
  * // Route protégée pour récupérer le profil utilisateur
  * router.get('/user', verifyUserToken, getUserProfile);
@@ -68,6 +66,12 @@ async function updateuserPassword(req, res) {
         const getpassword = await getUserPassword(user);
         if (!getpassword || getpassword.error) {
             return res.status(400).json({ message: getpassword.error });
+        }
+        if (getpassword[0].password === user.password) {
+            return res.status(400).json({ message: 'Le nouveau mot de passe doit être différent de l\'ancien.' });
+        }
+        if (user.password.length < 6) {
+            return res.status(400).json({ error: 'Le mot de passe doit contenir au moins 6 caractères.' });
         }
         const userInfo = await updatePassword(user);
         if (!userInfo || userInfo.error) {
@@ -118,7 +122,6 @@ router.post('/user/updateName', verifyUserToken, updateuserName);
  * @example
  * // Route pour mettre à jour l'email de l'utilisateur
  * router.post('/user/updateEmail', verifyUserToken, updateuserEmail);
- *
  */
 async function updateuserEmail(req, res) {
     const user = {

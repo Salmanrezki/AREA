@@ -13,7 +13,6 @@ app.use(express.json());
 app.use('/auth', loginRouter);
 
 describe('POST /login', () => {
-  // Mock du middleware pour qu'il passe automatiquement
   beforeEach(() => {
     verifyToken.mockImplementation((req, res, next) => next());
   });

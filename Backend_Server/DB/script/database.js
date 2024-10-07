@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** database
+** fichier contenant les fonctions pour stocker et récupérer les tokens de l'application
 */
 
 const mysql = require('mysql2');
@@ -69,7 +69,6 @@ async function handleTokens() {
         const newWebToken = generateToken();
         await insertToken('mobile', newMobileToken);
         await insertToken('web', newWebToken);
-        console.log('Nouveaux tokens générés et sauvegardés dans la base de données.');
         return { mobileAppToken: newMobileToken, webAppToken: newWebToken };
     }
     return { mobileAppToken, webAppToken };

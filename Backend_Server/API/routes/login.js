@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** login
+** fichier contenant les routes pour l'authentification
 */
 
 const express = require('express');

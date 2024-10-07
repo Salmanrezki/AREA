@@ -2,14 +2,13 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** auth
+** fichier contenant les middlewares pour l'authentification
 */
 
 const jwt = require('jsonwebtoken');
 const { handleTokens } = require('../../DB/script/database');
 require('dotenv').config();
 const SECRET_KEY = process.env.SECRET_KEY;
-
 
 /**
  * Middleware pour vérifier le token d'application (mobile ou web).
@@ -49,7 +48,6 @@ async function verifyToken(req, res, next) {
 
     next();
 }
-
 
 /**
  * Middleware pour vérifier et valider le token JWT d'un utilisateur.
