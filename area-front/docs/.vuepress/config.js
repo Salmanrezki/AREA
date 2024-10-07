@@ -6,5 +6,13 @@ module.exports = {
             { text: 'Home', link: '/' },
             { text: 'Guide', link: '/guide/' }
         ],
+        sidebar: {
+            '/guide/': [
+                '',
+                'Dashboard',
+                'Login',
+                'Register',
+            ]
+        }
     },
 };
