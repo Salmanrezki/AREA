@@ -75,7 +75,6 @@ function startApi() {
         await setaction();
         setInterval(async () => {
             try {
-                console.log('Execution de makeActionReaction');
                 await makeActionReaction();
             } catch (error) {
                 console.error('Erreur lors de l\'exécution de makeActionReaction:', error);

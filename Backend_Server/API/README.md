@@ -9,7 +9,6 @@ Ce document fournit des exemples d'utilisation de l'API en utilisant curl pour d
 Pour se connecter, envoyez une requête POST à l'endpoint /login avec l'email et le mot de passe de l'utilisateur.
 
 **Exemple avec curl:**
-
 ``` bash
 curl -X POST http://localhost:4242/login \
 -H "Content-Type: application/json" \

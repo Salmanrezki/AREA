@@ -2,35 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>DB/script/queries.js - Documentation</title>
+    <title>JSDoc: Source: DB/script/queries.js</title>
 
-    <script src="scripts/prettify/prettify.js"></script>
-    <script src="scripts/prettify/lang-css.js"></script>
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
     <!--[if lt IE 9]>
       <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
-    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
     <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
 </head>
+
 <body>
 
-<input type="checkbox" id="nav-trigger" class="nav-trigger" />
-<label for="nav-trigger" class="navicon-button x">
-  <div class="navicon"></div>
-</label>
-
-<label for="nav-trigger" class="overlay"></label>
-
-<nav>
-    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading"><a href="global.html">Globals</a></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#closeConnection">closeConnection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccount">eraseAccount</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#generateToken">generateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getProfile">getProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getToken">getToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getUserProfile">getUserProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleTokens">handleTokens</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#insertToken">insertToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUser">loginUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUserHandler">loginUserHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#queries">queries</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerNewUser">registerNewUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerUser">registerUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startApi">startApi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyToken">verifyToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyUserToken">verifyUserToken</a></span></li>
-</nav>
-
 <div id="main">
-    
-    <h1 class="page-title">DB/script/queries.js</h1>
-    
+
+    <h1 class="page-title">Source: DB/script/queries.js</h1>
 
     
 
@@ -49,7 +36,27 @@ const queries = {
     registerCheck: 'SELECT * FROM users WHERE email = ?',
     login: 'SELECT * FROM users WHERE email = ? AND password = ?',
     getProfile: 'SELECT * FROM users WHERE email = ?',
+    getPassword: 'SELECT password FROM users WHERE email = ?',
     eraseAccount: 'DELETE FROM users WHERE email = ?',
+    updatePassword: 'UPDATE users SET password = ? WHERE email = ?',
+    updateEmail: 'UPDATE users SET email = ? WHERE email = ?',
+    updateName: 'UPDATE users SET name = ? WHERE email = ?',
+    googleAddTokenDB: 'INSERT INTO googleToken (user_id, user_email, access_token, refresh_token, scope, token_type, expiry_date, client_id, client_secret, redirect_uris) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    googleTokenExist: 'SELECT * FROM googleToken WHERE user_id = ?',
+    getGoogleToken: 'SELECT * FROM googleToken WHERE user_email = ?',
+    deleteGoogleToken: 'DELETE FROM googleToken WHERE user_id = ?',
+    getActions: 'SELECT * FROM actions',
+    getActionFromId: 'SELECT * FROM actions WHERE id = ?',
+    getActionFromComponent: 'SELECT * FROM actions WHERE component = ?',
+    getActionFromName: 'SELECT * FROM actions WHERE name = ?',
+    Actionexist: 'SELECT * FROM actions WHERE component = ? AND name = ?',
+    setActions: 'INSERT INTO actions (component, name, action, params) VALUES (?, ?, ?, ?)',
+    updateActions: 'UPDATE actions SET component = ?, name = ?, action = ? WHERE id = ?',
+    setActionReaction: 'INSERT INTO actionReaction (user_id, user_mail, name, assignments, links) VALUES (?, ?, ?, ?, ?)',
+    getActionReaction: 'SELECT * FROM actionReaction WHERE user_id = ? and name = ?',
+    getAllActionReaction: 'SELECT * FROM actionReaction WHERE user_id = ?',
+    getActionReactionForServer: 'SELECT * FROM actionReaction',
+    removeActionReaction: 'DELETE FROM actionReaction WHERE user_id = ? and name = ?',
 };
 
 module.exports = queries;
@@ -62,13 +69,17 @@ module.exports = queries;
 
 </div>
 
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#ActionExist">ActionExist</a></li><li><a href="global.html#checkNewEmails">checkNewEmails</a></li><li><a href="global.html#closeConnection">closeConnection</a></li><li><a href="global.html#connectionGoogle">connectionGoogle</a></li><li><a href="global.html#deleteGoogleToken">deleteGoogleToken</a></li><li><a href="global.html#disconnectGoogle">disconnectGoogle</a></li><li><a href="global.html#eraseAccount">eraseAccount</a></li><li><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></li><li><a href="global.html#exec_action">exec_action</a></li><li><a href="global.html#execlink">execlink</a></li><li><a href="global.html#generateToken">generateToken</a></li><li><a href="global.html#getActionFromComponent">getActionFromComponent</a></li><li><a href="global.html#getActionFromId">getActionFromId</a></li><li><a href="global.html#getActionFromName">getActionFromName</a></li><li><a href="global.html#getActionReactio">getActionReactio</a></li><li><a href="global.html#getActionReaction">getActionReaction</a></li><li><a href="global.html#getActionReactionForServer">getActionReactionForServer</a></li><li><a href="global.html#getActions">getActions</a></li><li><a href="global.html#getAllActionReaction">getAllActionReaction</a></li><li><a href="global.html#getComponents">getComponents</a></li><li><a href="global.html#getDiscordComponents">getDiscordComponents</a></li><li><a href="global.html#getGmailComponents">getGmailComponents</a></li><li><a href="global.html#getGmailstatus">getGmailstatus</a></li><li><a href="global.html#getGoogleToken">getGoogleToken</a></li><li><a href="global.html#getProfile">getProfile</a></li><li><a href="global.html#getToken">getToken</a></li><li><a href="global.html#getUserPassword">getUserPassword</a></li><li><a href="global.html#getUserProfile">getUserProfile</a></li><li><a href="global.html#googleAddTokenDB">googleAddTokenDB</a></li><li><a href="global.html#googleTokenExist">googleTokenExist</a></li><li><a href="global.html#handleTokens">handleTokens</a></li><li><a href="global.html#insertToken">insertToken</a></li><li><a href="global.html#loginUser">loginUser</a></li><li><a href="global.html#loginUserHandler">loginUserHandler</a></li><li><a href="global.html#makeActionReaction">makeActionReaction</a></li><li><a href="global.html#queries">queries</a></li><li><a href="global.html#registerNewUser">registerNewUser</a></li><li><a href="global.html#registerUser">registerUser</a></li><li><a href="global.html#removeActionReactio">removeActionReactio</a></li><li><a href="global.html#removeActionReaction">removeActionReaction</a></li><li><a href="global.html#routes">routes</a></li><li><a href="global.html#sendMail">sendMail</a></li><li><a href="global.html#setActionReactio">setActionReactio</a></li><li><a href="global.html#setActionReaction">setActionReaction</a></li><li><a href="global.html#setActions">setActions</a></li><li><a href="global.html#setaction">setaction</a></li><li><a href="global.html#startApi">startApi</a></li><li><a href="global.html#updateActions">updateActions</a></li><li><a href="global.html#updateEmail">updateEmail</a></li><li><a href="global.html#updateName">updateName</a></li><li><a href="global.html#updatePassword">updatePassword</a></li><li><a href="global.html#updateuserEmail">updateuserEmail</a></li><li><a href="global.html#updateuserName">updateuserName</a></li><li><a href="global.html#updateuserPassword">updateuserPassword</a></li><li><a href="global.html#verifyToken">verifyToken</a></li><li><a href="global.html#verifyUserToken">verifyUserToken</a></li></ul>
+</nav>
+
 <br class="clear">
 
 <footer>
-    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.3</a> on Wed Sep 25 2024 15:09:47 GMT+0200 (heure d’été d’Europe centrale) using the Minami theme.
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.3</a> on Tue Oct 08 2024 09:18:19 GMT+0200 (heure d’été d’Europe centrale)
 </footer>
 
-<script>prettyPrint();</script>
-<script src="scripts/linenumber.js"></script>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
 </body>
 </html>

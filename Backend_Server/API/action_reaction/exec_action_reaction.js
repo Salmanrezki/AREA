@@ -78,13 +78,14 @@ async function execlink(link, actionAssignment, email) {
     }
 }
 
-module.exports = { makeActionReaction };
 /**
  * Execute les actions et réactions.
  * @async
  * @function makeActionReaction
  * @returns {Promise<void>} Renvoie une réponse HTTP avec un message de confirmation.
  * @example
+ * // Execute les actions et réactions
+ * await makeActionReaction();
  */
 async function makeActionReaction() {
     const actionReaction = await getActionReactionForServer();
