@@ -11,6 +11,13 @@
         <v-icon left>mdi-gesture-tap</v-icon>
         Actions & Reactions
       </v-btn>
+      <v-menu>
+        <template v-slot:activator="{ on }">
+          <v-btn @click="goToServices" class="mx-2" v-on="on">
+            Services
+          </v-btn>
+        </template>
+      </v-menu>
       <v-menu offset-y>
         <template v-slot:activator="{ props }">
           <v-btn color="white" v-bind="props" class="mx-2">
@@ -59,6 +66,9 @@ export default {
     },
     goToActionsReactions() {
       this.$router.push('/action-reaction');
+    },
+    goToServices() {
+      this.$router.push('/services');
     },
     goToAbout() {
       this.$router.push('/about');

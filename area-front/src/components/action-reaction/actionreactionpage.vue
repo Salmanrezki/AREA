@@ -91,7 +91,17 @@ export default {
     return {
       modules: [],
       modules_data_dict: {},
-      nodes: [],
+      nodes: [
+        [
+          { id: 1, name: 'Instagram', x: 100, y: 100 },
+          { id: 2, name: 'Facebook', x: 200, y: 200 }
+        ],
+        [
+          { id: 3, name: 'Google', x: 300, y: 300 },
+          { id: 4, name: 'Discord', x: 400, y: 50 },
+          { id: 5, name: 'YouTube', x: 60, y: 190 }
+        ]
+      ],
       rectangles: [],
       dragging: false,
       draggedRectangleId: null,

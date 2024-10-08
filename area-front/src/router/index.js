@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import LoginPage from '../components/login/loginpage.vue';
 import DashboardPage from '../components/dashboard/dashboardpage.vue';
 import ActionReactionPage from '../components/action-reaction/actionreactionpage.vue';
+import Services from '../components/services/services.vue';
 import SigninPage from '../components/signin/signinpage.vue';
 import PoliciesPage from '../components/profile/Policiespage.vue';
 import AccountManagePage from '../components/profile/AccountManage.vue';
@@ -13,6 +14,7 @@ const routes = [
   { path: '/', component: LoginPage },
   { path: '/dashboard', component: DashboardPage },
   { path: '/action-reaction', component: ActionReactionPage},
+  { path: '/services', component: Services},
   { path: '/sign-in', component: SigninPage},
   { path: '/about', component: AboutPage},
   { path: '/account-management', component: AccountManagePage},
