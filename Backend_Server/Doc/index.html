@@ -2,152 +2,259 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Home - Documentation</title>
+    <title>JSDoc: Home</title>
 
-    <script src="scripts/prettify/prettify.js"></script>
-    <script src="scripts/prettify/lang-css.js"></script>
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
     <!--[if lt IE 9]>
       <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
-    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
     <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
 </head>
+
 <body>
-
-<input type="checkbox" id="nav-trigger" class="nav-trigger" />
-<label for="nav-trigger" class="navicon-button x">
-  <div class="navicon"></div>
-</label>
-
-<label for="nav-trigger" class="overlay"></label>
-
-<nav>
-    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading"><a href="global.html">Globals</a></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#closeConnection">closeConnection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccount">eraseAccount</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#generateToken">generateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getProfile">getProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getToken">getToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getUserProfile">getUserProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleTokens">handleTokens</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#insertToken">insertToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUser">loginUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUserHandler">loginUserHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#queries">queries</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerNewUser">registerNewUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerUser">registerUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startApi">startApi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyToken">verifyToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyUserToken">verifyUserToken</a></span></li>
-</nav>
 
 <div id="main">
 
-  <h1 class="page-title">Backend Server</h1>
+    <h1 class="page-title">Home</h1>
 
-  <p>C'est le serveur backend de l'application AREA, développé en JavaScript et utilisant une base de données MySQL. Il est conteneurisé à l'aide de Docker et orchestré avec Docker Compose pour une gestion simplifiée.</p>
+    
 
-  <h2>Prérequis</h2>
-  <p>Avant de commencer, assurez-vous d'avoir installé <strong>Docker</strong> et <strong>Docker Compose</strong> sur votre machine. Vous pouvez trouver les instructions d'installation en suivant les liens ci-dessous :</p>
-  <ul>
-      <li><a href="https://docs.docker.com/get-docker/">Installer Docker</a></li>
-      <li><a href="https://docs.docker.com/compose/install/">Installer Docker Compose</a></li>
-  </ul>
 
-  <h2>Fichier <code>.env</code></h2>
-  <p>Un fichier <code>.env</code> doit être présent à la racine de votre projet. Ce fichier contient des informations de configuration sensibles et doit être configuré comme suit :</p>
-  <pre><code>
-SECRET_KEY=1234567
-API_PORT=4242
-JWT_EXPIRATION=1h
-DATABASE_HOST=db_area
-DATABASE_USER=sammy
-DATABASE_PASSWORD=password
-DATABASE_NAME=AREA_DB
-DATABASE_PORT=3306
 
-MYSQL_ROOT_PASSWORD=password
-MYSQL_DATABASE=AREA_DB
-MYSQL_USER=sammy
-MYSQL_PASSWORD=password
-  </code></pre>
-  <p>Assurez-vous de ne pas partager ce fichier publiquement, car il contient des informations sensibles.</p>
+    
 
-  <h2>Démarrage du Serveur</h2>
-  <p>Pour exécuter le programme, il vous suffit d'exécuter le script <code>docker.sh</code> avec les options appropriées. Utilisez la commande suivante :</p>
-  <pre><code>./docker.sh -rb</code></pre>
 
-  <h2>Options du script <code>docker.sh</code></h2>
-  <pre><code>
--r: Réinitialise le serveur (pour recréer la DB).
--b: Build le docker.
--h: Pour en savoir plus
-  </code></pre>
+    <h3> </h3>
 
-  <h2>Fonctionnement du Login/Register</h2>
-  <p>Exemple ici avec l'utilisation de <code>curl</code></p>
 
-  <h3>Inscription</h3>
-  <p>Pour s'inscrire et créer un compte, vous pouvez utiliser <code>curl</code> avec la commande suivante :</p>
-  <pre><code>
-curl -H "Authorization: Bearer &lt;token si mobile/web (fournis dans la DB et affiché au démarrage du serveur)&gt;" \
-   "http://localhost:4242/register?name=John&amp;surname=Doe&amp;email=johndoe@example.com&amp;password=123456"
-  </code></pre>
 
-  <h3>Connexion</h3>
-  <p>Après avoir créé un compte, vous pouvez vous connecter avec la commande suivante :</p>
-  <pre><code>
-curl -H "Authorization: Bearer &lt;token si mobile/web (fournis dans la DB et affiché au démarrage du serveur)&gt;" \
-   "http://localhost:4242/login?email=johndoe@example.com&amp;password=123456"
-  </code></pre>
 
-  <h3>Réponse de Connexion</h3>
-  <p>Une fois connecté, un token devrait vous être retourné, sous cette forme :</p>
-  <pre><code>
-{
-  "message": "Connexion réussie pour johndoe@example.com.",
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+
+
+
+
+
+
+    
+
+
+
+
+    <section>
+        <article><h1>API Server</h1>
+<p>Ce document fournit des exemples d'utilisation de l'API en utilisant curl pour différentes opérations telles que l'authentification, la gestion des composants, et la configuration des actions/réactions.</p>
+<h2>Authentification</h2>
+<h3>Connexion de l'utilisateur</h3>
+<p>Pour se connecter, envoyez une requête POST à l'endpoint /login avec l'email et le mot de passe de l'utilisateur.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl -X POST http://localhost:4242/login \
+-H &quot;Content-Type: application/json&quot; \
+-d '{&quot;email&quot;: &quot;test@mail.com&quot;, &quot;password&quot;: &quot;123456&quot;}'
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>{
+  &quot;message&quot;: &quot;Connexion réussie pour test@mail.com.&quot;,
+  &quot;token&quot;: &quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&quot;
 }
-  </code></pre>
+</code></pre>
+<p><strong>Note:</strong> Le token reçu doit être utilisé pour l'authentification dans toutes les requêtes suivantes en tant que jeton d'autorisation.</p>
+<h2>Gestion des utilisateurs</h2>
+<h3>Obtenir les informations d'un utilisateur</h3>
+<p>Envoyez une requête GET à /user pour récupérer les informations d'un utilisateur connecté.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl http://localhost:4242/user \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot;
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>{
+  &quot;message&quot;: &quot;Informations utilisateur récupérées avec succès.&quot;,
+  &quot;userInfo&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;test&quot;,
+      &quot;email&quot;: &quot;test@mail.com&quot;,
+      &quot;password&quot;: &quot;$2a$10$...&quot;,
+      &quot;created_at&quot;: &quot;2024-10-07T14:07:46.000Z&quot;
+    }
+  ]
+}
+</code></pre>
+<h2>Gestion des composants</h2>
+<h3>Obtenir la liste des services disponibles</h3>
+<p>Envoyez une requête GET à /components pour obtenir tous les services disponibles.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl http://localhost:4242/components \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot;
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>[&quot;gmail&quot;, &quot;discord&quot;]
+</code></pre>
+<h3>Obtenir les détails d'un service</h3>
+<p>Pour obtenir des informations détaillées sur un service, envoyez une requête GET à /components/{service_name}.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl http://localhost:4242/components/gmail \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot;
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>[
+  {
+    &quot;id&quot;: 1,
+    &quot;component&quot;: &quot;gmail&quot;,
+    &quot;name&quot;: &quot;sendmail&quot;,
+    &quot;action&quot;: &quot;sendMail&quot;,
+    &quot;params&quot;: &quot;[{\&quot;name\&quot;:\&quot;to\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},{\&quot;name\&quot;:\&quot;subject\&quot;,\&quot;type\&quot;:\&quot;string\&quot;},{\&quot;name\&quot;:\&quot;body\&quot;,\&quot;type\&quot;:\&quot;string\&quot;}]&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;component&quot;: &quot;gmail&quot;,
+    &quot;name&quot;: &quot;waitemail&quot;,
+    &quot;action&quot;: &quot;checkNewEmails&quot;,
+    &quot;params&quot;: &quot;[]&quot;
+  }
+]
+</code></pre>
+<h3>Vérifier le statut d'un service</h3>
+<p>Envoyez une requête GET à /components/{service_name}/status pour vérifier si un service est connecté.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl http://localhost:4242/components/gmail/status \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot;
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>{&quot;message&quot;:&quot;connected&quot;}
+</code></pre>
+<h3>Se connecter à un service</h3>
+<p>Pour connecter un utilisateur à Gmail, envoyez une requête POST à /components/gmail/connect avec les informations d'identification OAuth.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl -X POST http://localhost:4242/components/gmail/connect \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot; \
+-d '{
+    &quot;client_id&quot;: &quot;...&quot;,
+    &quot;project_id&quot;: &quot;...&quot;,
+    &quot;auth_uri&quot;: &quot;...&quot;,
+    &quot;token_uri&quot;: &quot;...&quot;,
+    &quot;auth_provider_x509_cert_url&quot;:&quot;...&quot;,
+    &quot;client_secret&quot;:&quot;...&quot;,
+    &quot;redirect_uris&quot;:[&quot;http://localhost:4242/oauth2callback&quot;]
+}'
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>{
+  &quot;authUrl&quot;: &quot;https://accounts.google.com/o/oauth2/v2/auth?...&quot;
+}
+</code></pre>
+<h3>Se déconnecter d'un service</h3>
+<p>Pour déconnecter un utilisateur de Gmail, envoyez une requête GET à /components/gmail/disconnect.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl http://localhost:4242/components/gmail/disconnect \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot;
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>{&quot;message&quot;:&quot;Token supprimé&quot;}
+</code></pre>
+<h2>Gestion des Actions/Réactions</h2>
+<h3>Ajouter une action/réaction</h3>
+<p>Envoyez une requête POST à /setActionReaction pour créer une action/réaction.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl -X POST http://localhost:4242/setActionReaction \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot; \
+-d '[
+  {&quot;name&quot;: &quot;1&quot;},
+  {&quot;action_id&quot;: &quot;1&quot;, &quot;component&quot;: &quot;2&quot;, &quot;params&quot;: &quot;spam&quot;},
+  {&quot;action_id&quot;: &quot;2&quot;, &quot;component&quot;: &quot;1&quot;, &quot;params&quot;:  [{&quot;to&quot;: &quot;email@example.com&quot;}, {&quot;subject&quot;: &quot;test&quot;}, {&quot;body&quot;: &quot;message&quot;}]},
+  {&quot;link&quot;: {&quot;1&quot;: [&quot;2&quot;]}}
+]'
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>{&quot;message&quot;:&quot;Action Reaction set&quot;}
+</code></pre>
+<h3>Supprimer une action/réaction</h3>
+<p>Envoyez une requête POST à /removeActionReaction pour supprimer une action/réaction.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl -X POST http://localhost:4242/removeActionReaction \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot; \
+-d '{&quot;name&quot;: &quot;1&quot;}'
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>{&quot;message&quot;:&quot;Action Reaction removed&quot;}
+</code></pre>
+<h3>Obtenir toutes les actions/réactions</h3>
+<p>Envoyez une requête POST à /getAllActionReaction pour obtenir la liste complète des actions/réactions.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl -X POST http://localhost:4242/getAllActionReaction \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>[
+  {
+    &quot;id&quot;: 2,
+    &quot;user_id&quot;: 1,
+    &quot;user_mail&quot;: &quot;test@mail.com&quot;,
+    &quot;name&quot;: &quot;1&quot;,
+    &quot;assignments&quot;: [
+      {&quot;action_id&quot;: &quot;1&quot;, &quot;component&quot;: &quot;2&quot;, &quot;params&quot;: &quot;spam&quot;},
+      {&quot;action_id&quot;: &quot;2&quot;, &quot;component&quot;: &quot;1&quot;, &quot;params&quot;: [{&quot;to&quot;: &quot;email@example.com&quot;}, {&quot;subject&quot;: &quot;test&quot;}, {&quot;body&quot;: &quot;message&quot;}]}
+    ],
+    &quot;links&quot;: {&quot;1&quot;: [&quot;2&quot;]},
+    &quot;created_at&quot;: &quot;2024-10-07T14:28:26.000Z&quot;
+  }
+]
+</code></pre>
+<h3>Obtenir les détails d'une action/réaction spécifique</h3>
+<p>Envoyez une requête POST à /getActionReaction pour obtenir les détails d'une action/réaction spécifique.</p>
+<p><strong>Exemple avec curl:</strong></p>
+<pre class="prettyprint source lang-bash"><code>curl -X POST http://localhost:4242/getActionReaction \
+-H &quot;Content-Type: application/json&quot; \
+-H &quot;Authorization: Bearer &lt;your_token>&quot; \
+-d '{&quot;name&quot;: &quot;1&quot;}'
+</code></pre>
+<p><strong>Réponse:</strong></p>
+<pre class="prettyprint source lang-bash"><code>[
+  {
+    &quot;id&quot;: 2,
+    &quot;user_id&quot;: 1,
+    &quot;user_mail&quot;: &quot;test@mail.com&quot;,
+    &quot;name&quot;: &quot;1&quot;,
+    &quot;assignments&quot;: [
+      {&quot;action_id&quot;: &quot;1&quot;, &quot;component&quot;: &quot;2&quot;, &quot;params&quot;: &quot;spam&quot;},
+      {&quot;action_id&quot;: &quot;2&quot;, &quot;component&quot;: &quot;1&quot;, &quot;params&quot;: [{&quot;to&quot;: &quot;email@example.com&quot;}, {&quot;subject&quot;: &quot;test&quot;}, {&quot;body&quot;: &quot;message&quot;}]}
+    ],
+    &quot;links&quot;: {&quot;1&quot;: [&quot;2&quot;]},
+    &quot;created_at&quot;: &quot;2024-10-07T14:28:26.000Z&quot;
+  }
+]
+</code></pre>
+<p>Ce README offre des exemples détaillés et pratiques pour interagir avec l'API. Assurez-vous d'utiliser les bons tokens dans chaque requête pour authentifier l'utilisateur.</p></article>
+    </section>
 
-  <h3>Accès aux Autres Pages</h3>
-  <p>Une fois connecté, pour accéder aux autres pages, vous devrez utiliser le nouveau token (valide 1 heure). Par exemple, pour accéder à votre profil utilisateur :</p>
-  <pre><code>
-curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
-   "http://localhost:4242/user"
-  </code></pre>
 
-  <h2>Sauvegarde de la base de données</h2>
-  <p>Les sauvegardes de la base de données se trouvent dans le dossier <code>/DB/db_backup</code>. Ce dossier contient des fichiers <code>.sql</code> qui représentent l'état de votre base de données au moment où le serveur a été exécuté.</p>
 
-  <h2>Documentation</h2>
-  <p>Pour accéder à la documentation complète des fonctions générée avec JSDoc, cliquez sur <a href="./out/index.html">index.html</a>.</p>
 
-  <h2>Structure du projet</h2>
-  <pre><code>
-.
-├── API
-│   ├── middleware
-│   ├── routes
-│   └── api.js
-├── DB
-│   ├── db_backups
-│   ├── script
-│   ├── backup.sh
-│   └── dump.sql
-├── .env
-├── .gitignore
-├── docker-compose.yml
-├── docker.sh
-├── Dockerfile
-├── package.json
-├── README.md
-└── server.js
-  </code></pre>
 
-  <h2>Remarques</h2>
-  <ul>
-      <li>Assurez-vous que votre fichier de sauvegarde est accessible et correctement monté dans le conteneur pour une restauration réussie.</li>
-      <li>Si vous rencontrez des problèmes ou des erreurs, consultez les logs du conteneur Docker pour plus de détails.</li>
-      <li>N'oubliez pas de créer le fichier <code>.env</code>. Le dossier <code>/DB/db_backup</code> se génère automatiquement.</li>
-      <li>Si tout de même un problème subsiste, contactez-moi.</li>
-  </ul>
 
 </div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#ActionExist">ActionExist</a></li><li><a href="global.html#checkNewEmails">checkNewEmails</a></li><li><a href="global.html#closeConnection">closeConnection</a></li><li><a href="global.html#connectionGoogle">connectionGoogle</a></li><li><a href="global.html#deleteGoogleToken">deleteGoogleToken</a></li><li><a href="global.html#disconnectGoogle">disconnectGoogle</a></li><li><a href="global.html#eraseAccount">eraseAccount</a></li><li><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></li><li><a href="global.html#exec_action">exec_action</a></li><li><a href="global.html#execlink">execlink</a></li><li><a href="global.html#generateToken">generateToken</a></li><li><a href="global.html#getActionFromComponent">getActionFromComponent</a></li><li><a href="global.html#getActionFromId">getActionFromId</a></li><li><a href="global.html#getActionFromName">getActionFromName</a></li><li><a href="global.html#getActionReactio">getActionReactio</a></li><li><a href="global.html#getActionReaction">getActionReaction</a></li><li><a href="global.html#getActionReactionForServer">getActionReactionForServer</a></li><li><a href="global.html#getActions">getActions</a></li><li><a href="global.html#getAllActionReaction">getAllActionReaction</a></li><li><a href="global.html#getComponents">getComponents</a></li><li><a href="global.html#getDiscordComponents">getDiscordComponents</a></li><li><a href="global.html#getGmailComponents">getGmailComponents</a></li><li><a href="global.html#getGmailstatus">getGmailstatus</a></li><li><a href="global.html#getGoogleToken">getGoogleToken</a></li><li><a href="global.html#getProfile">getProfile</a></li><li><a href="global.html#getToken">getToken</a></li><li><a href="global.html#getUserPassword">getUserPassword</a></li><li><a href="global.html#getUserProfile">getUserProfile</a></li><li><a href="global.html#googleAddTokenDB">googleAddTokenDB</a></li><li><a href="global.html#googleTokenExist">googleTokenExist</a></li><li><a href="global.html#handleTokens">handleTokens</a></li><li><a href="global.html#insertToken">insertToken</a></li><li><a href="global.html#loginUser">loginUser</a></li><li><a href="global.html#loginUserHandler">loginUserHandler</a></li><li><a href="global.html#makeActionReaction">makeActionReaction</a></li><li><a href="global.html#queries">queries</a></li><li><a href="global.html#registerNewUser">registerNewUser</a></li><li><a href="global.html#registerUser">registerUser</a></li><li><a href="global.html#removeActionReactio">removeActionReactio</a></li><li><a href="global.html#removeActionReaction">removeActionReaction</a></li><li><a href="global.html#routes">routes</a></li><li><a href="global.html#sendMail">sendMail</a></li><li><a href="global.html#setActionReactio">setActionReactio</a></li><li><a href="global.html#setActionReaction">setActionReaction</a></li><li><a href="global.html#setActions">setActions</a></li><li><a href="global.html#setaction">setaction</a></li><li><a href="global.html#startApi">startApi</a></li><li><a href="global.html#updateActions">updateActions</a></li><li><a href="global.html#updateEmail">updateEmail</a></li><li><a href="global.html#updateName">updateName</a></li><li><a href="global.html#updatePassword">updatePassword</a></li><li><a href="global.html#updateuserEmail">updateuserEmail</a></li><li><a href="global.html#updateuserName">updateuserName</a></li><li><a href="global.html#updateuserPassword">updateuserPassword</a></li><li><a href="global.html#verifyToken">verifyToken</a></li><li><a href="global.html#verifyUserToken">verifyUserToken</a></li></ul>
+</nav>
 
 <br class="clear">
 
 <footer>
-    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.3</a> on Wed Sep 25 2024 15:09:48 GMT+0200 (heure d’été d’Europe centrale) using the Minami theme.
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.3</a> on Tue Oct 08 2024 09:18:19 GMT+0200 (heure d’été d’Europe centrale)
 </footer>
 
-<script>prettyPrint();</script>
-<script src="scripts/linenumber.js"></script>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
 </body>
 </html>

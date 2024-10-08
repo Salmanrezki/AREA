@@ -2,35 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>API/api.js - Documentation</title>
+    <title>JSDoc: Source: API/api.js</title>
 
-    <script src="scripts/prettify/prettify.js"></script>
-    <script src="scripts/prettify/lang-css.js"></script>
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
     <!--[if lt IE 9]>
       <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
-    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
     <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
 </head>
+
 <body>
 
-<input type="checkbox" id="nav-trigger" class="nav-trigger" />
-<label for="nav-trigger" class="navicon-button x">
-  <div class="navicon"></div>
-</label>
-
-<label for="nav-trigger" class="overlay"></label>
-
-<nav>
-    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading"><a href="global.html">Globals</a></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#closeConnection">closeConnection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccount">eraseAccount</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#generateToken">generateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getProfile">getProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getToken">getToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getUserProfile">getUserProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleTokens">handleTokens</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#insertToken">insertToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUser">loginUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUserHandler">loginUserHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#queries">queries</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerNewUser">registerNewUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerUser">registerUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startApi">startApi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyToken">verifyToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyUserToken">verifyUserToken</a></span></li>
-</nav>
-
 <div id="main">
-    
-    <h1 class="page-title">API/api.js</h1>
-    
+
+    <h1 class="page-title">Source: API/api.js</h1>
 
     
 
@@ -43,38 +30,85 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** api
+** fichier contenant les informations pour démarrer l'API
 */
 const express = require('express');
-const { handleTokens } = require('../DB/script/database');
 const app = express();
 require('dotenv').config();
 const API_PORT = process.env.API_PORT;
+const cors = require('cors');
+const list_action = require('./routes_components/actions.json');
+const { setActions } = require('../DB/script/queriesfonction');
+const { ActionExist } = require('../DB/script/queriesfonction');
+const { makeActionReaction } = require('./action_reaction/exec_action_reaction');
+
+/**
+ * Middleware pour autoriser les requêtes CORS.
+ */
+app.use(cors({
+    origin: 'http://localhost:5173',
+    methods: ['GET', 'POST'],
+    allowedHeaders: ['Authorization', 'Content-Type'],
+}));
 
 app.use(express.json());
 
+/**
+ * Tableau des routes à utiliser.
+ * @type {Array}
+ */
 const routes = [
     './routes/login',
     './routes/register',
     './routes/user',
     './routes/eraseAccount',
+    './routes_components/components',
+    './routes_components/gmail',
+    './routes_components/discord',
+    './action_reaction/action_reaction',
 ].map(require);
 
 routes.forEach(route => app.use('/', route));
+
+/**
+ * Vérifie si l'action existe dans la base de données, sinon l'ajoute.
+ * @async
+ * @function setaction
+ * @returns {Promise&lt;void>}
+ * @example
+ * // Vérifie si l'action existe dans la base de données, sinon l'ajoute
+ * setaction();
+ */
+async function setaction() {
+    for (let i = 0; i &lt; list_action.length; i++) {
+        const res = await ActionExist(list_action[i]);
+        if (res === false) {
+            list_action[i].params = JSON.stringify(list_action[i].params);
+            await setActions(list_action[i]);
+        }
+    }
+}
 
 /**
  * Démarre l'API sur le port spécifié.
  * @function startApi
  * @returns {void}
  * @example
- * // Démarrer l'API sur le port 3000
+ * // Démarrer l'API sur le port 4242 par default
  * startApi();
  */
 function startApi() {
     app.listen(API_PORT, async () => {
-        console.log(`API démarrée sur le port ${API_PORT} et l'IP http://localhost:${API_PORT}`);
-        const tokens = await handleTokens();
-        console.log('Tokens actuels :', tokens);
+        console.log(`API démarrée sur le port ${API_PORT} et l'IP http://${process.env.IP_SERVER}:${API_PORT}`);
+        await setaction();
+        setInterval(async () => {
+            try {
+                console.log('Execution de makeActionReaction');
+                await makeActionReaction();
+            } catch (error) {
+                console.error('Erreur lors de l\'exécution de makeActionReaction:', error);
+            }
+        }, 5000);
     });
 }
 
@@ -88,13 +122,17 @@ module.exports = { startApi };
 
 </div>
 
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#ActionExist">ActionExist</a></li><li><a href="global.html#checkNewEmails">checkNewEmails</a></li><li><a href="global.html#closeConnection">closeConnection</a></li><li><a href="global.html#connectionGoogle">connectionGoogle</a></li><li><a href="global.html#deleteGoogleToken">deleteGoogleToken</a></li><li><a href="global.html#disconnectGoogle">disconnectGoogle</a></li><li><a href="global.html#eraseAccount">eraseAccount</a></li><li><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></li><li><a href="global.html#exec_action">exec_action</a></li><li><a href="global.html#execlink">execlink</a></li><li><a href="global.html#generateToken">generateToken</a></li><li><a href="global.html#getActionFromComponent">getActionFromComponent</a></li><li><a href="global.html#getActionFromId">getActionFromId</a></li><li><a href="global.html#getActionFromName">getActionFromName</a></li><li><a href="global.html#getActionReactio">getActionReactio</a></li><li><a href="global.html#getActionReaction">getActionReaction</a></li><li><a href="global.html#getActionReactionForServer">getActionReactionForServer</a></li><li><a href="global.html#getActions">getActions</a></li><li><a href="global.html#getAllActionReaction">getAllActionReaction</a></li><li><a href="global.html#getComponents">getComponents</a></li><li><a href="global.html#getDiscordComponents">getDiscordComponents</a></li><li><a href="global.html#getGmailComponents">getGmailComponents</a></li><li><a href="global.html#getGmailstatus">getGmailstatus</a></li><li><a href="global.html#getGoogleToken">getGoogleToken</a></li><li><a href="global.html#getProfile">getProfile</a></li><li><a href="global.html#getToken">getToken</a></li><li><a href="global.html#getUserPassword">getUserPassword</a></li><li><a href="global.html#getUserProfile">getUserProfile</a></li><li><a href="global.html#googleAddTokenDB">googleAddTokenDB</a></li><li><a href="global.html#googleTokenExist">googleTokenExist</a></li><li><a href="global.html#handleTokens">handleTokens</a></li><li><a href="global.html#insertToken">insertToken</a></li><li><a href="global.html#loginUser">loginUser</a></li><li><a href="global.html#loginUserHandler">loginUserHandler</a></li><li><a href="global.html#makeActionReaction">makeActionReaction</a></li><li><a href="global.html#queries">queries</a></li><li><a href="global.html#registerNewUser">registerNewUser</a></li><li><a href="global.html#registerUser">registerUser</a></li><li><a href="global.html#removeActionReactio">removeActionReactio</a></li><li><a href="global.html#removeActionReaction">removeActionReaction</a></li><li><a href="global.html#routes">routes</a></li><li><a href="global.html#sendMail">sendMail</a></li><li><a href="global.html#setActionReactio">setActionReactio</a></li><li><a href="global.html#setActionReaction">setActionReaction</a></li><li><a href="global.html#setActions">setActions</a></li><li><a href="global.html#setaction">setaction</a></li><li><a href="global.html#startApi">startApi</a></li><li><a href="global.html#updateActions">updateActions</a></li><li><a href="global.html#updateEmail">updateEmail</a></li><li><a href="global.html#updateName">updateName</a></li><li><a href="global.html#updatePassword">updatePassword</a></li><li><a href="global.html#updateuserEmail">updateuserEmail</a></li><li><a href="global.html#updateuserName">updateuserName</a></li><li><a href="global.html#updateuserPassword">updateuserPassword</a></li><li><a href="global.html#verifyToken">verifyToken</a></li><li><a href="global.html#verifyUserToken">verifyUserToken</a></li></ul>
+</nav>
+
 <br class="clear">
 
 <footer>
-    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.3</a> on Wed Sep 25 2024 15:09:47 GMT+0200 (heure d’été d’Europe centrale) using the Minami theme.
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.3</a> on Tue Oct 08 2024 09:18:19 GMT+0200 (heure d’été d’Europe centrale)
 </footer>
 
-<script>prettyPrint();</script>
-<script src="scripts/linenumber.js"></script>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
 </body>
 </html>

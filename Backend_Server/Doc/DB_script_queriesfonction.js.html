@@ -2,35 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>DB/script/queriesfonction.js - Documentation</title>
+    <title>JSDoc: Source: DB/script/queriesfonction.js</title>
 
-    <script src="scripts/prettify/prettify.js"></script>
-    <script src="scripts/prettify/lang-css.js"></script>
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
     <!--[if lt IE 9]>
       <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
-    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
     <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
 </head>
+
 <body>
 
-<input type="checkbox" id="nav-trigger" class="nav-trigger" />
-<label for="nav-trigger" class="navicon-button x">
-  <div class="navicon"></div>
-</label>
-
-<label for="nav-trigger" class="overlay"></label>
-
-<nav>
-    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading"><a href="global.html">Globals</a></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#closeConnection">closeConnection</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccount">eraseAccount</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#generateToken">generateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getProfile">getProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getToken">getToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getUserProfile">getUserProfile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleTokens">handleTokens</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#insertToken">insertToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUser">loginUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#loginUserHandler">loginUserHandler</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#queries">queries</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerNewUser">registerNewUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#registerUser">registerUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startApi">startApi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyToken">verifyToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#verifyUserToken">verifyUserToken</a></span></li>
-</nav>
-
 <div id="main">
-    
-    <h1 class="page-title">DB/script/queriesfonction.js</h1>
-    
+
+    <h1 class="page-title">Source: DB/script/queriesfonction.js</h1>
 
     
 
@@ -43,23 +30,28 @@
 ** EPITECH PROJECT, 2024
 ** B-DEV-500-LIL-5-1-area-salman.rezki
 ** File description:
-** queriesfonction
+** fichier contenant les fonctions pour les requêtes à la base de données
 */
 
 const queries = require('./queries');
 const { query } = require('./database');
+const bcrypt = require('bcrypt');
 
 /**
  * Verifie si l'utilisateur existe dans la base de donnée en comparant l'email et le mot de passe.
  * @param {Object} user - Les informations de l'utilisateur à verifier: email et mot de passe
  */
 const loginUser = async user => {
-    const loginanswer = await query(queries.login, [user.email, user.password]);
-
-    if (loginanswer.length === 0) {
+    const loginQuery = await query(queries.getProfile, [user.email]);
+    if (loginQuery.length === 0) {
         return { error: 'Utilisateur non existant' };
     }
-    return {};
+    const storedUser = loginQuery[0];
+    const isPasswordValid = await bcrypt.compare(user.password, storedUser.password);
+    if (!isPasswordValid) {
+        return { error: 'Mot de passe incorrect' };
+    }
+    return { id: storedUser.id, email: storedUser.email };
 };
 
 /**
@@ -98,11 +90,265 @@ const eraseAccount = async user => {
     return profile;
 }
 
+/**
+ * Met à jour le mot de passe de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const updatePassword = async user => {
+    const profile = await query(queries.updatePassword, [user.password, user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère le mot de passe de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const getUserPassword = async user => {
+    const profile = await query(queries.getPassword, [user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    const storedUser = profile[0];
+    const isPasswordValid = await bcrypt.compare(user.actualPassword, storedUser.password);
+    if (!isPasswordValid) {
+        return { error: 'Mot de passe incorrect' };
+    }
+    return profile;
+}
+
+/**
+ * Met à jour le nom de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const updateName = async user => {
+    const profile = await query(queries.updateName, [user.name, user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Met à jour l'email de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const updateEmail = async user => {
+    const profile = await query(queries.updateEmail, [user.newEmail, user.email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Insère le token google dans la base de données.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ * Besoin de:
+ * - user_id
+ * - user_email
+ * - access_token
+ * - refresh_token
+ * - scope
+ * - token_type
+ * - expiry_date
+ */
+const googleAddTokenDB = async user => {
+    const profile = await query(queries.googleAddTokenDB, [user.user_id, user.user_email, user.access_token, user.refresh_token, user.scope, user.token_type, user.expiry_date, user.client_id, user.client_secret, user.redirect_uris]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Verifie si le token google existe dans la base de donnée.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ * Besoin de:
+ * - user_id
+ */
+const googleTokenExist = async user => {
+    const profile = await query(queries.googleTokenExist, [user.user_id]);
+    return profile.length !== 0;
+}
+
+/**
+  * Supprime le token google de l'utilisateur.
+  * @param {Object} user - Les informations de l'utilisateur necessaire : email
+  * Besoin de:
+  * - user_id
+  */
+const deleteGoogleToken = async user => {
+    const profile = await query(queries.deleteGoogleToken, [user.user_id]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère le token google de l'utilisateur.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ * Besoin de:
+ * - user_email
+ */
+const getGoogleToken = async user => {
+    const profile = await query(queries.getGoogleToken, [user.user_email]);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère la liste des actions.
+ * @param {Object} user - Les informations de l'utilisateur necessaire : email
+ */
+const getActions = async action => {
+    const profile = await query(queries.getActions);
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère l'action en fonction de son id.
+ * @param {Object} action - Les informations de l'action necessaire : id
+ */
+const getActionFromId = async action => {
+    const profile = await query(queries.getActionFromId, [action.id])
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère l'action en fonction de son composant.
+ * @param {Object} action - Les informations de l'action necessaire : component
+ */
+const getActionFromComponent = async action => {
+    const profile = await query(queries.getActionFromComponent, [action.component])
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Récupère l'action en fonction de son nom.
+ * @param {Object} action - Les informations de l'action necessaire : name
+ */
+const getActionFromName = async action => {
+    const profile = await query(queries.getActionFromName, [action.name])
+    if (profile.length === 0)
+        return { error: 'Utilisateur non existant' };
+    return profile;
+}
+
+/**
+ * Insère une nouvelle action dans la base de données.
+ * @param {Object} action - Les informations de l'action necessaire : component, name, action
+ */
+const setActions = async action => {
+    const profile = await query(queries.setActions, [action.component, action.name, action.action, action.params])
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Met à jour les actions.
+ * @param {Object} action - Les informations de l'action necessaire : component, name, action, id
+ */
+const updateActions = async action => {
+    const profile = await query(queries.updateActions, [action.component, action.name, action.action, action.id])
+    if (profile.length === 0)
+        return { error: 'Action non existante' };
+    return profile;
+}
+
+/**
+ * Verifie si l'action existe dans la base de donnée.
+ * @param {Object} action - Les informations de l'action necessaire : component, name
+ */
+const ActionExist = async action => {
+    const profile = await query(queries.Actionexist, [action.component, action.name])
+    return profile.length !== 0;
+}
+
+/**
+ * Insère une nouvelle actionReaction dans la base de données.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id, user_mail, name, assignments, links
+ */
+const setActionReaction = async action => {
+    const profile = await query(queries.setActionReaction, [action.user_id, action.user_email, action.name, action.assignments, action.links]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Récupère l'actionReaction en fonction de l'action.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id
+ */
+const getActionReaction = async action => {
+    const profile = await query(queries.getActionReaction, [action.user_id, action.name]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Récupère toutes les actionsReaction de l'utilisateur.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id
+ */
+const getAllActionReaction = async action => {
+    const profile = await query(queries.getAllActionReaction, [action.user_id]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Supprime l'actionReaction dans la base de données.
+ * @param {Object} action - Les informations de l'actionReaction necessaire : user_id, name
+ */
+const removeActionReaction = async action => {
+    const profile = await query(queries.removeActionReaction, [action.user_id, action.name]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Récupère toutes les actionsReaction de la base de données.
+ */
+const getActionReactionForServer = async () => {
+    const profile = await query(queries.getActionReactionForServer);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
 module.exports = {
     loginUser,
     registerUser,
     getProfile,
-    eraseAccount
+    eraseAccount,
+    updatePassword,
+    getUserPassword,
+    updateName,
+    updateEmail,
+    googleAddTokenDB,
+    getActions,
+    getActionFromId,
+    getActionFromComponent,
+    getActionFromName,
+    setActions,
+    updateActions,
+    ActionExist,
+    googleTokenExist,
+    setActionReaction,
+    getActionReaction,
+    removeActionReaction,
+    getAllActionReaction,
+    getActionReactionForServer,
+    getGoogleToken,
+    deleteGoogleToken
 };
 </code></pre>
         </article>
@@ -113,13 +359,17 @@ module.exports = {
 
 </div>
 
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#ActionExist">ActionExist</a></li><li><a href="global.html#checkNewEmails">checkNewEmails</a></li><li><a href="global.html#closeConnection">closeConnection</a></li><li><a href="global.html#connectionGoogle">connectionGoogle</a></li><li><a href="global.html#deleteGoogleToken">deleteGoogleToken</a></li><li><a href="global.html#disconnectGoogle">disconnectGoogle</a></li><li><a href="global.html#eraseAccount">eraseAccount</a></li><li><a href="global.html#eraseAccountHandler">eraseAccountHandler</a></li><li><a href="global.html#exec_action">exec_action</a></li><li><a href="global.html#execlink">execlink</a></li><li><a href="global.html#generateToken">generateToken</a></li><li><a href="global.html#getActionFromComponent">getActionFromComponent</a></li><li><a href="global.html#getActionFromId">getActionFromId</a></li><li><a href="global.html#getActionFromName">getActionFromName</a></li><li><a href="global.html#getActionReactio">getActionReactio</a></li><li><a href="global.html#getActionReaction">getActionReaction</a></li><li><a href="global.html#getActionReactionForServer">getActionReactionForServer</a></li><li><a href="global.html#getActions">getActions</a></li><li><a href="global.html#getAllActionReaction">getAllActionReaction</a></li><li><a href="global.html#getComponents">getComponents</a></li><li><a href="global.html#getDiscordComponents">getDiscordComponents</a></li><li><a href="global.html#getGmailComponents">getGmailComponents</a></li><li><a href="global.html#getGmailstatus">getGmailstatus</a></li><li><a href="global.html#getGoogleToken">getGoogleToken</a></li><li><a href="global.html#getProfile">getProfile</a></li><li><a href="global.html#getToken">getToken</a></li><li><a href="global.html#getUserPassword">getUserPassword</a></li><li><a href="global.html#getUserProfile">getUserProfile</a></li><li><a href="global.html#googleAddTokenDB">googleAddTokenDB</a></li><li><a href="global.html#googleTokenExist">googleTokenExist</a></li><li><a href="global.html#handleTokens">handleTokens</a></li><li><a href="global.html#insertToken">insertToken</a></li><li><a href="global.html#loginUser">loginUser</a></li><li><a href="global.html#loginUserHandler">loginUserHandler</a></li><li><a href="global.html#makeActionReaction">makeActionReaction</a></li><li><a href="global.html#queries">queries</a></li><li><a href="global.html#registerNewUser">registerNewUser</a></li><li><a href="global.html#registerUser">registerUser</a></li><li><a href="global.html#removeActionReactio">removeActionReactio</a></li><li><a href="global.html#removeActionReaction">removeActionReaction</a></li><li><a href="global.html#routes">routes</a></li><li><a href="global.html#sendMail">sendMail</a></li><li><a href="global.html#setActionReactio">setActionReactio</a></li><li><a href="global.html#setActionReaction">setActionReaction</a></li><li><a href="global.html#setActions">setActions</a></li><li><a href="global.html#setaction">setaction</a></li><li><a href="global.html#startApi">startApi</a></li><li><a href="global.html#updateActions">updateActions</a></li><li><a href="global.html#updateEmail">updateEmail</a></li><li><a href="global.html#updateName">updateName</a></li><li><a href="global.html#updatePassword">updatePassword</a></li><li><a href="global.html#updateuserEmail">updateuserEmail</a></li><li><a href="global.html#updateuserName">updateuserName</a></li><li><a href="global.html#updateuserPassword">updateuserPassword</a></li><li><a href="global.html#verifyToken">verifyToken</a></li><li><a href="global.html#verifyUserToken">verifyUserToken</a></li></ul>
+</nav>
+
 <br class="clear">
 
 <footer>
-    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.3</a> on Wed Sep 25 2024 15:09:47 GMT+0200 (heure d’été d’Europe centrale) using the Minami theme.
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.3</a> on Tue Oct 08 2024 09:18:19 GMT+0200 (heure d’été d’Europe centrale)
 </footer>
 
-<script>prettyPrint();</script>
-<script src="scripts/linenumber.js"></script>
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
 </body>
 </html>

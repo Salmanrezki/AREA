@@ -1,0 +1,15 @@
+{
+    "tags": {
+      "allowUnknownTags": true
+    },
+    "source": {
+      "include": ["README.md", "API/api.js", "API/action_reaction/action_reaction.js", "API/action_reaction/exec_action_reaction.js", "API/action_reaction/gmail.js", "API/middleware/auth.js", "API/routes/eraseAccount.js", "API/routes/login.js", "API/routes/register.js", "API/routes/user.js",
+        "DB/routes_components/components.js", "DB/routes_components/discord.js", "DB/routes_components/gmail.js", "DB/script/database.js", "DB/script/queriesfonction.js", "DB/script/queries.js", "server.js"],
+      "includePattern": ".js$",
+      "excludePattern": "(node_modules/|docs)"
+    },
+    "opts": {
+      "destination": "./out/",
+      "template": "node_modules/minami"
+    }
+}

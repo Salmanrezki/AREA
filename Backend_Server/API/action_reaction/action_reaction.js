@@ -82,6 +82,7 @@ router.post('/setActionReaction', verifyUserToken, setActionReactio);
  * @example
  * // Route pour supprimer une action reaction
  * router.post('/removeActionReaction', removeActionReactio);
+ * @example
  * // Renvoie une réponse HTTP avec un message de confirmation
  * res.status(200).json({ message: 'Action Reaction removed' });
  */
