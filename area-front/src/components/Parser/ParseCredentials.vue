@@ -61,13 +61,27 @@ export default {
     },
 
     parseContent(jsonContent) {
-      const webContent = jsonContent.web;
+      // Trouver la première clé dont la valeur est un objet
+      const firstValidKey = Object.keys(jsonContent).find(key => typeof jsonContent[key] === 'object');
+      
+      // Utiliser la valeur de la première clé valide trouvée, sinon traiter jsonContent directement
+      let Content;
+      if (firstValidKey) {
+        Content = jsonContent[firstValidKey];
+      } else {
+        Content = jsonContent;
+      }
+      // Effacer le contenu analysé existant
       this.parsedContent = [];
-      for (const key in webContent) {
-        if (webContent.hasOwnProperty(key)) {
-          this.parsedContent.push({ key, value: webContent[key] });
+
+      // Pousser les paires clé-valeur de l'objet Content dans le tableau parsedContent
+      for (const key in Content) {
+        if (Content.hasOwnProperty(key)) {
+          this.parsedContent.push({ key, value: Content[key] });
         }
       }
+
+      // Si aucun contenu valide n'a été trouvé, afficher un message
       if (this.parsedContent.length === 0) {
         this.parsedContent = [{ key: 'Error', value: 'No valid key-value pairs found.' }];
       }
