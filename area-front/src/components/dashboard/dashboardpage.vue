@@ -26,6 +26,9 @@
           <div class="section-title">
             <h2 class="profiles-title">Profiles</h2>
           </div>
+          <div v-if="numberActionReaction === 0" class="no-profiles">
+            <p>Aucune action/reaction de crée</p>
+          </div>
           <div class="switch-slider section-profiles">
             <v-switch
               v-for="index in numberActionReaction"
@@ -168,6 +171,13 @@ h1 {
 
 .statistics-title, .profiles-title {
   color: #007bff; /* Bootstrap primary color */
+}
+
+.no-profiles {
+  text-align: center;
+  font-size: 18px;
+  color: #7f7f7f; /* Couleur d'alerte */
+  margin-top: 20px;
 }
 
 .section-statistics {
