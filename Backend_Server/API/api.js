@@ -9,7 +9,7 @@ const app = express();
 require('dotenv').config();
 const API_PORT = process.env.API_PORT;
 const cors = require('cors');
-const list_action = require('./routes_components/actions.json');
+const list_action = require('./actions.json');
 const { setActions } = require('../DB/script/queriesfonction');
 const { ActionExist } = require('../DB/script/queriesfonction');
 const { makeActionReaction } = require('./action_reaction/exec_action_reaction');
