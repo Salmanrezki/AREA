@@ -49,9 +49,10 @@ export default {
         const content = e.target.result;
 
         try {
-          const jsonContent = JSON.parse(content);
+          let jsonContent = JSON.parse(content);
           this.parseContent(jsonContent);
-          this.parsedJsonContent = jsonContent;
+          this.parsedJsonContent = this.parsedContent;
+          console.log('parsedJsonContent:', this.parsedJsonContent);
         } catch (error) {
           this.parsedContent = [{ key: 'Error', value: 'Failed to parse JSON file.' }];
         }
@@ -63,7 +64,7 @@ export default {
     parseContent(jsonContent) {
       // Trouver la première clé dont la valeur est un objet
       const firstValidKey = Object.keys(jsonContent).find(key => typeof jsonContent[key] === 'object');
-      
+
       // Utiliser la valeur de la première clé valide trouvée, sinon traiter jsonContent directement
       let Content;
       if (firstValidKey) {
@@ -85,6 +86,7 @@ export default {
       if (this.parsedContent.length === 0) {
         this.parsedContent = [{ key: 'Error', value: 'No valid key-value pairs found.' }];
       }
+      console.log('parsedContent:', this.parsedContent);
     },
 
     async sendDataToServer(jsonContent) {
@@ -96,16 +98,18 @@ export default {
       try {
         const token = sessionStorage.getItem('authToken');
         const url = 'http://localhost:4242/components/gmail/connect';
+        console.log('Sending data to server:', jsonContent);
 
         const data = {
-          client_id: jsonContent.web.client_id,
-          project_id: jsonContent.web.project_id,
-          auth_uri: jsonContent.web.auth_uri,
-          token_uri: jsonContent.web.token_uri,
-          auth_provider_x509_cert_url: jsonContent.web.auth_provider_x509_cert_url,
-          client_secret: jsonContent.web.client_secret,
-          redirect_uris: jsonContent.web.redirect_uris,
+          client_id: jsonContent[0].value,
+          project_id: jsonContent[1].value,
+          auth_uri: jsonContent[2].value,
+          token_uri: jsonContent[3].value,
+          auth_provider_x509_cert_url: jsonContent[4].value,
+          client_secret: jsonContent[5].value,
+          redirect_uris: ["http://localhost:4242/oauth2callback"],
         };
+        console.log('Data to send:', data);
 
         const response = await axios.post(url, data, {
           headers: {
@@ -118,7 +122,8 @@ export default {
         this.showPopupMessage('Data sent successfully!');
 
         if (response.data.authUrl) {
-          window.location.href = response.data.authUrl;
+          // open new tab with authUrl
+          window.open(response.data.authUrl, '_blank');
         }
       } catch (error) {
         console.error('Error sending data to server:', error);
