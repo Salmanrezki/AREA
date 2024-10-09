@@ -1,5 +1,5 @@
 # Utiliser une image Node.js officielle comme image de base
-FROM node:latest
+FROM node:18-alpine
 
 # Définir le répertoire de travail
 WORKDIR /usr/src/app
@@ -8,16 +8,7 @@ WORKDIR /usr/src/app
 COPY package*.json ./
 
 # Installer les dépendances
-RUN npm install
-RUN npm install googleapis
-RUN npm install express open
-RUN npm install mysql2
-RUN npm install jsonwebtoken
-RUN npm install dotenv
-RUN npm install cors
-RUN npm install bcrypt
-RUN npm install nodemailer
-RUN npm install --save-dev supertest jest
+RUN npm install googleapis express open mysql2 jsonwebtoken dotenv cors bcrypt nodemailer --save-dev supertest jest
 
 # Copier tout le reste du code source
 COPY . .

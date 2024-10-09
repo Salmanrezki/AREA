@@ -26,6 +26,8 @@ const { sendMail } = require('./gmail');
 async function exec_action(actionId, component, params, email) {
     const action = { id: component };
     const actionres = await getActionFromId(action);
+    if (!actionres)
+        return false;
     if (actionres[0].action === 'checkNewEmails') {
         const res = await checkNewEmails(email);
         return res;
@@ -89,10 +91,13 @@ async function execlink(link, actionAssignment, email) {
  */
 async function makeActionReaction() {
     const actionReaction = await getActionReactionForServer();
+    if (!actionReaction)
+        return;
     for (let i = 0; i < actionReaction.length; i++) {
         if (actionReaction[i].enable === 0)
             continue;
-        console.log(actionReaction[i]);
+        if (!actionReaction[i].links || !actionReaction[i].assignments || !actionReaction[i].user_mail)
+            continue;
         await execlink(JSON.parse(actionReaction[i].links), JSON.parse(actionReaction[i].assignments), actionReaction[i].user_mail);
     }
 }

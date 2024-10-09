@@ -51,5 +51,3 @@ CREATE TABLE IF NOT EXISTS actions (
     action VARCHAR(255) NOT NULL,
     params TEXT NOT NULL
 );
-
-action.enable

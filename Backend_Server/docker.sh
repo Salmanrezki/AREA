@@ -44,7 +44,7 @@ reset () {
         exit 1
     fi
     docker-compose down
-    docker volume rm backend_server_db_1
+    docker volume rm backend_server_db_data
     docker-compose up --build
 }
 
@@ -56,6 +56,10 @@ build() {
 resetbuild() {
     docker-compose down
     docker-compose up --build
+}
+
+clean() {
+    docker image prune -a
 }
 
 run_tests() {
@@ -90,6 +94,10 @@ case "$1" in
         ;;
     -t|--test)
         run_tests
+        exit 0
+        ;;
+    -c|--clean)
+        clean
         exit 0
         ;;
 esac

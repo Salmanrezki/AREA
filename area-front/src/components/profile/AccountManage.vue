@@ -183,6 +183,10 @@ export default {
         this.showPopupMessage("Les mots de passe ne correspondent pas.");
         return;
       }
+      if (this.user.password.length < 6) {
+        this.showPopupMessage("Le mot de passe doit contenir au moins 6 caractères.");
+        return;
+      }
       try {
         const token = sessionStorage.getItem('authToken');
         const hashedPassword = await bcrypt.hash(this.user.password, 10);
