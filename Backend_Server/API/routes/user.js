@@ -35,9 +35,8 @@ async function getUserProfile(req, res) {
     };
     try {
         const userInfo = await getProfile(user);
-        if (!userInfo || userInfo.error) {
+        if (!userInfo || userInfo.error)
             return res.status(400).json({ message: userInfo.error });
-        }
         res.status(200).json({ message: 'Informations utilisateur récupérées avec succès.', userInfo });
     } catch (error) {
         res.status(500).json({ message: 'Erreur interne du serveur.' });
@@ -63,20 +62,18 @@ async function updateuserPassword(req, res) {
         actualPassword: req.body.actualpassword,
     };
     try {
+        if (!user.password || !user.actualPassword)
+            return res.status(400).json({ message: 'Veuillez fournir toutes les informations nécessaires.' });
         const getpassword = await getUserPassword(user);
-        if (!getpassword || getpassword.error) {
+        if (!getpassword || getpassword.error)
             return res.status(400).json({ message: getpassword.error });
-        }
-        if (getpassword[0].password === user.password) {
+        if (getpassword[0].password === user.password)
             return res.status(400).json({ message: 'Le nouveau mot de passe doit être différent de l\'ancien.' });
-        }
-        if (user.password.length < 6) {
+        if (user.password.length < 6)
             return res.status(400).json({ error: 'Le mot de passe doit contenir au moins 6 caractères.' });
-        }
         const userInfo = await updatePassword(user);
-        if (!userInfo || userInfo.error) {
+        if (!userInfo || userInfo.error)
             return res.status(400).json({ message: userInfo.error });
-        }
         res.status(200).json({ message: 'Mot de passe mis à jour avec succès.', userInfo });
     } catch (error) {
         res.status(500).json({ message: 'Erreur interne du serveur.' });
@@ -100,11 +97,16 @@ async function updateuserName(req, res) {
         email: req.user.email,
         name: req.body.newName,
     };
+    if (!user.name)
+        return res.status(400).json({ message: 'Veuillez fournir toutes les informations nécessaires.' });
+    if (user.name.length < 2)
+        return res.status(400).json({ message: 'Le nom et le prénom doivent contenir au moins 2 caractères.' });
+    if (user.name.length > 50)
+        return res.status(400).json({ message: 'Le nom et le prénom ne doivent pas dépasser 50 caractères.' });
     try {
         const userInfo = await updateName(user);
-        if (!userInfo || userInfo.error) {
+        if (!userInfo || userInfo.error)
             return res.status(400).json({ message: userInfo.error });
-        }
         res.status(200).json({ message: 'Informations utilisateur récupérées avec succès.', userInfo });
     } catch (error) {
         res.status(500).json({ message: 'Erreur interne du serveur.' });
@@ -128,6 +130,12 @@ async function updateuserEmail(req, res) {
         email: req.user.email,
         newEmail: req.body.newEmail,
     };
+    if (!user.newEmail)
+        return res.status(400).json({ message: 'Veuillez fournir toutes les informations nécessaires.' });
+    if (!user.newEmail.includes('@'))
+        return res.status(400).json({ message: 'Veuillez fournir une adresse email valide.' });
+    if (user.newEmail.length > 50)
+        return res.status(400).json({ message: 'L\'adresse email ne doit pas dépasser 50 caractères.' });
     try {
         const userInfo = await updateEmail(user);
         if (!userInfo || userInfo.error) {

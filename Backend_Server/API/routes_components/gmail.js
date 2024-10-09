@@ -75,6 +75,10 @@ async function connectionGoogle(req, res) {
         client_secret: req.body.client_secret,
         redirect_uris: req.body.redirect_uris,
     };
+    if (!credentials.client_id || !credentials.client_secret || !credentials.auth_uri || !credentials.token_uri || !credentials.auth_provider_x509_cert_url || !credentials.redirect_uris) {
+        res.status(400).json({ error: 'Veuillez fournir toutes les informations nécessaires.' });
+        return;
+    }
     const { client_id, client_secret, redirect_uris } = credentials;
     const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
     const profile = await getProfile(req.user);
@@ -82,7 +86,13 @@ async function connectionGoogle(req, res) {
         res.status(400).json({ error: 'Utilisateur non existant' });
         return;
     }
-    credentials.redirect_uris = "http://${process.env.IP_SERVER}:${process.env.API_PORT}/oauth2callback";
+    let IP_SERVER = process.env.IP_SERVER;
+    let API_PORT = process.env.API_PORT;
+    if (!API_PORT)
+        API_PORT = 4242;
+    if (!IP_SERVER)
+        IP_SERVER = 'localhost';
+    credentials.redirect_uris = "http://${IP_SERVER}:${API_PORT}/oauth2callback";
     const clientid = client_id;
     const clientsecret = client_secret;
     const redirecturis = credentials.redirect_uris;
@@ -139,9 +149,8 @@ router.post('/components/gmail/connect', verifyUserToken, connectionGoogle);
  */
 async function disconnectGoogle(req, res) {
     const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
+    if (!profile || profile.error)
         return res.status(400).json({ error: 'Utilisateur non existant' });
-    }
     const user = { user_id: profile[0].id, user_email: profile[0].email };
     const tokenExist = await googleTokenExist(user);
     if (!tokenExist)
@@ -164,9 +173,8 @@ router.get('/components/gmail/disconnect', verifyUserToken, disconnectGoogle);
  */
 async function getGmailstatus(req, res) {
     const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
+    if (!profile || profile.error)
         return res.status(400).json({ error: 'Utilisateur non existant' });
-    }
     const user = { user_id: profile[0].id, user_email: profile[0].email };
     const tokenExist = await googleTokenExist(user);
     if (!tokenExist)

@@ -1,10 +1,14 @@
 #!/bin/sh
 
+DATABASE_HOST=db_area
+DATABASE_USER=sammy
+DATABASE_PASSWORD=password
+
 # Répertoire de sauvegarde
 BACKUP_DIR="/home"
 
 # Attendre que MySQL soit prêt
-until mysqladmin ping -h db_area -u sammy --password=password; do
+until mysqladmin ping -h "$DATABASE_HOST" -u "$DATABASE_USER" -p"$DATABASE_PASSWORD" &>/dev/null; do
     echo "En attente de MySQL..."
     sleep 2
 done
@@ -22,4 +26,4 @@ fi
 # Exécuter mysqldump pour créer une nouvelle sauvegarde
 NEW_BACKUP="${BACKUP_DIR}/backup_$(date +%F_%H-%M-%S).sql"
 echo "Création d'une nouvelle sauvegarde : $NEW_BACKUP"
-exec mysqldump -h db_area -u sammy -ppassword AREA_DB > "$NEW_BACKUP"
+exec mysqldump -h "$DATABASE_HOST" -u "$DATABASE_USER" -p"$DATABASE_PASSWORD" AREA_DB > "$NEW_BACKUP"

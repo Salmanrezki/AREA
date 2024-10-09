@@ -32,20 +32,18 @@ async function loginUserHandler(req, res) {
         email: req.body.email,
         password: req.body.password
     };
-    if (!user.email || !user.password) {
+    if (!user.email || !user.password)
         return res.status(400).json({ message: 'Veuillez fournir toutes les informations nécessaires.' });
-    }
-    if (user.password.length < 6) {
+    if (user.password.length < 6)
         return res.status(400).json({ message: 'Le mot de passe doit contenir au moins 6 caractères.' });
-    }
-    if (!user.email.includes('@')) {
+    if (user.password.length > 20)
+        return res.status(400).json({ message: 'Le mot de passe ne doit pas dépasser 20 caractères.' });
+    if (!user.email.includes('@'))
         return res.status(400).json({ message: 'Veuillez fournir une adresse email valide.' });
-    }
     try {
         const result = await loginUser(user);
-        if (result && result.error) {
+        if (result && result.error)
             return res.status(400).json({ message: result.error });
-        }
         const token = jwt.sign({ email: user.email }, SECRET_KEY, { expiresIn: JWT_EXPIRATION });
         res.status(200).json({ message: `Connexion réussie pour ${user.email}.`, token });
     } catch (error) {

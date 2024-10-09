@@ -7,9 +7,8 @@
 const express = require('express');
 const app = express();
 require('dotenv').config();
-const API_PORT = process.env.API_PORT;
 const cors = require('cors');
-const list_action = require('./routes_components/actions.json');
+const list_action = require('./actions.json');
 const { setActions } = require('../DB/script/queriesfonction');
 const { ActionExist } = require('../DB/script/queriesfonction');
 const { makeActionReaction } = require('./action_reaction/exec_action_reaction');
@@ -52,12 +51,18 @@ routes.forEach(route => app.use('/', route));
  * setaction();
  */
 async function setaction() {
+    if (!list_action)
+        return;
     for (let i = 0; i < list_action.length; i++) {
         const res = await ActionExist(list_action[i]);
-        if (res === false) {
-            list_action[i].params = JSON.stringify(list_action[i].params);
-            await setActions(list_action[i]);
+        if (res === true)
+            continue;
+        if (!list_action[i].type || !list_action[i].component || !list_action[i].name || !list_action[i].action || !list_action[i].params) {
+            console.error('Erreur lors de l\'ajout des actions. Vérifiez que les actions sont bien formatées. action n°:', i);
+            continue;
         }
+        list_action[i].params = JSON.stringify(list_action[i].params);
+        await setActions(list_action[i]);
     }
 }
 
@@ -70,8 +75,14 @@ async function setaction() {
  * startApi();
  */
 function startApi() {
+    let API_PORT = process.env.API_PORT;
+    let IP_SERVER = process.env.IP_SERVER;
+    if (!API_PORT)
+        API_PORT = 4242;
+    if (!IP_SERVER)
+        IP_SERVER = 'localhost';
     app.listen(API_PORT, async () => {
-        console.log(`API démarrée sur le port ${API_PORT} et l'IP http://${process.env.IP_SERVER}:${API_PORT}`);
+        console.log(`API démarrée sur le port ${API_PORT} et l'IP http://${IP_SERVER}:${API_PORT}`);
         await setaction();
         setInterval(async () => {
             try {

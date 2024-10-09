@@ -44,19 +44,16 @@ async function setActionReactio(req, res) {
     const actions = data.filter(item =>
         item.action_id && item.component && typeof item.params !== 'undefined'
     );
-    if (actions.length < 2) {
+    if (actions.length < 2)
         return res.status(400).json({ error: 'Au moins 2 actions valides sont requises.' });
-    }
     const link = data.find(item => item.link && typeof item.link === 'object');
-    if (!link) {
+    if (!link)
         return res.status(400).json({ error: 'Le champ "link" est requis et doit être un objet valide.' });
-    }
     const actionString = JSON.stringify(actions);
     const linkString = JSON.stringify(link.link);
     const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
+    if (!profile || profile.error)
         return res.status(400).json({ error: 'Utilisateur non existant' });
-    }
     const action = {
         enable: true,
         user_id: profile[0].id,
@@ -92,21 +89,18 @@ router.post('/setActionReaction', verifyUserToken, setActionReactio);
 async function removeActionReactio(req, res) {
     const name = req.body.name;
     console.log("name", );
-    if (!name) {
+    if (!name)
         return res.status(400).json({ error: 'Le champ "name" est requis.' });
-    }
     const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
+    if (!profile || profile.error)
         return res.status(400).json({ error: 'Utilisateur non existant' });
-    }
     const action = {
         user_id: profile[0].id,
         name: name,
     }
     const actionReaction = await getActionReaction(action);
-    if (!actionReaction || actionReaction.error) {
+    if (!actionReaction || actionReaction.error)
         return res.status(400).json({ error: 'Action Reaction non existante' });
-    }
     await removeActionReaction(action);
     res.status(200).json({ message: 'Action Reaction removed' });
 }
@@ -126,14 +120,12 @@ router.post('/removeActionReaction', verifyUserToken, removeActionReactio);
  */
 async function getAllActionReactio(req, res) {
     const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
+    if (!profile || profile.error)
         return res.status(400).json({ error: 'Utilisateur non existant' });
-    }
     const action = { user_id: profile[0].id };
     const actionReaction = await getAllActionReaction(action);
-    if (!actionReaction || actionReaction.error) {
+    if (!actionReaction || actionReaction.error)
         return res.status(400).json({ error: 'Action Reaction non existante' });
-    }
     const cleanedActionReactions = actionReaction.map(reaction => {
         return {
             ...reaction,
@@ -159,21 +151,18 @@ router.post('/getAllActionReaction', verifyUserToken, getAllActionReactio);
   */
 async function getActionReactio(req, res) {
     const name = req.body.name;
-    if (!name) {
+    if (!name)
         return res.status(400).json({ error: 'Le champ "name" est requis.' });
-    }
     const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
+    if (!profile || profile.error)
         return res.status(400).json({ error: 'Utilisateur non existant' });
-    }
     const action = {
         user_id: profile[0].id,
         name: name,
     }
     const actionReaction = await getActionReaction(action);
-    if (!actionReaction || actionReaction.error) {
+    if (!actionReaction || actionReaction.error)
         return res.status(400).json({ error: 'Action Reaction non existante' });
-    }
     const cleanedActionReactions = actionReaction.map(reaction => {
         return {
             ...reaction,
@@ -185,6 +174,24 @@ async function getActionReactio(req, res) {
 }
 router.post('/getActionReaction', verifyUserToken, getActionReactio);
 
+
+/**
+ * Active une action reaction.
+ * @async
+ * @function enableActionReactio
+ * @param {Object} req - L'objet request d'Express, contenant les informations de la requête.
+ * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
+ * @returns {Promise<void>} Renvoie une réponse HTTP avec un message de confirmation.
+ * @example
+ * // Route pour activer une action reaction
+ * router.post('/enableActionReaction', enableActionReactio);
+ * @example
+ * // Renvoie une réponse HTTP avec un message de confirmation
+ * res.status(200).json({ message: 'Action Reaction enabled' });
+ * @example
+ * // Renvoie une réponse HTTP avec un message d'erreur
+ * res.status(400).json({ error: 'Action Reaction non existante' });
+ */
 async function enableActionReactio(req, res) {
     const name = req.body.name;
     if (!name) {
@@ -222,25 +229,21 @@ router.post('/enableActionReaction', verifyUserToken, enableActionReactio);
  * @example
  * // Renvoie une réponse HTTP avec un message d'erreur
  * res.status(400).json({ error: 'Action Reaction non existante' });
- * @example
  */
 async function disableActionReactio(req, res) {
     const name = req.body.name;
-    if (!name) {
+    if (!name)
         return res.status(400).json({ error: 'Le champ "name" est requis.' });
-    }
     const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
+    if (!profile || profile.error)
         return res.status(400).json({ error: 'Utilisateur non existant' });
-    }
     const action = {
         user_id: profile[0].id,
         name: name,
     }
     const actionReaction = await disableActionReaction(action);
-    if (!actionReaction || actionReaction.error) {
+    if (!actionReaction || actionReaction.error)
         return res.status(400).json({ error: 'Action Reaction non existante' });
-    }
     res.status(200).json({ message: 'Action Reaction disabled' });
 }
 router.post('/disableActionReaction', verifyUserToken, disableActionReactio);
