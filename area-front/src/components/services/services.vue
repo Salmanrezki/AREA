@@ -7,27 +7,27 @@
           <div class="modules-menu">
             <div v-for="(moduleData, moduleName) in modules_data_dict" :key="moduleName">
               <v-btn class="mr-2" @click="openSettings(moduleName)">
-                <v-icon class="menu-status"
-                  :color="moduleData.status === 'connected' ? 'green' : '#a11'"
-                >
+                <v-icon class="menu-status" :color="moduleData.status === 'connected' ? 'green' : '#a11'">
                   mdi-circle
                 </v-icon>
                 {{ moduleName }}
-                <v-icon small class="ml-2">
-                  mdi-cog
-                </v-icon>
+                <v-icon small class="ml-2">mdi-cog</v-icon>
               </v-btn>
             </div>
           </div>
         </v-col>
       </v-row>
+  
+      <!-- Popup (Dialog) for settings -->
       <v-dialog v-model="dialog" max-width="500px">
         <v-card>
           <v-card-title>
             <span class="headline">Settings for {{ selectedModule }}</span>
           </v-card-title>
           <v-card-text>
-            <p>Settings and information for {{ selectedModule }} will go here.</p>
+            <div>
+              <FileParserPage />
+            </div>
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
@@ -40,18 +40,20 @@
   
   <script>
   import HeaderPage from '../header.vue';
+  import FileParserPage from '../Parser/ParseCredentials.vue';
   import axios from 'axios';
   
   export default {
     components: {
       HeaderPage,
+      FileParserPage,
     },
     data() {
       return {
         modules_data_dict: {},
         serverUrl: import.meta.env.VITE_SERVER_URL,
         dialog: false,
-        selectedModule: ''
+        selectedModule: '',
       };
     },
     mounted() {
@@ -63,7 +65,7 @@
         for (let component of this.modules) {
           this.modules_data_dict[component] = {
             data: this.modules[component],
-            status: await this.getComponentStatus(component)
+            status: await this.getComponentStatus(component),
           };
         }
       },
@@ -74,7 +76,7 @@
           const url = this.serverUrl + '/components';
           const response = await axios.get(url, {
             headers: {
-              'Authorization': `Bearer ${token}`
+              Authorization: `Bearer ${token}`,
             },
           });
           return response.data;
@@ -89,7 +91,7 @@
           const url = this.serverUrl + '/components/' + component + '/status';
           const response = await axios.get(url, {
             headers: {
-              'Authorization': `Bearer ${token}`
+              Authorization: `Bearer ${token}`,
             },
           });
           return response.data.message;
@@ -101,8 +103,8 @@
       openSettings(moduleName) {
         this.selectedModule = moduleName;
         this.dialog = true;
-      }
-    }
+      },
+    },
   };
   </script>
   
