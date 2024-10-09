@@ -90,6 +90,9 @@ async function execlink(link, actionAssignment, email) {
 async function makeActionReaction() {
     const actionReaction = await getActionReactionForServer();
     for (let i = 0; i < actionReaction.length; i++) {
+        if (actionReaction[i].enable === 0)
+            continue;
+        console.log(actionReaction[i]);
         await execlink(JSON.parse(actionReaction[i].links), JSON.parse(actionReaction[i].assignments), actionReaction[i].user_mail);
     }
 }
