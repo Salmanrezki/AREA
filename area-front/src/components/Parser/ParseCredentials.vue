@@ -35,6 +35,7 @@ export default {
       selectedFile: null,
       parsedContent: [],
       parsedJsonContent: null,
+      serverUrl: import.meta.env.VITE_SERVER_URL,
     };
   },
   methods: {
@@ -94,12 +95,10 @@ export default {
         this.showPopupMessage('No data to send.');
         return;
       }
-
       try {
         const token = sessionStorage.getItem('authToken');
-        const url = 'http://localhost:4242/components/gmail/connect';
+        const url = this.serverUrl + '/components/gmail/connect';
         console.log('Sending data to server:', jsonContent);
-
         const data = {
           client_id: jsonContent[0].value,
           project_id: jsonContent[1].value,
@@ -107,7 +106,8 @@ export default {
           token_uri: jsonContent[3].value,
           auth_provider_x509_cert_url: jsonContent[4].value,
           client_secret: jsonContent[5].value,
-          redirect_uris: ["http://localhost:4242/oauth2callback"],
+          redirect_uris: [ this.serverUrl + '/oauth2callback' ],
+          urlfront: window.location.href,
         };
         console.log('Data to send:', data);
 
@@ -122,8 +122,7 @@ export default {
         this.showPopupMessage('Data sent successfully!');
 
         if (response.data.authUrl) {
-          // open new tab with authUrl
-          window.open(response.data.authUrl, '_blank');
+          window.location.href = response.data.authUrl;
         }
       } catch (error) {
         console.error('Error sending data to server:', error);

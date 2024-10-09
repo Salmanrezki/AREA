@@ -74,6 +74,7 @@ async function connectionGoogle(req, res) {
         auth_provider_x509_cert_url: req.body.auth_provider_x509_cert_url,
         client_secret: req.body.client_secret,
         redirect_uris: req.body.redirect_uris,
+        urlfront: req.body.urlfront,
     };
     if (!credentials.client_id || !credentials.client_secret || !credentials.auth_uri || !credentials.token_uri || !credentials.auth_provider_x509_cert_url || !credentials.redirect_uris) {
         res.status(400).json({ error: 'Veuillez fournir toutes les informations nécessaires.' });
@@ -104,10 +105,11 @@ async function connectionGoogle(req, res) {
     }
     const authUrl = oAuth2Client.generateAuthUrl({ access_type: 'offline', scope: SCOPES });
     res.status(200).json({ authUrl });
+    if (!credentials.urlfront)
+        credentials.urlfront = 'http://localhost:5173/services';
     return new Promise((resolve, reject) => {
         router.get('/oauth2callback', async (req, res) => {
             const code = req.query.code;
-            res.send('Authentication successful! You can close this window.');
             try {
                 const { tokens } = await oAuth2Client.getToken(code);
                 oAuth2Client.setCredentials(tokens);
@@ -124,6 +126,7 @@ async function connectionGoogle(req, res) {
                     redirect_uris: redirecturis,
                 };
                 await googleAddTokenDB(user);
+                res.redirect(credentials.urlfront);
                 resolve(oAuth2Client);
             } catch (error) {
                 reject('Error retrieving access token', error);
