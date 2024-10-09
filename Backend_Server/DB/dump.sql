@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS googleToken (
 
 CREATE TABLE IF NOT EXISTS actionReaction (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    enable BOOLEAN NOT NULL,
     user_id INT NOT NULL,
     user_mail VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
@@ -49,3 +50,5 @@ CREATE TABLE IF NOT EXISTS actions (
     action VARCHAR(255) NOT NULL,
     params TEXT NOT NULL
 );
+
+action.enable
