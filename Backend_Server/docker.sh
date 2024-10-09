@@ -44,7 +44,7 @@ reset () {
         exit 1
     fi
     docker-compose down
-    docker volume rm backend_server_db_data
+    docker volume rm backend_server_db_1
     docker-compose up --build
 }
 

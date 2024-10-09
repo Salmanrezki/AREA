@@ -19,6 +19,8 @@ const { getActionReaction } = require('../../DB/script/queriesfonction');
 const { getAllActionReaction } = require('../../DB/script/queriesfonction');
 const { getProfile } = require('../../DB/script/queriesfonction');
 const { removeActionReaction } = require('../../DB/script/queriesfonction');
+const { enableActionReaction } = require('../../DB/script/queriesfonction');
+const { disableActionReaction } = require('../../DB/script/queriesfonction');
 
 /**
  * Définit une action reaction.
@@ -56,6 +58,7 @@ async function setActionReactio(req, res) {
         return res.status(400).json({ error: 'Utilisateur non existant' });
     }
     const action = {
+        enable: true,
         user_id: profile[0].id,
         user_email: profile[0].email,
         name: name.name,
@@ -181,5 +184,65 @@ async function getActionReactio(req, res) {
     res.status(200).json(cleanedActionReactions);
 }
 router.post('/getActionReaction', verifyUserToken, getActionReactio);
+
+async function enableActionReactio(req, res) {
+    const name = req.body.name;
+    if (!name) {
+        return res.status(400).json({ error: 'Le champ "name" est requis.' });
+    }
+    const profile = await getProfile(req.user);
+    if (!profile || profile.error) {
+        return res.status(400).json({ error: 'Utilisateur non existant' });
+    }
+    const action = {
+        user_id: profile[0].id,
+        name: name,
+    }
+    const actionReaction = await enableActionReaction(action);
+    if (!actionReaction || actionReaction.error) {
+        return res.status(400).json({ error: 'Action Reaction non existante' });
+    }
+    res.status(200).json({ message: 'Action Reaction enabled' });
+}
+router.post('/enableActionReaction', verifyUserToken, enableActionReactio);
+
+/**
+ * Désactive une action reaction.
+ * @async
+ * @function disableActionReactio
+ * @param {Object} req - L'objet request d'Express, contenant les informations de la requête.
+ * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
+ * @returns {Promise<void>} Renvoie une réponse HTTP avec un message de confirmation.
+ * @example
+ * // Route pour désactiver une action reaction
+ * router.post('/disableActionReaction', disableActionReactio);
+ * @example
+ * // Renvoie une réponse HTTP avec un message de confirmation
+ * res.status(200).json({ message: 'Action Reaction disabled' });
+ * @example
+ * // Renvoie une réponse HTTP avec un message d'erreur
+ * res.status(400).json({ error: 'Action Reaction non existante' });
+ * @example
+ */
+async function disableActionReactio(req, res) {
+    const name = req.body.name;
+    if (!name) {
+        return res.status(400).json({ error: 'Le champ "name" est requis.' });
+    }
+    const profile = await getProfile(req.user);
+    if (!profile || profile.error) {
+        return res.status(400).json({ error: 'Utilisateur non existant' });
+    }
+    const action = {
+        user_id: profile[0].id,
+        name: name,
+    }
+    const actionReaction = await disableActionReaction(action);
+    if (!actionReaction || actionReaction.error) {
+        return res.status(400).json({ error: 'Action Reaction non existante' });
+    }
+    res.status(200).json({ message: 'Action Reaction disabled' });
+}
+router.post('/disableActionReaction', verifyUserToken, disableActionReactio);
 
 module.exports = router;
