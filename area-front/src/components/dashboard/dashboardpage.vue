@@ -2,178 +2,230 @@
   <div>
     <HeaderPage />
     <v-container>
-      <h1>Welcome to the Dashboard!</h1>
-      <div class="toolbox">
-        <v-btn color="primary">Load Config</v-btn>
-        <v-btn color="primary">Save Config</v-btn>
-      </div>
+      <div class="black-box">
+        <div class="modules-list">
+          <!-- Section Titre -->
+          <div class="section-title">
+            <h1 class="welcome-title">Welcome to the Dashboard!</h1>
+          </div>
 
-      <!-- block displayed elements -->
-      <div class="modules-list">
-        <v-card>
-          <v-card-title>Modules</v-card-title>
-          <v-card-text>
-            <v-list>
-              <v-list-item-group class="d-flex">
-                <v-list-item v-for="(module, index) in modules" :key="index">
-                  <v-list-item-content class="d-block d-flex" :style="{ background: module.background }">
-                    <v-content>
-                      <v-img :src="module.icon" class="module-image"></v-img>
-                      <v-list-item-title>{{ module.name }}</v-list-item-title>
-                    </v-content>
-                    <v-spacer class="d-spacer"></v-spacer>
-                  </v-list-item-content>
-                </v-list-item>
-              </v-list-item-group>
-            </v-list>
-          </v-card-text>
-        </v-card>
+          <v-divider></v-divider>
+
+          <!-- Section Statistiques -->
+          <div class="section-title">
+            <h2 class="statistics-title">Statistics</h2>
+          </div>
+          <div class="info-line section-statistics">
+            <h4 class="statistic-item">Nombre actions/réactions: {{ numberActionReaction }}</h4>
+            <h4 class="statistic-item">Actions/réactions activé: {{ numberActionReactionEnable }}</h4>
+          </div>
+
+          <v-divider></v-divider>
+
+          <!-- Section Profils -->
+          <div class="section-title">
+            <h2 class="profiles-title">Profiles</h2>
+          </div>
+          <div v-if="numberActionReaction === 0" class="no-profiles">
+            <p>Aucune action/reaction de crée</p>
+          </div>
+          <div class="switch-slider section-profiles">
+            <v-switch
+              v-for="index in numberActionReaction"
+              :key="index"
+              v-model="currentProfile[index - 1]"
+              :label="`${action[index - 1]}`"
+              :value="index"
+              color="success"
+              @change="logSwitchChange(index - 1)"
+              class="profile-switch"
+            ></v-switch>
+          </div>
+        </div>
       </div>
     </v-container>
   </div>
 </template>
 
 <script>
-import HeaderPage from '../header.vue';
-import axios from 'axios';
+  import { tr } from 'vuetify/locale';
+  import HeaderPage from '../header.vue';
+  import axios from 'axios';
 
-export default {
-  name: 'DashboardPage',
-  components: {
-    HeaderPage,
-  },
-  data() {
-    return {
-      // info: {
-      //   username: '',
-      //   email: '',
-      //   role: '',
-      // },
-      modules: [
-        {
-          background: 'red',
-          name: 'Youtube',
-          icon: 'src/assets/modules/youtube.webp',
-        },
-        {
-          background: 'linear-gradient(to right, #833ab4, #fd1d1d, #fcb045)',
-          name: '2',
-          icon: 'https://iconmonstr.com/wp-content/g/gd/makefg.php?i=../releases/preview/2016/png/iconmonstr-instagram-11.png&r=0&g=0&b=0',
-        },
-        {
-          background: '#6441a5',
-          name: 'Twitch',
-          icon: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/twitch-white-icon.png',
-        },
-        // autres modules...
-      ],
-    };
-  }
-  // async mounted(){
-  //   try {
-  //       const token = sessionStorage.getItem('authToken');
-  //       console.log(token);
-  //       const response = await axios.get('http://localhost:4242/user', {
-  //         headers: {
-  //           Authorization: `Bearer ${token}`,
-  //         },
-  //       });
-  //       const userData = response.data.userInfo[0]; // Accès à l'utilisateur via le tableau
-  //       console.log('User data:', userData);
-
-  //       // Stockage des informations utilisateur
-  //       this.info.username = userData.name;
-  //       this.info.email = userData.email;
-  //       this.info.password = userData.password;
-
-  //     } catch (error) {
-  //       console.error('Error fetching user info:', error);
-  //     }
-  // }
-};
+  export default {
+    name: 'DashboardPage',
+    components: {
+      HeaderPage,
+    },
+    data() {
+      return {
+        numberActionReaction: 0,
+        numberActionReactionEnable: 0,
+        action: [],
+        currentProfile: [],
+        serverUrl: import.meta.env.VITE_SERVER_URL,
+      };
+    },
+    methods: {
+      async recupActionReaction() {
+        try {
+          const token = sessionStorage.getItem('authToken');
+          const url = this.serverUrl + '/getAllActionReaction';
+          const response = await axios.post(url, null, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+          console.log(response.data);
+          this.numberActionReaction = response.data.length;
+          this.numberActionReactionEnable = response.data.filter(item => item.enable).length;
+          this.action = response.data.map(item => item.name);
+          this.currentProfile = response.data.map(item => item.enable);
+        } catch (error) {
+          console.error(error);
+        }
+      },
+      async enableActionReaction(index) {
+        try {
+          const token = sessionStorage.getItem('authToken');
+          const url = this.serverUrl + '/enableActionReaction';
+          const response = await axios.post(url, {
+            name: this.action[index],
+          }, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+          console.log(response.data);
+        } catch (error) {
+          console.error(error);
+        }
+      },
+      async disableActionReaction(index) {
+        try {
+          const token = sessionStorage.getItem('authToken');
+          const url = this.serverUrl + '/disableActionReaction';
+          const response = await axios.post(url, {
+            name: this.action[index],
+          }, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+          console.log(response.data);
+        } catch (error) {
+          console.error(error);
+        }
+      },
+      logSwitchChange(index) {
+        const profileName = this.action[index];
+        const isEnabled = this.currentProfile[index];
+        console.log(`Profil ${profileName} is now ${isEnabled ? 'enabled' : 'disabled'}`);
+        if (isEnabled) {
+          this.enableActionReaction(index);
+        } else {
+          this.disableActionReaction(index);
+        }
+        this.recupActionReaction();
+      }
+    },
+    async mounted() {
+      await this.recupActionReaction();
+    },
+  };
 </script>
 
 <style scoped>
-
-.modules-list {
-  margin-top: 16px;
+/* Global styles */
+body {
+  background-color: #f5f5f5; /* Light background */
 }
 
-.d-spacer {
-  /* background-color: rgb(0, 167, 36); */
-  /* width:  */
-  width: 100px;
-  height: 10px;
-  border-radius: 0 0 15px 15px;
-  /* force to be at the bottom */
-  position: absolute;
-  align-self: flex-end;
-}
-
-.v-list {
-  background-color: rgb(241, 241, 241);
-}
-
-.d-flex {
-  display: flex;
-  flex-wrap: wrap;
-  /* gap: 16px; */
-  justify-content: center;
-}
-
-.d-block {
-  margin: auto;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border-radius: 15px;
-  text-align: center;
-  height: 100px;
-  width: 100px;
-  background-color: #1111;
-  align-content: center;
-}
-
-.d-block * {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.v-list-item-title {
-  padding-top: 10px;
-  font-size: 20px;
+h1 {
+  font-size: 28px;
   font-weight: bold;
-  color: white;
+  color: #333; /* Darker color for contrast */
 }
 
-.module-image {
-  width: 55px;
-  height: 55px;
+.welcome-title {
+  margin: 40px 0;
+  text-align: center;
+  font-family: 'Arial', sans-serif; /* Font family */
 }
 
-.d-block:hover {
-  /* border: 5px solid rgb(218, 218, 218); */
-  /* background-color: rgb(255, 127, 127); */
-  /*  reduce the image by 10% */
-  transform: scale(0.95);
-  /* fill the space */
-  /* width: 100%; */
+.black-box {
+  background-color: white;
+  color: black;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Softer shadow */
+  margin: 20px auto; /* Center the box */
+  max-width: 800px; /* Limit width */
 }
 
-@media (min-width: 650px) {
-  .d-block {
-    width: 250px;
-    height: 250px;
+.section-title {
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0; /* Underline title */
+  padding-bottom: 10px;
+}
+
+.statistics-title, .profiles-title {
+  color: #007bff; /* Bootstrap primary color */
+}
+
+.no-profiles {
+  text-align: center;
+  font-size: 18px;
+  color: #7f7f7f; /* Couleur d'alerte */
+  margin-top: 20px;
+}
+
+.section-statistics {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 15px; /* More padding */
+  background-color: #f0f0f0; /* Light gray background */
+  border-radius: 5px;
+}
+
+.statistic-item {
+  font-size: 16px; /* Consistent font size */
+}
+
+.section-profiles {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.switch-slider {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.v-switch {
+  margin-bottom: 10px;
+  border-radius: 5px; /* Rounded switches */
+}
+
+.profile-switch {
+  transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+  .info-line {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .d-spacer {
-    width: 150px;
-  }
-
-  /* resize the image; */
-  .module-image {
-    width: 100px;
-    height: 100px;
+  .section-statistics {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
-
 </style>

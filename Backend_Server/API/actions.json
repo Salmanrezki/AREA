@@ -1,6 +1,7 @@
 [
     {
         "component": "gmail",
+        "type": "reaction",
         "name": "sendmail",
         "action": "sendMail",
         "params": [
@@ -20,12 +21,14 @@
     },
     {
         "component": "gmail",
+        "type": "action",
         "name": "waitemail",
         "action": "checkNewEmails",
         "params": []
     },
     {
         "component": "discord",
+        "type": "action",
         "name": "waitmessage",
         "action": "waitmessage",
         "params": []

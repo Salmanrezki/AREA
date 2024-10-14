@@ -58,6 +58,10 @@ resetbuild() {
     docker-compose up --build
 }
 
+clean() {
+    docker image prune -a
+}
+
 run_tests() {
     echo "=== Exécution des tests ==="
 
@@ -90,6 +94,10 @@ case "$1" in
         ;;
     -t|--test)
         run_tests
+        exit 0
+        ;;
+    -c|--clean)
+        clean
         exit 0
         ;;
 esac

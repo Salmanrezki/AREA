@@ -27,6 +27,10 @@ const { verifyUserToken } = require('../middleware/auth');
 async function getComponents(req, res) {
     let comp = [];
     const actions = await getActions();
+    if (!actions || actions.error) {
+        res.status(400).json({ message: actions.error });
+        return;
+    }
     for (let i = 0; i < actions.length; i++) {
         if (!comp.includes(actions[i].component)) {
             comp.push(actions[i].component);

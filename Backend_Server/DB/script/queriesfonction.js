@@ -216,7 +216,7 @@ const getActionFromName = async action => {
  * @param {Object} action - Les informations de l'action necessaire : component, name, action
  */
 const setActions = async action => {
-    const profile = await query(queries.setActions, [action.component, action.name, action.action, action.params])
+    const profile = await query(queries.setActions, [action.type, action.component, action.name, action.action, action.params])
     if (profile.length === 0)
         return { error: 'Action impossible' };
     return profile;
@@ -247,7 +247,7 @@ const ActionExist = async action => {
  * @param {Object} action - Les informations de l'actionReaction necessaire : user_id, user_mail, name, assignments, links
  */
 const setActionReaction = async action => {
-    const profile = await query(queries.setActionReaction, [action.user_id, action.user_email, action.name, action.assignments, action.links]);
+    const profile = await query(queries.setActionReaction, [action.enable, action.user_id, action.user_email, action.name, action.assignments, action.links]);
     if (profile.length === 0)
         return { error: 'Action impossible' };
     return profile;
@@ -270,6 +270,21 @@ const getActionReaction = async action => {
  */
 const getAllActionReaction = async action => {
     const profile = await query(queries.getAllActionReaction, [action.user_id]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+
+const enableActionReaction = async action => {
+    const profile = await query(queries.enableActionReaction, [true, action.user_id, action.name]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+const disableActionReaction = async action => {
+    const profile = await query(queries.disableActionReaction, [false, action.user_id, action.name]);
     if (profile.length === 0)
         return { error: 'Action impossible' };
     return profile;
@@ -320,5 +335,7 @@ module.exports = {
     getAllActionReaction,
     getActionReactionForServer,
     getGoogleToken,
-    deleteGoogleToken
+    deleteGoogleToken,
+    enableActionReaction,
+    disableActionReaction
 };

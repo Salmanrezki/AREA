@@ -80,7 +80,7 @@ export default {
       this.$router.push('/contact');
     },
     goToPrivatiePolicies() {
-      this.$router.push('/privatie-policies');
+      this.$router.push('/privacy-policies');
     },
     logout() {
       this.$router.push('/');
