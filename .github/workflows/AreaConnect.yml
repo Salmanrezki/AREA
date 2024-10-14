@@ -1,0 +1,37 @@
+name: Area Connect
+
+on:
+  push:
+    branches-ignore:
+      - ga-ignore-*
+  pull_request:
+    branches-ignore:
+      - ga-ignore-*
+
+env:
+  EXECUTABLES: ./run.sh
+
+jobs:
+  
+  run_tests:
+    runs-on: ubuntu-latest
+    container: 
+      image: epitechcontent/epitest-docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      # Installation de Node.js pour exécuter les tests Jest
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16' # Utiliser la version de Node.js appropriée
+
+      # Permission d'exécution sur le script
+      - name: Make run.sh executable
+        run: chmod +x ./run.sh
+
+      # Démarrage des services (backend et frontend) et exécution des tests
+      - name: Run services and execute tests
+        run: ./run.sh -t
+        timeout-minutes: 10
