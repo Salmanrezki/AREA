@@ -21,6 +21,9 @@ const { getProfile } = require('../../DB/script/queriesfonction');
 const { removeActionReaction } = require('../../DB/script/queriesfonction');
 const { enableActionReaction } = require('../../DB/script/queriesfonction');
 const { disableActionReaction } = require('../../DB/script/queriesfonction');
+const { getActionFromId } = require('../../DB/script/queriesfonction');
+const { getActions } = require('../../DB/script/queriesfonction');
+
 
 /**
  * Définit une action reaction.
@@ -67,7 +70,10 @@ async function setActionReactio(req, res) {
         await setActionReaction(action);
         res.status(200).json({ message: 'Action Reaction set' });
     } else {
-        res.status(400).json({ error: 'Action Reaction already exists' });
+        // si l'action existe déjà, on ne l'update
+        await removeActionReaction(actionReaction[0].id);
+        await setActionReaction(action);
+        res.status(200).json({ message: 'Action Reaction updated' });
     }
 }
 router.post('/setActionReaction', verifyUserToken, setActionReactio);
@@ -88,7 +94,6 @@ router.post('/setActionReaction', verifyUserToken, setActionReactio);
  */
 async function removeActionReactio(req, res) {
     const name = req.body.name;
-    console.log("name", );
     if (!name)
         return res.status(400).json({ error: 'Le champ "name" est requis.' });
     const profile = await getProfile(req.user);
@@ -174,7 +179,6 @@ async function getActionReactio(req, res) {
 }
 router.post('/getActionReaction', verifyUserToken, getActionReactio);
 
-
 /**
  * Active une action reaction.
  * @async
@@ -247,5 +251,37 @@ async function disableActionReactio(req, res) {
     res.status(200).json({ message: 'Action Reaction disabled' });
 }
 router.post('/disableActionReaction', verifyUserToken, disableActionReactio);
+
+/**
+ * Récupère une action.
+ * @async
+ * @function getaction
+ * @param {Object} req - L'objet request d'Express, contenant les informations de la requête.
+ * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
+ * @returns {Promise<void>} Renvoie une réponse HTTP avec l'action.
+ * @example
+ * // Route pour récupérer une action
+ * router.post('/getAction', getaction);
+ */
+async function getaction(req, res) {
+    const actionId = req.body.actionId;
+    if (!actionId)
+        return res.status(400).json({ error: 'Le champ "actionId" est requis.' });
+    const action = { id: actionId };
+    const result = await getActionFromId(action);
+    if (!result || result.error)
+        return res.status(400).json({ error: 'Action non existante' });
+    res.status(200).json(result);
+}
+router.post('/getAction', verifyUserToken, getaction);
+
+
+async function getAllaction(req, res) {
+    const actions = await getActions();
+    if (!actions || actions.error)
+        return res.status(400).json({ error: 'Aucune action trouvée' });
+    res.status(200).json(actions);
+}
+router.get('/getAllAction', verifyUserToken, getAllaction);
 
 module.exports = router;
