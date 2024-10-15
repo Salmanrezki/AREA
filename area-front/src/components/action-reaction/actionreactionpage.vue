@@ -1,80 +1,91 @@
 <template>
-  <div class="d-block modules-menu">
-    <div v-for="(moduleData, moduleName) in modules_data_dict" :key="moduleName">
-      <v-btn class="mr-2">
-        <v-icon class="menu-status"
-          :color="moduleData.status === 'connected' ? 'green' : '#a11'"
-        >
-          mdi-circle
-        </v-icon>
-        {{ moduleName }}
-      </v-btn>
-      <v-if v-show="moduleData.status === 'connected'">
-        <div v-for="node in moduleData.data" :key="node.id" class="module-block"
-        @click="rectangles.push({
-          id: rectangles.length + 1,
-          name: node.name,
-          style: {
-            width: '80px',
-            height: '80px',
-            backgroundColor: '#42a5f5',
-            position: 'absolute',
-            top: '100px',
-            left: '100px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#fff',
-            fontWeight: 'bold',
-            textAlign: 'center',
-            borderRadius: '8px',  // Bordures arrondies
-            boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
-          },
-        })">
-          {{ node.name }}
-        </div>
-      </v-if>
+  <HeaderPage />
+  <div class="page">
+    <div class="profiles">
+      <v-row>
+        <v-switch class="profile-switch"
+          v-model="switch1"
+          color="primary"
+          @change="updateData"
+        ></v-switch>
+        <v-col>
+        <!-- to set a placeholder we can use 'placeholder' attribute like this -->
+          <select v-model="selectedProfile" @change="updateData" class="custom-select" value="test">
+            <option value="" disabled selected>Choisissez un profil</option>
+            <option v-for="module in profile" :key="module.name">
+              {{ module.name }}
+            </option>
+            <option value="newProfile">New</option>
+          </select>
+        </v-col>
+      </v-row>
     </div>
-  </div>
-  <div>
-    <HeaderPage />  
-    <v-container class="mt-5">
-      <!-- Titre principal -->
-      <v-row justify="center">
-        <v-col cols="12" class="text-center">
-          <h1>Actions & Reactions</h1>
-        </v-col>
-      </v-row>
-
-      <!-- Conteneur des rectangles et du canvas -->
-      <v-row justify="center">
-        <v-col cols="12" md="8" class="rectangle-container-wrapper">
-          <v-sheet
-            elevation="2"
-            rounded="lg"
-            class="rectangle-container"
-            @mousemove="dragRectangle"
-            @mouseup="stopDragging"
-            @mouseleave="stopDragging"
-          >
-            <!-- Canvas pour dessiner les lignes -->
-            <canvas ref="canvas" class="connection-canvas"></canvas>
-
-            <!-- Rectangles générés dynamiquement -->
-            <div 
-              v-for="rect in rectangles" 
-              :key="rect.id"
-              :style="rect.style"
-              class="rectangle"
-              @mousedown.left="startDragging(rect.id, $event)"
-              @contextmenu.prevent="selectRectangle(rect.id, $event)"
-            >
-              <span class="rectangle-name">{{ rect.name }}</span>
+    <!-- si un profil a était choisis -->
+    <div v-if="selectedProfile">
+      <div class="AR-container">
+        <div class="action-box">
+          <h3>Action</h3>
+          <div class="action-container">
+            <div class="action-service">
+              <div class="action-icon">
+                <v-icon>mdi-lightbulb-on</v-icon>
+              </div>
+              <div class="action-service-select">
+                <select>
+                  <!-- afficher les services contenus dans modules -->
+                  <option v-for="module in modules_data_dict" :key="module.name">
+                    {{ module.data }}
+                  </option>
+                </select>
+              </div>
+              <v-icon>mdi-menu-down</v-icon>
             </div>
-          </v-sheet>
-        </v-col>
-      </v-row>
-    </v-container>
+            <div class="action">
+              <div class="action-icon">
+              </div>
+              <div class="action-select">
+                <select>
+                  <option value="action1">Action 1</option>
+                  <option value="action2">Action 2</option>
+                  <option value="action3">Action 3</option>
+                </select>
+              </div>
+              <v-icon>mdi-menu-down</v-icon>
+            </div>
+          </div>
+        </div>
+        <div class="reaction-box">
+          <h3>Réaction</h3>
+          <div class="reaction-container">
+            <div class="reaction-service">
+              <div class="reaction-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gmail_icon_%282020%29.svg/2560px-Gmail_icon_%282020%29.svg.png" alt="Gmail" height="35">
+              </div>
+              <div class="reaction-service-select">
+                <select>
+                  <option value="service1">Service 1</option>
+                  <option value="service2">Service 2</option>
+                  <option value="service3">Service 3</option>
+                </select>
+              </div>
+              <v-icon>mdi-menu-down</v-icon>
+            </div>
+            <div class="reaction">
+              <div class="reaction-icon">
+              </div>
+              <div class="reaction-select">
+                <select>
+                  <option value="reaction1">Réaction 1</option>
+                  <option value="reaction2">Réaction 2</option>
+                  <option value="reaction3">Réaction 3</option>
+                </select>
+              </div>
+              <v-icon>mdi-menu-down</v-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -89,74 +100,53 @@ export default {
   },
   data() {
     return {
+      names: [
+        { name: 'Profil 1' },
+        { name: 'Profil 2' },
+        { name: 'Profil 3' },
+      ],
       modules: [],
       modules_data_dict: {},
-      nodes: [
-        [
-          { id: 1, name: 'Instagram', x: 100, y: 100 },
-          { id: 2, name: 'Facebook', x: 200, y: 200 }
-        ],
-        [
-          { id: 3, name: 'Google', x: 300, y: 300 },
-          { id: 4, name: 'Discord', x: 400, y: 50 },
-          { id: 5, name: 'YouTube', x: 60, y: 190 }
-        ]
-      ],
-      rectangles: [],
-      dragging: false,
-      draggedRectangleId: null,
-      offsetX: 0,
-      offsetY: 0,
-      selectedRectangles: [],  // Rectangles sélectionnés pour créer une connexion
-      connections: [],  // Liste des connexions (lignes) entre rectangles
-      dashOffset: 0,  // Décalage pour l'animation des pointillés
-      serverUrl: import.meta.env.VITE_SERVER_URL
+      selectedProfile: null,  // Profil sélectionné via le select
+      serverUrl: import.meta.env.VITE_SERVER_URL,
+      profile: [],
     };
   },
   mounted() {
     this.updateData();
     this.getProfile();
-    this.createRectangles();
-    this.resizeCanvas();
-    window.addEventListener('resize', this.resizeCanvas);
-    this.animate();  // Démarrer l'animation
   },
   methods: {
-
-    
-    async getModuleAssets(module) {
-      try {
-        const token = sessionStorage.getItem('authToken');
-        const url = this.serverUrl + '/components/' + module;
-        const response = await axios.get(url, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-              },
-            });
-          console.log(response.data);
-          return response.data;
-      } catch (error) {
-        console.error('Error during password update:', error);
-          return;
-      }
-    },
-
     async updateData() {
       this.modules = await this.getComponents();
+      console.log(this.modules);
+      // Mise à jour des données pour chaque module
+      let test = 0;
       for (let component of this.modules) {
-        this.modules_data_dict[component] = {
-          data: this.modules[component],
-          status: await this.getComponentStatus(component)
-        };
-        this.modules_data_dict[component].data = [];
-        if (this.modules_data_dict[component].status === 'connected')
-          for (let node of await this.getModuleAssets(component)) {
-            this.modules_data_dict[component].data.push({
-              id: node.id,
-              name: node.name,
-              action: node.action
-            });
-          }
+        const res = this.getComponentStatus(component);
+        console.log(res.message);
+        if (res === 'connected') {
+          console.log('connected');
+          this.modules_data_dict[test] = {
+            data: this.modules[component],
+            status: 'connected',
+          };
+          test++;
+        }
+        // this.modules_data_dict[component] = {
+        //   data: this.modules[component],
+        //   status: await this.getComponentStatus(component)
+        // };
+        // this.modules_data_dict[component].data = [];
+        // if (this.modules_data_dict[component].status === 'connected') {
+        //   for (let node of await this.getModuleAssets(component)) {
+        //     this.modules_data_dict[component].data.push({
+        //       id: node.id,
+        //       name: node.name,
+        //       action: node.action
+        //     });
+        //   }
+        // }
       }
     },
 
@@ -171,8 +161,8 @@ export default {
             });
           return response.data;
       } catch (error) {
-          console.error('Error during password update:', error);
-          return;
+          console.error('Error fetching components:', error);
+          return [];
       }
     },
 
@@ -185,278 +175,149 @@ export default {
                 'Authorization': `Bearer ${token}`
               },
             });
-          return response.data.message;
+          return response.data;
       } catch (error) {
-          console.error('Error during password update:', error);
-          return;
+          console.error('Error fetching component status:', error);
+          return null;
       }
     },
 
     async getProfile() {
       try {
         const token = sessionStorage.getItem('authToken');
-        const url = this.serverUrl + '/getActionReaction';
+        const url = this.serverUrl + '/getAllActionReaction';
         const response = await axios.post(url, null, {
             headers: {
                 'Authorization': `Bearer ${token}`
               },
             });
-          console.log(response.data);
+          this.profile = response.data;
           return response.data;
       } catch (error) {
-          console.error('Error during password update:', error);
-          return;
+          return null;
       }
     },
-
-    createRectangles() {
-      for (let row of this.nodes) {
-        for (let node of row) {
-          this.rectangles.push({
-            id: node.id,
-            name: node.name,
-            style: {
-              width: '80px',
-              height: '80px',
-              backgroundColor: '#42a5f5',
-              position: 'absolute',
-              top: `${node.y}px`,
-              left: `${node.x}px`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#fff',
-              fontWeight: 'bold',
-              textAlign: 'center',
-              borderRadius: '8px',  // Bordures arrondies
-              boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.2)',  // Ombre légère
-            },
-          });
-        }
-      }
-    },
-
-    // Redimensionne le canvas pour s'adapter au conteneur
-    resizeCanvas() {
-      const canvas = this.$refs.canvas;
-      const container = canvas.parentElement;
-      canvas.width = container.offsetWidth;
-      canvas.height = container.offsetHeight;
-      this.drawConnections(); // Redessiner les connexions après redimensionnement
-    },
-
-    // Sélectionne un rectangle pour le connecter à un autre
-    selectRectangle(id, event) {
-      event.preventDefault(); // Empêcher le menu contextuel par défaut
-      this.selectedRectangles.push(id);
-      if (this.selectedRectangles.length === 2) {
-        this.createConnection(this.selectedRectangles[0], this.selectedRectangles[1]);
-        this.selectedRectangles = [];  // Réinitialiser après avoir sélectionné deux rectangles
-      }
-      this.drawConnections();
-    },
-
-    // Crée une connexion (ligne) entre deux rectangles
-    createConnection(rectId1, rectId2) {
-      if (this.connections.some(c => c.from === rectId1 && c.to === rectId2)) {
-        this.connections = this.connections.filter(c => c.from !== rectId1 || c.to !== rectId2);
-        return;
-      }
-      if (rectId1 !== rectId2)
-        this.connections.push({ from: rectId1, to: rectId2 });
-    },
-
-    // Dessine toutes les connexions (lignes) sur le canvas
-    drawConnections() {
-      const canvas = this.$refs.canvas;
-      const ctx = canvas.getContext('2d');
-      
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      this.connections.forEach((connection) => {
-        const rect1 = this.rectangles.find(r => r.id === connection.from);
-        const rect2 = this.rectangles.find(r => r.id === connection.to);
-
-        const rect1Center = this.getRectangleCenter(rect1);
-        const rect2Center = this.getRectangleCenter(rect2);
-
-        // Dessiner la courbe de Bézier entre les centres des deux rectangles
-        this.drawDashedBezierCurve(ctx, rect1Center.x, rect1Center.y, rect2Center.x, rect2Center.y);
-      });
-    },
-
-    // Calcule le centre d'un rectangle
-    getRectangleCenter(rect) {
-      const top = parseFloat(rect.style.top);
-      const left = parseFloat(rect.style.left);
-      const width = parseFloat(rect.style.width);
-      const height = parseFloat(rect.style.height);
-
-      return {
-        x: left + width / 2,
-        y: top + height / 2,
-      };
-    },
-
-    // Dessine une courbe de Bézier avec des pointillés entre deux points
-    drawDashedBezierCurve(ctx, fromX, fromY, toX, toY) {
-      const cp1X = fromX + (toX - fromX) / 2;
-      const cp1Y = fromY;
-      const cp2X = fromX + (toX - fromX) / 2;
-      const cp2Y = toY;
-
-      ctx.beginPath();
-      ctx.setLineDash([10, 15]);  // Définir les pointillés
-      ctx.lineDashOffset = this.dashOffset;  // Définir le décalage pour l'animation
-      ctx.moveTo(fromX, fromY);
-      ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, toX, toY);
-      ctx.strokeStyle = '#444';  // Couleur des lignes
-      ctx.lineWidth = 5;
-      ctx.stroke();
-    },
-
-    // Commence le déplacement d'un rectangle
-    startDragging(id, event) {
-      if (event.button !== 0) return; // Ne pas démarrer le déplacement si ce n'est pas un clic gauche
-
-      this.dragging = true;
-      this.draggedRectangleId = id;
-
-      const rect = this.rectangles.find(r => r.id === id);
-      const rectTop = parseFloat(rect.style.top);
-      const rectLeft = parseFloat(rect.style.left);
-
-      this.offsetX = event.clientX - rectLeft;
-      this.offsetY = event.clientY - rectTop;
-    },
-
-    // Gère le déplacement des rectangles
-    dragRectangle(event) {
-      if (!this.dragging) return;
-
-      const rect = this.rectangles.find(r => r.id === this.draggedRectangleId);
-      if (!rect) return;
-
-      let newTop = event.clientY - this.offsetY;
-      let newLeft = event.clientX - this.offsetX;
-
-      newTop = Math.max(0, Math.min(350 - parseFloat(rect.style.height), newTop));
-      newLeft = Math.max(0, Math.min(550 - parseFloat(rect.style.width), newLeft));
-
-      rect.style.top = `${newTop}px`;
-      rect.style.left = `${newLeft}px`;
-
-      // Redessiner les lignes après déplacement
-      this.drawConnections();
-    },
-
-    // Arrête le déplacement
-    stopDragging() {
-      this.dragging = false;
-      this.draggedRectangleId = null;
-    },
-
-    // Anime les pointillés
-    animate() {
-      this.dashOffset -= 1;  // Déplacer les pointillés
-      this.drawConnections();  // Redessiner les connexions
-      requestAnimationFrame(this.animate);  // Continuer l'animation
-    },
-  },
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resizeCanvas);
-  },
+  }
 }
 </script>
 
 <style scoped>
-.rectangle-container-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%; /* Pour centrer verticalement */
-}
-
-.rectangle-container {
-  position: relative;
-  width: 600px;
-  height: 400px;
-  background-color: #f9f9f9; /* Couleur de fond douce */
-  overflow: hidden;
-}
-
-.connection-canvas {
+.page {
   position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none; /* Pour que le canvas n'interfère pas avec les événements des rectangles */
-}
-.rectangle {
-  cursor: pointer;
-  transition: top 0.1s ease, left 0.1s ease;
+  background-color: #eeeeee;
 }
 
-.rectangle-name {
-  font-size: 14px;
-  color: white;
-}
-
-.modules-menu {
+.profiles {
   position: absolute;
-  background-color: #f3f3f3;
-  display: block;
+  top: 50px;
+  left: 50px;
   width: 200px;
-  height: calc(100% - 64px);
-  justify-content: center;
-  margin-top: 0px;
-  padding: 10px;
+  height: 50px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 0;
 }
 
-.modules-menu .v-btn {
-  width: 100%;
-  height: 30px;
-  background-color: #0059ce;
-  color: white;
-  margin-bottom: 10px;
+.profile-switch {
+  margin-left: 20px;
+  margin-bottom: 0;
 }
 
-.menu-status {
-  color: green;
+/* Style du select HTML natif */
+.custom-select {
   position: absolute;
-  left: 5px;
+  width: calc(100% - 77px);
+  height: calc(100% - 16px);
+  margin: 8px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  appearance: none;
 }
 
-.module-block {
-  position: relative;
-  background-color: white;
-  height: 100px;
-  color: rgb(68, 68, 68);
+select option {
+  color: #42a5f5;
+  text-align: center;
+}
+
+.custom-select:focus {
+  outline: none;
+  border-color: #42a5f5;
+  box-shadow: 0 0 8px rgba(66, 165, 245, 0.5);
+}
+
+.AR-container {
   margin-left: auto;
-  padding-left: 5px;
-  margin-bottom: 10px;
-  border-radius: 5px;
-  /* text-align: center; */
-  font-weight: bold;
-  font-size: 18px;
+  margin-right: auto;
+  width: 50%;
+  margin-top: 300px;
+  display: block;
+  text-align: center;
 }
 
-.module-block::after {
-  content: '';
+.reaction-box, .action-box {
+  background-color: white;
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  position: relative; /* Nécessaire pour le positionnement absolu des enfants */
+}
+
+.action-box {
+  /*  forme de fleche */
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+
+.reaction-box {
+  margin-top: -25px;
+  /*  forme de fleche */
+  clip-path: polygon(0 0, 50% 20%, 100% 0, 100% 100%, 0 100%);
+}
+
+.reaction-box h3, .action-box h3 {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 5px;
-  height: 100%;
-  background-color: #3e92ff;
-  border-top-left-radius: 5px;
-  border-bottom-left-radius: 5px;
+  margin-left: 20px;
+  font-weight: 500;
+  font-size: 24px;
+  color: rgb(87, 87, 87);
 }
 
-.module-block:hover {
-  background-color: #3e92ff;
-  color: white;
-  cursor: pointer;
+.reaction-box h3 {
+  position: absolute;
+  bottom: 10px;
+}
+
+.action-box h3 {
+  margin-top: 15px;
+}
+
+.action-service, .action, .reaction-service, .reaction {
+  border-radius: 10px;
+  display: flex;
+  background-color: white;
+  border: 2px solid #42a5f5;
+  /* vertical centering */
+  align-items: center;
+  padding: 5px;
+}
+
+.action-container, .reaction-container {
+  border: 2px solid #cccccc;
+  padding: 5px;
+  background-color: #d4d4d4;
+  border-radius: 10px;
+  gap: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
 }
 
 </style>
