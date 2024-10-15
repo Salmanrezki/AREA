@@ -26,7 +26,14 @@
         <v-card-text>
           <div>
             <!-- Vérification si le module sélectionné est "GMAIL" -->
-            <FileParserPage v-if="selectedModule === 'gmail'" />
+            <template v-if="selectedModule === 'gmail'">
+              <template v-if="modules_data_dict['gmail'].status === 'connected'">
+                <v-btn color="red" @click="disconnectGmail">Déconnecter</v-btn>
+              </template>
+              <template v-else>
+                <FileParserPage />
+              </template>
+            </template>
           </div>
         </v-card-text>
         <v-card-actions>
@@ -69,6 +76,24 @@ export default {
         };
       }
     },
+
+    async disconnectGmail() {
+      const token = sessionStorage.getItem('authToken');
+      const url = this.serverUrl + '/components/gmail/disconnect';
+
+      try {
+        await axios.get(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        this.modules_data_dict['gmail'].status = 'disconnected';
+        console.log('Gmail déconnecté avec succès');
+        await this.updateData();
+      } catch (error) {
+        console.error('Erreur lors de la déconnexion de Gmail:', error);
+      }
+    },  
 
     async getComponents() {
       try {
