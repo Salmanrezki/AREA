@@ -31,4 +31,19 @@ async function getDiscordComponents(req, res) {
 }
 router.get('/components/discord', verifyUserToken, getDiscordComponents);
 
+async function connectiondicord(req, res) {
+    return res.status(200).json({ message: 'Connection Discord' });
+}
+router.post('/components/discord/connect', verifyUserToken, connectiondicord);
+
+async function disconnectdiscord(req, res) {
+    return res.status(200).json({ message: 'Disconnect Discord' });
+}
+router.get('/components/gmail/disconnect', verifyUserToken, disconnectdiscord);
+
+async function getdiscordstatus(req, res) {
+    res.status(200).json({ message: 'connected' });
+}
+router.get('/components/discord/status', verifyUserToken, getdiscordstatus);
+
 module.exports = router;

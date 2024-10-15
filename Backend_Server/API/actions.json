@@ -32,5 +32,21 @@
         "name": "waitmessage",
         "action": "waitmessage",
         "params": []
+    },
+    {
+        "component": "discord",
+        "type": "reaction",
+        "name": "sendmessage",
+        "action": "sendmessage",
+        "params": [
+            {
+                "name": "to",
+                "type": "string"
+            },
+            {
+                "name": "body",
+                "type": "string"
+            }
+        ]
     }
 ]
