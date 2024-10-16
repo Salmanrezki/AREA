@@ -29,6 +29,7 @@ app.use(express.json());
  * @type {Array}
  */
 const routes = [
+    './about',
     './routes/login',
     './routes/register',
     './routes/user',

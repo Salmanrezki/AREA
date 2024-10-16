@@ -3,6 +3,7 @@
         "component": "gmail",
         "type": "reaction",
         "name": "sendmail",
+        "description": "Sends an email using the sendmail command.",
         "action": "sendMail",
         "params": [
             {
@@ -23,6 +24,7 @@
         "component": "gmail",
         "type": "action",
         "name": "waitemail",
+        "description": "Receives emails using the gmail client.",
         "action": "checkNewEmails",
         "params": []
     },
@@ -30,6 +32,7 @@
         "component": "discord",
         "type": "action",
         "name": "waitmessage",
+        "description":"Receives emails using the gmail client.",
         "action": "waitmessage",
         "params": []
     },
@@ -37,6 +40,7 @@
         "component": "discord",
         "type": "reaction",
         "name": "sendmessage",
+        "description":"Sends a message in Discord.",
         "action": "sendmessage",
         "params": [
             {
