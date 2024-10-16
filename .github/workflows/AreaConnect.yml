@@ -9,7 +9,7 @@ on:
       - ga-ignore-*
 
 env:
-  EXECUTABLES: ./run.sh
+  EXECUTABLES: ./../../run.sh
 
 jobs:
 
@@ -18,12 +18,13 @@ jobs:
     steps:
       # Permission d'exécution sur le script
       - name: Make run.sh executable
-        run: chmod +x ./run.sh
+        run: chmod +x ./../../run.sh
 
+      # lancement des docker grace au script
       - name: setup docker
-        run: ./run.sh -s
+        run: ./../../run.sh -s
 
       # Démarrage des services (backend et frontend) et exécution des tests
       - name: Run tests
-        run: ./run.sh -t
+        run: ./../../run.sh -t
         timeout-minutes: 10
