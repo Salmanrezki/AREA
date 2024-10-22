@@ -16,7 +16,7 @@ Un fichier `.env` doit être présent à la racine de votre projet. Ce fichier c
 
 ```bash
 SECRET_KEY=1234567
-API_PORT=4242
+API_PORT=8080
 JWT_EXPIRATION=1h
 DATABASE_HOST=db_area
 DATABASE_USER=sammy
@@ -88,7 +88,7 @@ Pour s'inscrire et créer un compte, vous pouvez utiliser `curl` avec la command
 
 ```bash
 curl -H "Authorization: Bearer <token si mobile/web (fournis dans la DB et affiché au démarrage du serveur)>" \
-     "http://localhost:4242/register?name=John&surname=Doe&email=johndoe@example.com&password=123456"
+     "http://localhost:8080/register?name=John&surname=Doe&email=johndoe@example.com&password=123456"
 ```
 
 ### Connexion
@@ -97,7 +97,7 @@ Après avoir créé un compte, vous pouvez vous connecter avec la commande suiva
 
 ```bash
 curl -H "Authorization: Bearer <token si mobile/web (fournis dans la DB et affiché au démarrage du serveur)>" \
-     "http://localhost:4242/login?email=johndoe@example.com&password=123456"
+     "http://localhost:8080/login?email=johndoe@example.com&password=123456"
 ```
 
 ### Réponse de Connexion
@@ -117,7 +117,7 @@ Une fois connecté, pour accéder aux autres pages, vous devrez utiliser le nouv
 
 ```bash
 curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG5kb2VAZXhhbXBsZS5jb20iLCJpYXQiOjE3MjcxOTA1NDIsImV4cCI6MTcyNzE5NDE0Mn0.9Yc32J8cgCTLSPVbouib08r-kTQWP9qbMl99uFVY3Ug" \
-     "http://localhost:4242/user"
+     "http://localhost:8080/user"
 ```
 
 ## Sauvegarde de la base de données

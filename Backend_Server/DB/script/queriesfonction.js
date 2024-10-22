@@ -311,6 +311,73 @@ const getActionReactionForServer = async () => {
     return profile;
 }
 
+/**
+ * Récupère tous les tokens Spotify de la base de données.
+ * @returns
+ * - {Array} Liste des tokens Spotify
+ */
+const getAllSpotifyToken = async () => {
+    const profile = await query(queries.getAllSpotifyToken);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+/**
+ * Récupère le tokens Spotify de la base de données a partir de son Id.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const getSpotifyTokenID = async action => {
+    const profile = await query(queries.getSpotifyTokenID, [action.ID]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+/**
+ * Récupère le tokens Spotify de la base de données a partir de l'Id de l'utilisateur.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const getSpotifyTokenUserID = async action => {
+    const profile = await query(queries.getSpotifyTokenUserID, [action.UserID]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+/**
+ * Récupère le tokens Spotify de la base de données a partir de l'Email de l'utilisateur.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const getSpotifyTokenUserEmail = async action => {
+    const profile = await query(queries.getSpotifyTokenUserEmail, [action.UserEmail]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const setSpotifyToken = async action => {
+    const profile = await query(queries.setSpotifyToken, [action.UserId, action.UserEmail, action.access_token, action.refresh_token, action.client_id, action.client_secret]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+const deleteSpotifyToken = async action => {
+    const profile = await query(queries.deleteSpotifyToken, [action.UserId]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+const SpotifyTokenExist = async user => {
+    const profile = await query(queries.getSpotifyTokenUserID, [user.UserId]);
+    return profile.length !== 0;
+}
+
 module.exports = {
     loginUser,
     registerUser,
@@ -337,5 +404,12 @@ module.exports = {
     getGoogleToken,
     deleteGoogleToken,
     enableActionReaction,
-    disableActionReaction
+    disableActionReaction,
+    getAllSpotifyToken,
+    getSpotifyTokenID,
+    getSpotifyTokenUserID,
+    getSpotifyTokenUserEmail,
+    setSpotifyToken,
+    deleteSpotifyToken,
+    SpotifyTokenExist
 };

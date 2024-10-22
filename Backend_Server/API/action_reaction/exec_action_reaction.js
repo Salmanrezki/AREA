@@ -9,6 +9,12 @@ const { getActionReactionForServer } = require('../../DB/script/queriesfonction'
 const { getActionFromId } = require('../../DB/script/queriesfonction');
 const { checkNewEmails } = require('./gmail');
 const { sendMail } = require('./gmail');
+const { add_artist_to_favorites } = require('./spotify');
+const { add_track } = require('./spotify');
+const { create_playlist } = require('./spotify');
+const { add_track_in_playlist } = require('./spotify');
+const { start_track } = require('./spotify');
+const { checkCurrentlyPlaying } = require('./spotify');
 
 /**
  * Exécute une action.
@@ -38,6 +44,36 @@ async function exec_action(actionId, component, params, email) {
         const body = params.find(p => p.body)?.body;
         await sendMail(email, to, subject, body);
         return true;
+    }
+    if (actionres[0].action === 'add_artist') {
+        const artist_name = params.find(p => p.artist_name)?.artist_name;
+        await add_artist_to_favorites(artist_name, email);
+        return true;
+    }
+    if (actionres[0].action === 'add_track') {
+        const track_name = params.find(p => p.track_name)?.track_name;
+        await add_track(track_name, email);
+        return true;
+    }
+    if (actionres[0].action === 'create_playlist') {
+        const playlist_name = params.find(p => p.playlist_name)?.playlist_name;
+        await create_playlist(playlist_name, email);
+        return true;
+    }
+    if (actionres[0].action === 'add_track_in_playlist') {
+        const playlist_name = params.find(p => p.playlist_name)?.playlist_name;
+        const track_name = params.find(p => p.track_name)?.track_name;
+        await add_track_in_playlist(playlist_name, track_name, email);
+        return true;
+    }
+    if (actionres[0].action === 'start_track') {
+        const track_name = params.find(p => p.track_name)?.track_name;
+        await start_track(track_name, email);
+        return true;
+    }
+    if (actionres[0].action === 'checkCurrentlyPlaying') {
+        const res = await checkCurrentlyPlaying(email);
+        return res;
     }
     return false;
 }

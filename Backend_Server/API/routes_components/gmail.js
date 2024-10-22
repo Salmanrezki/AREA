@@ -90,7 +90,7 @@ async function connectionGoogle(req, res) {
     let IP_SERVER = process.env.IP_SERVER;
     let API_PORT = process.env.API_PORT;
     if (!API_PORT)
-        API_PORT = 4242;
+        API_PORT = 8080;
     if (!IP_SERVER)
         IP_SERVER = 'localhost';
     credentials.redirect_uris = "http://${IP_SERVER}:${API_PORT}/oauth2callback";
