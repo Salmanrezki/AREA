@@ -1,4 +1,4 @@
-# Formulaire de Connexion
+# Login
 
 Ceci est un composant de formulaire de connexion implémenté en utilisant Vue.js et Vuetify. Il permet aux utilisateurs de saisir leur adresse e-mail et leur mot de passe pour se connecter à l'application.
 
@@ -22,19 +22,11 @@ export default {
 </script>
 ```
 
-## Props
-
-Ce composant n'accepte aucune prop.
-
 ## Événements
 
 Ce composant émet les événements suivants :
 
 - `login` : Déclenché lorsque l'utilisateur clique sur le bouton "connexion". L'e-mail et le mot de passe saisis par l'utilisateur sont passés en arguments.
-
-## Slots
-
-Ce composant n'a pas de slots.
 
 ## Style
 

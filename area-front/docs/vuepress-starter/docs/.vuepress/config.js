@@ -12,7 +12,8 @@ module.exports = {
                 'Dashboard',
                 'Login',
                 'Register',
+                'Parser'
             ]
         }
-    },
+    }
 };
