@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS actions (
     type VARCHAR(255) NOT NULL,
     component VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
+    description VARCHAR(255) NOT NULL,
     action VARCHAR(255) NOT NULL,
     params TEXT NOT NULL
 );

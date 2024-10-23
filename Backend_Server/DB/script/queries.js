@@ -22,7 +22,7 @@ const queries = {
     getActionFromComponent: 'SELECT * FROM actions WHERE component = ?',
     getActionFromName: 'SELECT * FROM actions WHERE name = ?',
     Actionexist: 'SELECT * FROM actions WHERE component = ? AND name = ?',
-    setActions: 'INSERT INTO actions (type, component, name, action, params) VALUES (?, ?, ?, ?, ?)',
+    setActions: 'INSERT INTO actions (type, component, name, description, action, params) VALUES (?, ?, ?, ?, ?, ?)',
     updateActions: 'UPDATE actions SET component = ?, name = ?, action = ? WHERE id = ?',
     setActionReaction: 'INSERT INTO actionReaction (enable, user_id, user_mail, name, assignments, links) VALUES (?, ?, ?, ?, ?, ?)',
     enableActionReaction: 'UPDATE actionReaction SET enable = ? WHERE user_id = ? and name = ?',

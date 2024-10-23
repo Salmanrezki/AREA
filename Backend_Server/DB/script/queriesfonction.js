@@ -216,7 +216,7 @@ const getActionFromName = async action => {
  * @param {Object} action - Les informations de l'action necessaire : component, name, action
  */
 const setActions = async action => {
-    const profile = await query(queries.setActions, [action.type, action.component, action.name, action.action, action.params])
+    const profile = await query(queries.setActions, [action.type, action.component, action.name,  action.description, action.action, action.params])
     if (profile.length === 0)
         return { error: 'Action impossible' };
     return profile;
