@@ -8,7 +8,7 @@ WORKDIR /usr/src/app
 COPY package*.json ./
 
 # Installer les dépendances
-RUN npm install googleapis express open mysql2 jsonwebtoken dotenv cors bcrypt nodemailer --save-dev supertest jest
+RUN npm install googleapis express open mysql2 jsonwebtoken dotenv cors bcrypt nodemailer --save-dev supertest jest axios
 
 # Copier tout le reste du code source
 COPY . .
