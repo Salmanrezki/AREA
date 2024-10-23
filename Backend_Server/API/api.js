@@ -37,6 +37,7 @@ const routes = [
     './routes_components/components',
     './routes_components/gmail',
     './routes_components/discord',
+    './routes_components/spotify',
     './action_reaction/action_reaction',
 ].map(require);
 

@@ -52,3 +52,14 @@ CREATE TABLE IF NOT EXISTS actions (
     action VARCHAR(255) NOT NULL,
     params TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS spotifyToken (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id VARCHAR(255) NOT NULL,
+    user_email VARCHAR(255) NOT NULL,
+    access_token VARCHAR(510) NOT NULL,
+    refresh_token VARCHAR(510) NOT NULL,
+    client_id VARCHAR(255) NOT NULL,
+    client_secret VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
