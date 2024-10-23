@@ -9,14 +9,64 @@ const axios = require('axios');
 const { getSpotifyTokenUserEmail } = require('../../DB/script/queriesfonction');
 const { setSpotifyToken } = require('../../DB/script/queriesfonction');
 const { deleteSpotifyToken } = require('../../DB/script/queriesfonction');
+const querystring = require('querystring');
 
-async function add_artist_to_favorites(artist_name, user_email) {
+/**
+ * Fonction pour rafraîchir le token d'accès de l'utilisateur Spotify.
+ * Utilise le refresh token pour obtenir un nouveau token d'accès.
+ *
+ * @param {Object[]} token - Tableau contenant les informations du token de l'utilisateur.
+ * @returns {Promise<boolean>} - Résout à true si le token d'accès est rafraîchi, sinon false.
+ * @throws {Error} - En cas d'erreur durant le processus.
+ */
+async function refreshAccessToken(token) {
     try {
-        const token = await getSpotifyTokenUserEmail(user_email);
-        if (!token || !token.access_token)
-            return false;
+        const response = await axios({
+            method: 'post',
+            url: 'https://accounts.spotify.com/api/token',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            data: querystring.stringify({
+                grant_type: 'refresh_token',
+                refresh_token: token[0].refresh_token,
+                client_id: token[0].client_id,
+                client_secret: token[0].client_secret,
+            }),
+        });
+        const newToken = {
+            UserId: token[0].user_id,
+            UserEmail: token[0].user_email,
+            access_token: response.data.access_token,
+            refresh_token: token[0].refresh_token,
+            client_id: token[0].client_id,
+            client_secret: token[0].client_secret,
+        }
+        deleteSpotifyToken(newToken);
+        setSpotifyToken(newToken);
+        return true;
+    } catch (error) {
+        console.error('Erreur lors de la régénération du token:', error.response?.data || error.message);
+        throw error;
+    }
+}
 
-        const access_token = token.access_token;
+/**
+ * Ajoute un artiste aux favoris de l'utilisateur Spotify.
+ *
+ * @param {string} artist_name - Nom de l'artiste à ajouter.
+ * @param {string} user_email - Email de l'utilisateur.
+ * @returns {Promise<boolean>} - Résout à true si l'artiste est ajouté, sinon false.
+ * @throws {Error} - En cas d'erreur, comme un token invalide.
+ */
+async function add_artist_to_favorites(artist_name, user_email) {
+    let token;
+    try {
+        const action = { UserEmail:user_email }
+        token = await getSpotifyTokenUserEmail(action);
+        if (!token)
+            return false;
+        const access_token = token[0].access_token;
         const searchResponse = await axios({
             method: 'get',
             url: `https://api.spotify.com/v1/search`,
@@ -41,20 +91,33 @@ async function add_artist_to_favorites(artist_name, user_email) {
         });
         return true;
     } catch (error) {
-        // if (error.response && error.response.data)
-        //     console.error('Erreur Spotify:', error.response.data);
-        // else
-        //     console.error('Erreur inconnue:', error.message);
+        if (error.response && error.response.data) {
+            try {
+                token = await refreshAccessToken(token);
+            } catch (refreshError) {
+                return false;
+            }
+        }
         return false;
     }
 }
 
+/**
+ * Ajoute une piste à la bibliothèque de l'utilisateur Spotify.
+ *
+ * @param {string} track_name - Nom de la piste à ajouter.
+ * @param {string} user_email - Email de l'utilisateur.
+ * @returns {Promise<boolean>} - Résout à true si la piste est ajoutée, sinon false.
+ * @throws {Error} - En cas d'erreur, comme un token invalide.
+ */
 async function add_track(track_name, user_email) {
+    let token;
     try {
-        const token = await getSpotifyTokenUserEmail(user_email);
-        if (!token || !token.access_token)
+        const action = { UserEmail:user_email }
+        token = await getSpotifyTokenUserEmail(action);
+        if (!token)
             return false;
-        const access_token = token.access_token;
+        const access_token = token[0].access_token;
         const searchResponse = await axios({
             method: 'get',
             url: `https://api.spotify.com/v1/search`,
@@ -79,22 +142,34 @@ async function add_track(track_name, user_email) {
         });
         return true;
     } catch (error) {
-        // if (error.response && error.response.data) {
-        //     console.error('Erreur Spotify:', error.response.data);
-        // } else {
-        //     console.error('Erreur inconnue:', error.message);
-        // }
+        if (error.response && error.response.data) {
+            try {
+                token = await refreshAccessToken(token);
+            } catch (refreshError) {
+                return false;
+            }
+        }
         return false;
     }
 }
 
+/**
+ * Crée une nouvelle playlist sur le compte Spotify de l'utilisateur.
+ *
+ * @param {string} playlist_name - Nom de la playlist à créer.
+ * @param {string} user_email - Email de l'utilisateur.
+ * @returns {Promise<boolean>} - Résout à true si la playlist est créée, sinon false.
+ * @throws {Error} - En cas d'erreur, comme un token invalide.
+ */
 async function create_playlist(playlist_name, user_email) {
+    let token;
     try {
-        const token = await getSpotifyTokenUserEmail(user_email);
-        if (!token || !token.access_token)
+        const action = { UserEmail:user_email }
+        token = await getSpotifyTokenUserEmail(action);
+        if (!token)
             return false;
 
-        const access_token = token.access_token;
+        const access_token = token[0].access_token;
         const userResponse = await axios({
             method: 'get',
             url: 'https://api.spotify.com/v1/me',
@@ -117,29 +192,39 @@ async function create_playlist(playlist_name, user_email) {
                 public: false,
             },
         });
-        if (playlistResponse.data && playlistResponse.data.name) {
-            // console.log(`La playlist "${playlistResponse.data.name}" a été créée avec succès`);
+        if (playlistResponse.data && playlistResponse.data.name)
             return true;
-        } else {
-            // console.error('Erreur lors de la création de la playlist');
+        else
             return false;
-        }
     } catch (error) {
-        // if (error.response && error.response.data) {
-        //     console.error('Erreur Spotify:', error.response.data);
-        // } else {
-        //     console.error('Erreur inconnue:', error.message);
-        // }
+        if (error.response && error.response.data) {
+            try {
+                token = await refreshAccessToken(token);
+            } catch (refreshError) {
+                return false;
+            }
+        }
         return false;
     }
 }
 
+/**
+ * Ajoute une piste à une playlist spécifiée dans le compte Spotify de l'utilisateur.
+ *
+ * @param {string} playlist_name - Nom de la playlist.
+ * @param {string} track_name - Nom de la piste à ajouter.
+ * @param {string} user_email - Email de l'utilisateur.
+ * @returns {Promise<boolean>} - Résout à true si la piste est ajoutée, sinon false.
+ * @throws {Error} - En cas d'erreur, comme un token invalide.
+ */
 async function add_track_in_playlist(playlist_name, track_name, user_email) {
+    let token;
     try {
-        const token = await getSpotifyTokenUserEmail(user_email);
-        if (!token || !token.access_token)
+        const action = { UserEmail:user_email }
+        token = await getSpotifyTokenUserEmail(action);
+        if (!token)
             return false;
-        const access_token = token.access_token;
+        const access_token = token[0].access_token;
         const userResponse = await axios({
             method: 'get',
             url: 'https://api.spotify.com/v1/me',
@@ -187,21 +272,33 @@ async function add_track_in_playlist(playlist_name, track_name, user_email) {
         });
         return true;
     } catch (error) {
-        // if (error.response && error.response.data) {
-        //     console.error('Erreur Spotify:', error.response.data);
-        // } else {
-        //     console.error('Erreur inconnue:', error.message);
-        // }
+        if (error.response && error.response.data) {
+            try {
+                token = await refreshAccessToken(token);
+            } catch (refreshError) {
+                return false;
+            }
+        }
         return false;
     }
 }
 
+/**
+ * Joue une piste spécifiée sur le compte Spotify de l'utilisateur.
+ *
+ * @param {string} track_name - Nom de la piste à jouer.
+ * @param {string} user_email - Email de l'utilisateur.
+ * @returns {Promise<boolean>} - Résout à true si la piste commence à jouer, sinon false.
+ * @throws {Error} - En cas d'erreur, comme un token invalide.
+ */
 async function start_track(track_name, user_email) {
+    let token;
     try {
-        const token = await getSpotifyTokenUserEmail(user_email);
-        if (!token || !token.access_token)
+        const action = { UserEmail:user_email }
+        token = await getSpotifyTokenUserEmail(action);
+        if (!token)
             return false;
-        const access_token = token.access_token;
+        const access_token = token[0].access_token;
         const searchResponse = await axios({
             method: 'get',
             url: 'https://api.spotify.com/v1/search',
@@ -231,21 +328,33 @@ async function start_track(track_name, user_email) {
         });
         return true;
     } catch (error) {
-        // if (error.response && error.response.data) {
-        //     console.error('Erreur Spotify:', error.response.data);
-        // } else {
-        //     console.error('Erreur inconnue:', error.message);
-        // }
+        if (error.response && error.response.data) {
+            try {
+                token = await refreshAccessToken(token);
+            } catch (refreshError) {
+                return false;
+            }
+        }
         return false;
     }
 }
 
+
+/**
+ * Verifie si une piste est lancé sur le compte Spotify de l'utilisateur.
+ *
+ * @param {string} user_email - Email de l'utilisateur.
+ * @returns {Promise<boolean>} - Résout à true si une piste est jouer, sinon false.
+ * @throws {Error} - En cas d'erreur, comme un token invalide.
+ */
 async function checkCurrentlyPlaying(user_email) {
+    let token;
     try {
-        const token = await getSpotifyTokenUserEmail(user_email);
-        if (!token || !token.access_token)
+        const action = { UserEmail:user_email }
+        token = await getSpotifyTokenUserEmail(action);
+        if (!token)
             return false;
-        const access_token = token.access_token;
+        const access_token = token[0].access_token;
         const response = await axios({
             method: 'get',
             url: 'https://api.spotify.com/v1/me/player/currently-playing',
@@ -263,13 +372,22 @@ async function checkCurrentlyPlaying(user_email) {
             return false;
 
     } catch (error) {
-        // if (error.response && error.response.status === 401) {
-        //     console.log('Token expiré, régénération en cours...');
-        // } else {
-        //     console.error('Erreur lors de la vérification de l\'état de lecture:', error.message);
-        // }
+        if (error.response && error.response.data) {
+            try {
+                token = await refreshAccessToken(token);
+            } catch (refreshError) {
+                return false;
+            }
+        }
         return false;
     }
 }
 
-module.exports = { add_artist_to_favorites, add_track, create_playlist, add_track_in_playlist, start_track, checkCurrentlyPlaying };
+module.exports = {
+    add_artist_to_favorites,
+    add_track,
+    create_playlist,
+    add_track_in_playlist,
+    start_track,
+    checkCurrentlyPlaying
+};

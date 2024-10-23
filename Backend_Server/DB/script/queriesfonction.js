@@ -359,6 +359,11 @@ const getSpotifyTokenUserEmail = async action => {
     return profile;
 }
 
+/**
+ * Ajoute un token Spotify dans la base de données.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
 const setSpotifyToken = async action => {
     const profile = await query(queries.setSpotifyToken, [action.UserId, action.UserEmail, action.access_token, action.refresh_token, action.client_id, action.client_secret]);
     if (profile.length === 0)
@@ -366,6 +371,11 @@ const setSpotifyToken = async action => {
     return profile;
 }
 
+/**
+ * Supprime un token Spotify dans la base de données.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
 const deleteSpotifyToken = async action => {
     const profile = await query(queries.deleteSpotifyToken, [action.UserId]);
     if (profile.length === 0)
@@ -373,6 +383,11 @@ const deleteSpotifyToken = async action => {
     return profile;
 }
 
+/**
+ * Verfie si un token Spotify existe dans la base de données.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
 const SpotifyTokenExist = async user => {
     const profile = await query(queries.getSpotifyTokenUserID, [user.UserId]);
     return profile.length !== 0;

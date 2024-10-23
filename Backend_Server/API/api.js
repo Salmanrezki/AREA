@@ -73,14 +73,14 @@ async function setaction() {
  * @function startApi
  * @returns {void}
  * @example
- * // Démarrer l'API sur le port 8080 par default
+ * // Démarrer l'API sur le port 4242 par default
  * startApi();
  */
 function startApi() {
     let API_PORT = process.env.API_PORT;
     let IP_SERVER = process.env.IP_SERVER;
     if (!API_PORT)
-        API_PORT = 8080;
+        API_PORT = 4242;
     if (!IP_SERVER)
         IP_SERVER = 'localhost';
     app.listen(API_PORT, async () => {

@@ -10,7 +10,7 @@ Pour se connecter, envoyez une requête POST à l'endpoint /login avec l'email e
 
 **Exemple avec curl:**
 ``` bash
-curl -X POST http://localhost:8080/login \
+curl -X POST http://localhost:4242/login \
 -H "Content-Type: application/json" \
 -d '{"email": "test@mail.com", "password": "123456"}'
 ```
@@ -32,7 +32,7 @@ Envoyez une requête GET à /user pour récupérer les informations d'un utilisa
 
 **Exemple avec curl:**
 ``` bash
-curl http://localhost:8080/user \
+curl http://localhost:4242/user \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>"
 ```
@@ -60,7 +60,7 @@ Envoyez une requête GET à /components pour obtenir tous les services disponibl
 
 **Exemple avec curl:**
 ```bash
-curl http://localhost:8080/components \
+curl http://localhost:4242/components \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>"
 ```
@@ -76,7 +76,7 @@ Pour obtenir des informations détaillées sur un service, envoyez une requête 
 
 **Exemple avec curl:**
 ```bash
-curl http://localhost:8080/components/gmail \
+curl http://localhost:4242/components/gmail \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>"
 ```
@@ -106,7 +106,7 @@ Envoyez une requête GET à /components/{service_name}/status pour vérifier si 
 
 **Exemple avec curl:**
 ```bash
-curl http://localhost:8080/components/gmail/status \
+curl http://localhost:4242/components/gmail/status \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>"
 ```
@@ -121,7 +121,7 @@ Pour connecter un utilisateur à Gmail, envoyez une requête POST à /components
 
 **Exemple avec curl:**
 ```bash
-curl -X POST http://localhost:8080/components/gmail/connect \
+curl -X POST http://localhost:4242/components/gmail/connect \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>" \
 -d '{
@@ -131,7 +131,7 @@ curl -X POST http://localhost:8080/components/gmail/connect \
     "token_uri": "...",
     "auth_provider_x509_cert_url":"...",
     "client_secret":"...",
-    "redirect_uris":["http://localhost:8080/oauth2callback"]
+    "redirect_uris":["http://localhost:4242/oauth2callback"]
 }'
 ```
 **Réponse:**
@@ -147,7 +147,7 @@ Pour déconnecter un utilisateur de Gmail, envoyez une requête GET à /componen
 
 **Exemple avec curl:**
 ```bash
-curl http://localhost:8080/components/gmail/disconnect \
+curl http://localhost:4242/components/gmail/disconnect \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>"
 ```
@@ -164,7 +164,7 @@ Envoyez une requête POST à /setActionReaction pour créer une action/réaction
 
 **Exemple avec curl:**
 ```bash
-curl -X POST http://localhost:8080/setActionReaction \
+curl -X POST http://localhost:4242/setActionReaction \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>" \
 -d '[
@@ -185,7 +185,7 @@ Envoyez une requête POST à /removeActionReaction pour supprimer une action/ré
 
 **Exemple avec curl:**
 ```bash
-curl -X POST http://localhost:8080/removeActionReaction \
+curl -X POST http://localhost:4242/removeActionReaction \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>" \
 -d '{"name": "1"}'
@@ -201,7 +201,7 @@ Envoyez une requête POST à /getAllActionReaction pour obtenir la liste complè
 
 **Exemple avec curl:**
 ```bash
-curl -X POST http://localhost:8080/getAllActionReaction \
+curl -X POST http://localhost:4242/getAllActionReaction \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>
 ```
@@ -229,7 +229,7 @@ Envoyez une requête POST à /getActionReaction pour obtenir les détails d'une 
 
 **Exemple avec curl:**
 ```bash
-curl -X POST http://localhost:8080/getActionReaction \
+curl -X POST http://localhost:4242/getActionReaction \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer <your_token>" \
 -d '{"name": "1"}'

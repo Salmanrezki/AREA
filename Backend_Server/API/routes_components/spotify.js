@@ -18,7 +18,6 @@ const { getActionFromComponent } = require('../../DB/script/queriesfonction');
 const { verifyUserToken } = require('../middleware/auth');
 const { setSpotifyToken } = require('../../DB/script/queriesfonction');
 const { getProfile } = require('../../DB/script/queriesfonction');
-const { getSpotifyTokenUserID } = require('../../DB/script/queriesfonction');
 const { deleteSpotifyToken } = require('../../DB/script/queriesfonction');
 const { SpotifyTokenExist } = require('../../DB/script/queriesfonction');
 const axios = require('axios');
@@ -45,6 +44,32 @@ router.get('/components/spotify', verifyUserToken, getSpotifyComponents);
 
 let client_id, client_secret, redirect_uri, user_id, user_email;
 
+/**
+ * Connecte l'utilisateur à son compte Spotify.
+ * @async
+ * @function connectionSpotify
+ * @param {Object} req - L'objet request d'Express, contenant les informations de la requête (client_id, client_secret, redirect_uri).
+ * @param {Object} res - L'objet response d'Express, utilisé pour envoyer la réponse au client.
+ * @returns {Promise<void>} Renvoie une réponse HTTP avec l'URL d'autorisation Spotify pour l'authentification de l'utilisateur.
+ * @throws {Error} Renvoie une erreur HTTP 400 si des informations requises (client_id, client_secret, redirect_uri) sont manquantes.
+ * @throws {Error} Renvoie une erreur HTTP 400 si l'utilisateur n'existe pas.
+ * @throws {Error} Renvoie une erreur HTTP 500 en cas d'échec lors de la connexion à Spotify.
+ * @example
+ * // Route pour connecter l'utilisateur à son compte Spotify
+ * router.post('/components/spotify/connect', connectionSpotify);
+ * @example
+ * // Requête HTTP POST vers la route /components/spotify/connect
+ * const response = await fetch('/components/spotify/connect', {
+ *    method: 'POST',
+ *    headers: { 'Content-Type': 'application/json' },
+ *    body: JSON.stringify({ client_id: 'votre_client_id', client_secret: 'votre_client_secret', redirect_uri: 'http://localhost:4242/callbackSpotify' }),
+ * });
+ * @example
+ * // Réponse JSON attendue
+ * {
+ *   "authUrl": "https://accounts.spotify.com/authorize?client_id=xxx&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A4242%2FcallbackSpotify&scope=user-follow-modify%20..."
+ * }
+ */
 async function callbackSpotify(req, res) {
     const code = req.query.code;
     if (!code)
@@ -58,7 +83,7 @@ async function callbackSpotify(req, res) {
             },
             data: querystring.stringify({
                 code: code,
-                redirect_uri: redirect_uri || "http://localhost:8080/components/spotify/callback",
+                redirect_uri: redirect_uri || "http://localhost:4242/components/spotify/callback",
                 grant_type: 'authorization_code',
                 client_id: client_id,
                 client_secret: client_secret,
@@ -85,11 +110,20 @@ async function callbackSpotify(req, res) {
 }
 router.get('/callbackSpotify', callbackSpotify);
 
+/**
+ * Connecte l'utilisateur à Spotify et renvoie l'URL d'autorisation.
+ * @async
+ * @function connectionSpotify
+ * @param {Object} req - La requête Express avec client_id, client_secret, et redirect_uri.
+ * @param {Object} res - La réponse Express pour renvoyer l'URL d'autorisation.
+ * @returns {void} Renvoie une URL Spotify pour l'authentification de l'utilisateur.
+ * @throws {Error} Si des paramètres manquent ou si l'utilisateur n'existe pas.
+ */
 async function connectionSpotify(req, res) {
     try {
         client_id = req.body.client_id;
         client_secret = req.body.client_secret;
-        redirect_uri = req.body.redirect_uri || "http://localhost:8080/callbackSpotify";
+        redirect_uri = req.body.redirect_uri || "http://localhost:4242/callbackSpotify";
 
         if (!client_id || !client_secret || !redirect_uri)
             return res.status(400).json({ error: 'client_id, client_secret et redirect_uri sont requis' });
@@ -116,6 +150,14 @@ async function connectionSpotify(req, res) {
 }
 router.post('/components/spotify/connect', verifyUserToken, connectionSpotify);
 
+/**
+ * Déconnecte l'utilisateur à Spotify
+ * @async
+ * @function connectionSpotify
+ * @param {Object} req - La requête Express avec client_id, client_secret, et redirect_uri.
+ * @param {Object} res - La réponse Express pour renvoyer l'URL d'autorisation.
+ * @returns {void} Renvoie un message de déconnexion.
+ */
 async function disconnectSpotify(req, res) {
     const profile = await getProfile(req.user);
     if (!profile || profile.error)
@@ -131,6 +173,14 @@ async function disconnectSpotify(req, res) {
 }
 router.get('/components/spotify/disconnect', verifyUserToken, disconnectSpotify);
 
+/**
+ * Retourne le status de connexion de l'utilisateur à Spotify.
+ * @async
+ * @function connectionSpotify
+ * @param {Object} req - La requête Express avec client_id, client_secret, et redirect_uri.
+ * @param {Object} res - La réponse Express pour renvoyer l'URL d'autorisation.
+ * @returns {void} Renvoie connected ou disconnected.
+ */
 async function getSpotifystatus(req, res) {
     const profile = await getProfile(req.user);
     if (!profile || profile.error)

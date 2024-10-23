@@ -17,34 +17,16 @@ const { start_track } = require('./spotify');
 const { checkCurrentlyPlaying } = require('./spotify');
 
 /**
- * Exécute une action.
+ * Exécute une action liée à Spotify.
  * @async
- * @function exec_action
- * @param {String} actionId - L'ID de l'action.
- * @param {String} component - Le composant de l'action.
- * @param {Array} params - Les paramètres de l'action.
+ * @function exec_action_Spotify
+ * @param {Array} params - Paramètres nécessaires pour l'action.
  * @param {String} email - L'email de l'utilisateur.
- * @returns {Promise<Boolean>} Renvoie true si l'action a été exécutée, sinon false.
- * @example
- * // Exécute une action
- * await exec_action(actionId, component, params, email);
+ * @param {Array} actionres - Détails de l'action à exécuter.
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, 
+ * ou le résultat de 'checkCurrentlyPlaying', ou faux si aucune action ne correspond.
  */
-async function exec_action(actionId, component, params, email) {
-    const action = { id: component };
-    const actionres = await getActionFromId(action);
-    if (!actionres)
-        return false;
-    if (actionres[0].action === 'checkNewEmails') {
-        const res = await checkNewEmails(email);
-        return res;
-    }
-    if (actionres[0].action === 'sendMail') {
-        const to = params.find(p => p.to)?.to;
-        const subject = params.find(p => p.subject)?.subject;
-        const body = params.find(p => p.body)?.body;
-        await sendMail(email, to, subject, body);
-        return true;
-    }
+async function exec_action_Spotify(params, email, actionres) {
     if (actionres[0].action === 'add_artist') {
         const artist_name = params.find(p => p.artist_name)?.artist_name;
         await add_artist_to_favorites(artist_name, email);
@@ -79,19 +61,70 @@ async function exec_action(actionId, component, params, email) {
 }
 
 /**
- * Exécute les actions et réactions.
+ * Exécute une action liée à Gmail.
+ * @async
+ * @function exec_action_Gmail
+ * @param {Array} params - Paramètres nécessaires pour l'action.
+ * @param {String} email - L'email de l'utilisateur.
+ * @param {Array} actionres - Détails de l'action à exécuter.
+ * @returns {Promise<Boolean|Object>} Retourne vrai si 'sendMail' réussit, 
+ * ou le résultat de 'checkNewEmails', ou faux si aucune action ne correspond.
+ */
+async function exec_action_Gmail(params, email, actionres) {
+    if (actionres[0].action === 'checkNewEmails') {
+        const res = await checkNewEmails(email);
+        return res;
+    }
+    if (actionres[0].action === 'sendMail') {
+        const to = params.find(p => p.to)?.to;
+        const subject = params.find(p => p.subject)?.subject;
+        const body = params.find(p => p.body)?.body;
+        await sendMail(email, to, subject, body);
+        return true;
+    }
+    return false;
+}
+
+/**
+ * Exécute l'action spécifiée selon les paramètres fournis.
+ * @async
+ * @function exec_action
+ * @param {String} actionId - L'identifiant unique de l'action.
+ * @param {String} component - Le composant associé à l'action (Spotify ou Gmail).
+ * @param {Array} params - Paramètres nécessaires pour l'action.
+ * @param {String} email - L'email de l'utilisateur.
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, 
+ * ou le résultat de l'action, ou faux si aucune action ne correspond.
+ */
+async function exec_action(actionId, component, params, email) {
+    const action = { id: component };
+    const actionres = await getActionFromId(action);
+    if (!actionres)
+        return false;
+
+    // Check if the action is a Spotify action
+    const spotifyActions = ['add_artist', 'add_track', 'create_playlist', 'add_track_in_playlist', 'start_track', 'checkCurrentlyPlaying'];
+    if (spotifyActions.includes(actionres[0].action)) {
+        return await exec_action_Spotify(params, email, actionres);
+    }
+
+    // Check if the action is a Gmail action
+    const gmailActions = ['checkNewEmails', 'sendMail'];
+    if (gmailActions.includes(actionres[0].action)) {
+        return await exec_action_Gmail(params, email, actionres);
+    }
+
+    return false;
+}
+
+/**
+ * Exécute les actions et réactions basées sur les liens et affectations.
  * @async
  * @function execlink
- * @param {Object} link - Les liens entre les actions et réactions.
- * @param {Object} actionAssignment - Les actions et réactions.
+ * @param {Object} link - Liens entre les actions et réactions.
+ * @param {Object} actionAssignment - Actions et réactions à exécuter.
  * @param {String} email - L'email de l'utilisateur.
- * @returns {Promise<void>} Renvoie une réponse HTTP avec un message de confirmation.
- * @example
- * // Exécute les actions et réactions
- * await execlink(link, actionAssignment, email);
- * @example
- * // Renvoie une réponse HTTP avec un message de confirmation
- * res.status(200).json({ message: 'Action Reaction set' });
+ * @returns {Promise<void>} Ne retourne rien.
  */
 async function execlink(link, actionAssignment, email) {
     function findAssignmentDetails(actionId) {
@@ -117,13 +150,10 @@ async function execlink(link, actionAssignment, email) {
 }
 
 /**
- * Execute les actions et réactions.
+ * Exécute les actions et réactions à partir de la base de données.
  * @async
  * @function makeActionReaction
- * @returns {Promise<void>} Renvoie une réponse HTTP avec un message de confirmation.
- * @example
- * // Execute les actions et réactions
- * await makeActionReaction();
+ * @returns {Promise<void>} Ne retourne rien.
  */
 async function makeActionReaction() {
     const actionReaction = await getActionReactionForServer();
