@@ -22,7 +22,7 @@ const queries = {
     getActionFromComponent: 'SELECT * FROM actions WHERE component = ?',
     getActionFromName: 'SELECT * FROM actions WHERE name = ?',
     Actionexist: 'SELECT * FROM actions WHERE component = ? AND name = ?',
-    setActions: 'INSERT INTO actions (type, component, name, action, params) VALUES (?, ?, ?, ?, ?)',
+    setActions: 'INSERT INTO actions (type, component, name, description, action, params) VALUES (?, ?, ?, ?, ?, ?)',
     updateActions: 'UPDATE actions SET component = ?, name = ?, action = ? WHERE id = ?',
     setActionReaction: 'INSERT INTO actionReaction (enable, user_id, user_mail, name, assignments, links) VALUES (?, ?, ?, ?, ?, ?)',
     enableActionReaction: 'UPDATE actionReaction SET enable = ? WHERE user_id = ? and name = ?',
@@ -31,6 +31,12 @@ const queries = {
     getAllActionReaction: 'SELECT * FROM actionReaction WHERE user_id = ?',
     getActionReactionForServer: 'SELECT * FROM actionReaction',
     removeActionReaction: 'DELETE FROM actionReaction WHERE user_id = ? and name = ?',
+    getAllSpotifyToken: 'SELECT * FROM spotifyToken',
+    getSpotifyTokenID: 'SELECT * FROM spotifyToken WHERE id = ?',
+    getSpotifyTokenUserID: 'SELECT * FROM spotifyToken WHERE user_id = ?',
+    getSpotifyTokenUserEmail: 'SELECT * FROM spotifyToken WHERE user_email = ?',
+    setSpotifyToken: 'INSERT INTO spotifyToken (user_id, user_email, access_token, refresh_token, client_id, client_secret) VALUES (?, ?, ?, ?, ?, ?)',
+    deleteSpotifyToken: 'DELETE FROM spotifyToken WHERE user_id = ?',
 };
 
 module.exports = queries;

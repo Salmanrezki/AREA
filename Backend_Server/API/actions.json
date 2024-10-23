@@ -3,6 +3,7 @@
         "component": "gmail",
         "type": "reaction",
         "name": "sendmail",
+        "description": "Sends an email using the sendmail command.",
         "action": "sendMail",
         "params": [
             {
@@ -23,6 +24,7 @@
         "component": "gmail",
         "type": "action",
         "name": "waitemail",
+        "description": "Receives emails using the gmail client.",
         "action": "checkNewEmails",
         "params": []
     },
@@ -30,6 +32,7 @@
         "component": "discord",
         "type": "action",
         "name": "waitmessage",
+        "description":"Receives emails using the gmail client.",
         "action": "waitmessage",
         "params": []
     },
@@ -37,6 +40,7 @@
         "component": "discord",
         "type": "reaction",
         "name": "sendmessage",
+        "description":"Sends a message in Discord.",
         "action": "sendmessage",
         "params": [
             {
@@ -47,6 +51,84 @@
                 "name": "body",
                 "type": "string"
             }
+        ]
+    },
+    {
+        "component": "spotify",
+        "type": "reaction",
+        "name": "add artist in favorite",
+        "description":"Add an artist to your favorite list.",
+        "action": "add_artist",
+        "params": [
+            {
+                "name": "artist_name",
+                "type": "string"
+            }
+        ]
+    },
+    {
+        "component": "spotify",
+        "type": "reaction",
+        "name": "add track in favorite",
+        "description":"Add an track to your favorite track list.",
+        "action": "add_track",
+        "params": [
+            {
+                "name": "track_name",
+                "type": "string"
+            }
+        ]
+    },
+    {
+        "component": "spotify",
+        "type": "reaction",
+        "name": "create playlist",
+        "description":"Create playlist with given name.",
+        "action": "create_playlist",
+        "params": [
+            {
+                "name": "playlist_name",
+                "type": "string"
+            }
+        ]
+    },
+    {
+        "component": "spotify",
+        "type": "reaction",
+        "name": "add song to playlist",
+        "description":"Add a song to a chosen playlist.",
+        "action": "add_track_in_playlist",
+        "params": [
+            {
+                "name": "playlist_name",
+                "type": "string"
+            },
+            {
+                "name": "track_name",
+                "type": "string"
+            }
+        ]
+    },
+    {
+        "component": "spotify",
+        "type": "reaction",
+        "name": "start song",
+        "description":"start a musique to the connected device.",
+        "action": "add_song",
+        "params": [
+            {
+                "name": "track_name",
+                "type": "string"
+            }
+        ]
+    },
+    {
+        "component": "spotify",
+        "type": "action",
+        "name": "A song is lunched on device",
+        "description":"If a song is played on the connected device, this action is triggered.",
+        "action": "checkCurrentlyPlaying",
+        "params": [
         ]
     }
 ]

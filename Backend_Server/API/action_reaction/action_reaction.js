@@ -70,8 +70,7 @@ async function setActionReactio(req, res) {
         await setActionReaction(action);
         res.status(200).json({ message: 'Action Reaction set' });
     } else {
-        // si l'action existe déjà, on ne l'update
-        await removeActionReaction(actionReaction[0].id);
+        await removeActionReaction(actionReaction[0]);
         await setActionReaction(action);
         res.status(200).json({ message: 'Action Reaction updated' });
     }
@@ -274,7 +273,6 @@ async function getaction(req, res) {
     res.status(200).json(result);
 }
 router.post('/getAction', verifyUserToken, getaction);
-
 
 async function getAllaction(req, res) {
     const actions = await getActions();
