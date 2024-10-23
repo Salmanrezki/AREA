@@ -27,29 +27,30 @@ const { checkCurrentlyPlaying } = require('./spotify');
  * ou le résultat de 'checkCurrentlyPlaying', ou faux si aucune action ne correspond.
  */
 async function exec_action_Spotify(params, email, actionres) {
+    // Les paramètres sont maintenant un objet, donc on accède directement aux propriétés
     if (actionres[0].action === 'add_artist') {
-        const artist_name = params.find(p => p.artist_name)?.artist_name;
+        const artist_name = params.artist_name;
         await add_artist_to_favorites(artist_name, email);
         return true;
     }
     if (actionres[0].action === 'add_track') {
-        const track_name = params.find(p => p.track_name)?.track_name;
+        const track_name = params.track_name;
         await add_track(track_name, email);
         return true;
     }
     if (actionres[0].action === 'create_playlist') {
-        const playlist_name = params.find(p => p.playlist_name)?.playlist_name;
+        const playlist_name = params.playlist_name;
         await create_playlist(playlist_name, email);
         return true;
     }
     if (actionres[0].action === 'add_track_in_playlist') {
-        const playlist_name = params.find(p => p.playlist_name)?.playlist_name;
-        const track_name = params.find(p => p.track_name)?.track_name;
+        const playlist_name = params.playlist_name;
+        const track_name = params.track_name;
         await add_track_in_playlist(playlist_name, track_name, email);
         return true;
     }
     if (actionres[0].action === 'start_track') {
-        const track_name = params.find(p => p.track_name)?.track_name;
+        const track_name = params.track_name;
         await start_track(track_name, email);
         return true;
     }
@@ -76,9 +77,9 @@ async function exec_action_Gmail(params, email, actionres) {
         return res;
     }
     if (actionres[0].action === 'sendMail') {
-        const to = params.find(p => p.to)?.to;
-        const subject = params.find(p => p.subject)?.subject;
-        const body = params.find(p => p.body)?.body;
+        const to = params.to;
+        const subject = params.subject;
+        const body = params.body;
         await sendMail(email, to, subject, body);
         return true;
     }
@@ -99,16 +100,15 @@ async function exec_action_Gmail(params, email, actionres) {
 async function exec_action(actionId, component, params, email) {
     const action = { id: component };
     const actionres = await getActionFromId(action);
-    if (!actionres)
-        return false;
+    if (!actionres) return false;
 
-    // Check if the action is a Spotify action
+    // Vérifier si l'action est une action Spotify
     const spotifyActions = ['add_artist', 'add_track', 'create_playlist', 'add_track_in_playlist', 'start_track', 'checkCurrentlyPlaying'];
     if (spotifyActions.includes(actionres[0].action)) {
         return await exec_action_Spotify(params, email, actionres);
     }
 
-    // Check if the action is a Gmail action
+    // Vérifier si l'action est une action Gmail
     const gmailActions = ['checkNewEmails', 'sendMail'];
     if (gmailActions.includes(actionres[0].action)) {
         return await exec_action_Gmail(params, email, actionres);
@@ -116,6 +116,7 @@ async function exec_action(actionId, component, params, email) {
 
     return false;
 }
+
 
 /**
  * Exécute les actions et réactions basées sur les liens et affectations.
