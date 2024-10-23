@@ -12,6 +12,9 @@ const express = require('express');
 const router = express.Router();
 const { getActionFromComponent } = require('../../DB/script/queriesfonction');
 const { verifyUserToken } = require('../middleware/auth');
+const { setDiscordToken } = require('../../DB/script/queriesfonction');
+const { getDiscordTokenUserEmail } = require('../../DB/script/queriesfonction');
+const { deleteDiscordToken } = require('../../DB/script/queriesfonction');
 
 /**
  * Récupère la liste des composants Discord disponibles.
@@ -31,10 +34,10 @@ async function getDiscordComponents(req, res) {
 }
 router.get('/components/discord', verifyUserToken, getDiscordComponents);
 
-async function connectiondicord(req, res) {
+async function connectiondiscord(req, res) {
     return res.status(200).json({ message: 'Connection Discord' });
 }
-router.post('/components/discord/connect', verifyUserToken, connectiondicord);
+router.post('/components/discord/connect', verifyUserToken, connectiondiscord);
 
 async function disconnectdiscord(req, res) {
     return res.status(200).json({ message: 'Disconnect Discord' });

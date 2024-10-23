@@ -37,6 +37,12 @@ const queries = {
     getSpotifyTokenUserEmail: 'SELECT * FROM spotifyToken WHERE user_email = ?',
     setSpotifyToken: 'INSERT INTO spotifyToken (user_id, user_email, access_token, refresh_token, client_id, client_secret) VALUES (?, ?, ?, ?, ?, ?)',
     deleteSpotifyToken: 'DELETE FROM spotifyToken WHERE user_id = ?',
+    getAllDiscordToken: 'SELECT * FROM discordToken',
+    getDiscordTokenID: 'SELECT * FROM discordToken WHERE id = ?',
+    getDiscordTokenUserID: 'SELECT * FROM discordToken WHERE user_id = ?',
+    getDiscordTokenUserEmail: 'SELECT * FROM discordToken WHERE user_email = ?',
+    setDiscordToken: 'INSERT INTO discordToken (user_id, user_email, webhook) VALUES (?, ?, ?)',
+    deleteDiscordToken: 'DELETE FROM discordToken WHERE user_id = ?',
 };
 
 module.exports = queries;

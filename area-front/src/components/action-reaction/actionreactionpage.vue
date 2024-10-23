@@ -393,8 +393,6 @@ export default {
       } catch (error) {
           console.error('Error fetching components:', error);
           return [];
-          console.error('Error fetching components:', error);
-          return [];
       }
     },
 
@@ -436,7 +434,6 @@ export default {
     async getProfile() {
       try {
         const token = sessionStorage.getItem('authToken');
-        const url = this.serverUrl + '/getAllActionReaction';
         const url = this.serverUrl + '/getAllActionReaction';
         const response = await axios.post(url, null, {
           headers: {
@@ -651,11 +648,8 @@ select option {
   margin-top: 300px;
   display: block;
   text-align: center;
-  text-align: center;
 }
 
-.reaction-box, .action-box {
-  background-color: white;
 .reaction-box, .action-box {
   background-color: white;
   width: 100%;
@@ -692,13 +686,6 @@ select option {
 .action-service, .action, .reaction-service, .reaction {
   border-radius: 10px;
   display: flex;
-.action-box h3 {
-  margin-top: 15px;
-}
-
-.action-service, .action, .reaction-service, .reaction {
-  border-radius: 10px;
-  display: flex;
   background-color: white;
   border: 2px solid #42a5f5;
   align-items: center;
@@ -717,11 +704,5 @@ select option {
   display: flex;
   transform: translate(-50%, -50%);
   font-size: 18px;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  transform: translate(-50%, -50%);
-  font-size: 18px;
 }
 </style>
-

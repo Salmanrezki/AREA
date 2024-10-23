@@ -13,7 +13,7 @@ app.use(express.json());
 // Route pour "se connecter" et définir l'URL du webhook
 app.post('/connect', (req, res) => {
     webhookUrl = req.body.webhooks;
-    
+
     // Validation : vérifier que le webhook est fourni
     if (!webhookUrl) {
         webhookUrl = "";
