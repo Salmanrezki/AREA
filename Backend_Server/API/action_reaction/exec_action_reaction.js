@@ -15,6 +15,32 @@ const { create_playlist } = require('./spotify');
 const { add_track_in_playlist } = require('./spotify');
 const { start_track } = require('./spotify');
 const { checkCurrentlyPlaying } = require('./spotify');
+const { sendmessage } = require('./discord');
+const { sendembed } = require('./discord');
+
+/**
+ * Exécute une action liée à Discord.
+ * @async
+ * @function exec_action_Discord
+ * @param {Array} params - Paramètres nécessaires pour l'action.
+ * @param {String} email - L'email de l'utilisateur.
+ * @param {Array} actionres - Détails de l'action à exécuter.
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, ou false
+ */
+async function exec_action_Discord(params, email, actionres) {
+    if (actionres[0].action === 'sendmessage') {
+        const message = params.message;
+        await sendmessage(email, message);
+        return true;
+    }
+    if (actionres[0].action === 'sendembed') {
+        const title = params.title;
+        const message = params.message;
+        await sendembed(email, title, message);
+        return true;
+    }
+    return false;
+}
 
 /**
  * Exécute une action liée à Spotify.
@@ -23,11 +49,10 @@ const { checkCurrentlyPlaying } = require('./spotify');
  * @param {Array} params - Paramètres nécessaires pour l'action.
  * @param {String} email - L'email de l'utilisateur.
  * @param {Array} actionres - Détails de l'action à exécuter.
- * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, 
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit,
  * ou le résultat de 'checkCurrentlyPlaying', ou faux si aucune action ne correspond.
  */
 async function exec_action_Spotify(params, email, actionres) {
-    // Les paramètres sont maintenant un objet, donc on accède directement aux propriétés
     if (actionres[0].action === 'add_artist') {
         const artist_name = params.artist_name;
         await add_artist_to_favorites(artist_name, email);
@@ -77,6 +102,7 @@ async function exec_action_Gmail(params, email, actionres) {
         return res;
     }
     if (actionres[0].action === 'sendMail') {
+        params = JSON.parse(params); 
         const to = params.to;
         const subject = params.subject;
         const body = params.body;
@@ -112,6 +138,12 @@ async function exec_action(actionId, component, params, email) {
     const gmailActions = ['checkNewEmails', 'sendMail'];
     if (gmailActions.includes(actionres[0].action)) {
         return await exec_action_Gmail(params, email, actionres);
+    }
+
+    // Vérifier si l'action est une action Discord
+    const discordActions = ['sendmessage','sendembed'];
+    if (discordActions.includes(actionres[0].action)) {
+        return await exec_action_Discord(params, email, actionres);
     }
 
     return false;

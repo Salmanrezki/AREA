@@ -393,6 +393,53 @@ const SpotifyTokenExist = async user => {
     return profile.length !== 0;
 }
 
+const getAllDiscordToken = async () => {
+    const profile = await query(queries.getAllDiscordToken);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const getDiscordTokenID = async action => {
+    const profile = await query(queries.getDiscordTokenID, [action.Id]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const getDiscordTokenUserID = async action => {
+    const profile = await query(queries.getDiscordTokenUserID, [action.UserId]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const getDiscordTokenUserEmail = async action => {
+    const profile = await query(queries.getDiscordTokenUserEmail, [action.UserEmail]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const setDiscordToken = async action => {
+    const profile = await query(queries.setDiscordToken, [action.UserId, action.UserEmail, action.webhook]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+const deleteDiscordToken = async action => {
+    const profile = await query(queries.deleteDiscordToken, [action.UserId]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+const DiscordTokenExist = async user => {
+    const profile = await query(queries.getDiscordTokenUserID, [user.UserId]);
+    return profile.length !== 0;
+}
+
 module.exports = {
     loginUser,
     registerUser,
@@ -426,5 +473,12 @@ module.exports = {
     getSpotifyTokenUserEmail,
     setSpotifyToken,
     deleteSpotifyToken,
-    SpotifyTokenExist
+    SpotifyTokenExist,
+    getAllDiscordToken,
+    getDiscordTokenID,
+    getDiscordTokenUserID,
+    getDiscordTokenUserEmail,
+    setDiscordToken,
+    deleteDiscordToken,
+    DiscordTokenExist
 };

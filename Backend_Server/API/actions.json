@@ -30,25 +30,30 @@
     },
     {
         "component": "discord",
-        "type": "action",
-        "name": "waitmessage",
-        "description":"Receives emails using the gmail client.",
-        "action": "waitmessage",
-        "params": []
-    },
-    {
-        "component": "discord",
         "type": "reaction",
         "name": "sendmessage",
         "description":"Sends a message in Discord.",
         "action": "sendmessage",
         "params": [
             {
-                "name": "to",
+                "name": "message",
+                "type": "string"
+            }
+        ]
+    },
+    {
+        "component": "discord",
+        "type": "reaction",
+        "name": "sendembed",
+        "description":"Sends a embed message in Discord.",
+        "action": "sendembed",
+        "params": [
+            {
+                "name": "title",
                 "type": "string"
             },
             {
-                "name": "body",
+                "name": "message",
                 "type": "string"
             }
         ]

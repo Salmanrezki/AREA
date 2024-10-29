@@ -10,13 +10,7 @@
         show-size
         @change="readFile"
       ></v-file-input>
-      <div v-if="parsedContent.length">
-        <h3>Parsed Content:</h3>
-        <ul>
-          <li v-for="(item, index) in parsedContent" :key="index">
-            {{ item.key }}: {{ item.value }}
-          </li>
-        </ul>
+      <div>
         <v-btn @click="sendDataToServer(parsedJsonContent)" color="primary" :disabled="!parsedContent.length">
           Send Data to Server
         </v-btn>
@@ -100,12 +94,12 @@ export default {
         const url = this.serverUrl + '/components/gmail/connect';
         console.log('Sending data to server:', jsonContent);
         const data = {
-          client_id: jsonContent[0].value,
-          project_id: jsonContent[1].value,
-          auth_uri: jsonContent[2].value,
-          token_uri: jsonContent[3].value,
-          auth_provider_x509_cert_url: jsonContent[4].value,
-          client_secret: jsonContent[5].value,
+          client_id: jsonContent.find(item => item.key === "client_id").value,
+          project_id: jsonContent.find(item => item.key === "project_id").value,
+          auth_uri: jsonContent.find(item => item.key === "auth_uri").value,
+          token_uri: jsonContent.find(item => item.key === "token_uri").value,
+          auth_provider_x509_cert_url:jsonContent.find(item => item.key === "auth_provider_x509_cert_url").value,
+          client_secret: jsonContent.find(item => item.key === "client_secret").value,
           redirect_uris: [ this.serverUrl + '/oauth2callback' ],
           urlfront: window.location.href,
         };

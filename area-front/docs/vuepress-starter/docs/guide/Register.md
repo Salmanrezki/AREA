@@ -20,18 +20,6 @@ export default {
 </script>
 ```
 
-## Props
-
-Ce composant n'accepte aucune prop.
-
-## Événements
-
-Ce composant n'émet aucun événement.
-
-## Slots
-
-Ce composant n'a pas de slots.
-
 ## Dépendances
 
 Ce composant repose sur les dépendances suivantes :
@@ -62,5 +50,3 @@ Ce composant définit les méthodes suivantes :
 
 - `handleVisibility` : Bascule la visibilité du champ de mot de passe
 - `handleSubmit` : Gère la soumission du formulaire en validant les entrées et en effectuant une demande d'inscription au serveur
-
-C'est tout ! Vous pouvez maintenant utiliser le composant `SigninForm` dans votre application pour permettre aux utilisateurs de s'inscrire.

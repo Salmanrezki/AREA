@@ -5,6 +5,8 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 NC='\033[0m'
  
+PASSWORD="password"
+
 # Fonction pour afficher l'aide
 show_help() {
     echo -e "${GREEN}Utilisation du script :${NC}"
@@ -23,6 +25,29 @@ start() {
     docker-compose up
 }
  
+# Fonction pour installer les dépendances
+reset () {
+    # demander une confirmation avec un mot de passe
+    echo -e "${RED}ATTENTION : Cette action va supprimer toutes les données de la base de données.${NC}"
+    read -p "Voulez-vous continuer ? (y/n) " -n 1 -r
+    echo
+    if [[ ! $REPLY =~ ^[Yy]$ ]]
+    then
+        exit 1
+    fi
+    # demander le mot de passe pour confirmer, contenu dans la variable PASSWORD
+    read -p "Entrez le mot de passe : " -s
+    echo
+    if [[ ! $REPLY == $PASSWORD ]]
+    then
+        echo -e "${RED}Mot de passe incorrect.${NC}"
+        exit 1
+    fi
+    docker-compose down
+    docker volume rm backend_server_db_data
+    docker-compose up --build
+}
+ 
 # Fonction pour build le docker
 build() {
     sudo docker-compose up --build
@@ -33,13 +58,17 @@ resetbuild() {
     docker-compose up --build
 }
  
-# run_tests() {
-#     echo "=== Exécution des tests ==="
+clean() {
+    docker image prune -a
+}
  
-#     docker exec -it area npm test
+run_tests() {
+    echo "=== Exécution des tests ==="
  
-#     echo -e "${GREEN}Tests terminés.${NC}"
-# }
+    docker exec -it area npm test
+ 
+    echo -e "${GREEN}Tests terminés.${NC}"
+}
  
 # Vérifie les options
 case "$1" in
@@ -51,6 +80,10 @@ case "$1" in
         start
         exit 0
         ;;
+    -r|--reset)
+        reset
+        exit 0
+        ;;
     -b|--build)
         build
         exit 0
@@ -59,10 +92,14 @@ case "$1" in
         resetbuild
         exit 0
         ;;
-    # -t|--test)
-    #     run_tests
-    #     exit 0
-    #     ;;
+    -t|--test)
+        run_tests
+        exit 0
+        ;;
+    -c|--clean)
+        clean
+        exit 0
+        ;;
 esac
  
 # Si aucune option n'est fournie, affiche l'aide
