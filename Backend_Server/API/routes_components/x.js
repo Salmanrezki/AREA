@@ -1,119 +1,97 @@
 const express = require('express');
 const router = express.Router();
 const { TwitterApi } = require('twitter-api-v2');
-const { twitterAddTokenDB, getActionFromComponent, getProfile, twitterTokenExist, deleteTwitterToken } = require('../../DB/script/queriesfonction');
 const { verifyUserToken } = require('../middleware/auth');
+const { setXToken, getXToken, deleteXToken, XTokenExist, getProfile } = require('../../DB/script/queriesfonction');
 require('dotenv').config();
 
 /**
- * Récupère la liste des composants Twitter disponibles.
+ * Connexion à X pour générer une URL d'autorisation.
  * @async
- * @function getTwitterComponents
- * @param {Object} req - L'objet request d'Express.
- * @param {Object} res - L'objet response d'Express.
- * @returns {Promise<void>}
  */
-async function getTwitterComponents(req, res) {
-    const action = { component: "twitter" };
-    const actionList = await getActionFromComponent(action);
-    res.status(200).json(actionList);
+async function connectX(req, res) {
+    try {
+        const clientId = process.env.X_CLIENT_ID;
+        const clientSecret = process.env.X_CLIENT_SECRET;
+        const redirectUri = "http://localhost:4242/callbackX";
+
+        if (!clientId || !clientSecret) {
+            return res.status(400).json({ error: 'client_id et client_secret sont requis' });
+        }
+
+        const profile = await getProfile(req.user);
+        if (!profile || profile.error) {
+            return res.status(400).json({ error: 'Utilisateur non existant' });
+        }
+
+        const userId = profile[0].id;
+        const userEmail = profile[0].email;
+
+        const twitterClient = new TwitterApi({ clientId, clientSecret });
+        const { url, codeVerifier, state } = twitterClient.generateOAuth2AuthLink(redirectUri, {
+            scope: ['tweet.read', 'tweet.write', 'users.read'],
+        });
+
+        // Sauvegarder le codeVerifier et l'état dans la session pour vérification plus tard
+        req.session.codeVerifier = codeVerifier;
+        req.session.state = state;
+
+        // Retourner l'URL d'authentification
+        res.status(200).json({ authUrl: url });
+    } catch (error) {
+        console.error('Erreur lors de la connexion à X:', error.message);
+        res.status(500).json({ error: 'Erreur lors de la connexion à X' });
+    }
 }
-router.get('/components/twitter', verifyUserToken, getTwitterComponents);
+router.post('/components/x/connect', verifyUserToken, connectX);
 
 /**
- * Connecte l'utilisateur à son compte Twitter.
+ * Callback pour traiter la réponse OAuth de X.
  * @async
- * @function connectTwitter
- * @param {Object} req - L'objet request d'Express.
- * @param {Object} res - L'objet response d'Express.
- * @returns {Promise<void>}
  */
-async function connectTwitter(req, res) {
-    const credentials = {
-        client_id: req.body.client_id,
-        client_secret: req.body.client_secret,
-        redirect_uris: req.body.redirect_uris,
-        urlfront: req.body.urlfront,
-    };
-    
-    if (!credentials.client_id || !credentials.client_secret || !credentials.redirect_uris) {
-        res.status(400).json({ error: 'Veuillez fournir toutes les informations nécessaires.' });
-        return;
+async function callbackX(req, res) {
+    const code = req.query.code;
+
+    if (!code) {
+        return res.status(400).json({ error: 'Code d\'autorisation manquant' });
     }
 
-    const { client_id, client_secret, redirect_uris } = credentials;
-    const twitterClient = new TwitterApi({
-        clientId: client_id,
-        clientSecret: client_secret,
-    });
+    try {
+        const clientId = process.env.X_CLIENT_ID;
+        const clientSecret = process.env.X_CLIENT_SECRET;
+        const redirectUri = "http://localhost:4242/callbackX";
 
-    const profile = await getProfile(req.user);
-    if (!profile || profile.error) {
-        res.status(400).json({ error: 'Utilisateur non existant' });
-        return;
+        const twitterClient = new TwitterApi({ clientId, clientSecret });
+        const { accessToken, refreshToken } = await twitterClient.loginWithOAuth2({
+            code,
+            codeVerifier: req.session.codeVerifier,
+            redirectUri,
+        });
+
+        const profile = await getProfile(req.user);
+        const userId = profile[0].id;
+        const userEmail = profile[0].email;
+
+        // Stocker le token dans la base de données
+        const tokenData = {
+            user_id: userId,
+            user_email: userEmail,
+            access_token: accessToken,
+            refresh_token: refreshToken,
+        };
+        const tokenExists = await XTokenExist(tokenData);
+
+        if (!tokenExists) {
+            await setXToken(tokenData);
+            res.send("Token X créé avec succès");
+        } else {
+            res.send("Token X existant");
+        }
+    } catch (error) {
+        console.error('Erreur lors de l\'échange du code OAuth:', error);
+        res.status(500).json({ error: 'Erreur lors de l\'échange du code OAuth' });
     }
-
-    let IP_SERVER = process.env.IP_SERVER || 'localhost';
-    let API_PORT = process.env.API_PORT || 4242;
-    credentials.redirect_uris = `http://${IP_SERVER}:${API_PORT}/oauth2callback`;
-
-    const user = { user_id: profile[0].id, user_email: profile[0].email };
-    const tokenExist = await twitterTokenExist(user);
-    if (tokenExist) {
-        res.status(200).json({ message: 'Token existant' });
-        return;
-    }
-
-    const { url, codeVerifier, state } = twitterClient.generateOAuth2AuthLink(redirect_uris, {
-        scope: ['tweet.read', 'tweet.write', 'users.read'],
-    });
-
-    req.session.codeVerifier = codeVerifier;
-    req.session.state = state;
-    res.status(200).json({ authUrl: url });
 }
-
-router.post('/components/twitter/connect', verifyUserToken, connectTwitter);
-
-/**
- * Déconnecte l'utilisateur de son compte Twitter.
- * @async
- * @function disconnectTwitter
- * @param {Object} req - L'objet request d'Express.
- * @param {Object} res - L'objet response d'Express.
- * @returns {Promise<void>}
- */
-async function disconnectTwitter(req, res) {
-    const profile = await getProfile(req.user);
-    if (!profile || profile.error) return res.status(400).json({ error: 'Utilisateur non existant' });
-    
-    const user = { user_id: profile[0].id, user_email: profile[0].email };
-    const tokenExist = await twitterTokenExist(user);
-    if (!tokenExist) return res.status(400).json({ message: 'Token inexistant' });
-    
-    await deleteTwitterToken(user);
-    res.status(200).json({ message: 'Token supprimé' });
-}
-router.get('/components/twitter/disconnect', verifyUserToken, disconnectTwitter);
-
-/**
- * Récupère le status de la connexion Twitter de l'utilisateur.
- * @async
- * @function getTwitterStatus
- * @param {Object} req - L'objet request d'Express.
- * @param {Object} res - L'objet response d'Express.
- * @returns {Promise<void>}
- */
-async function getTwitterStatus(req, res) {
-    const profile = await getProfile(req.user);
-    if (!profile || profile.error) return res.status(400).json({ error: 'Utilisateur non existant' });
-
-    const user = { user_id: profile[0].id, user_email: profile[0].email };
-    const tokenExist = await twitterTokenExist(user);
-    if (!tokenExist) return res.status(400).json({ message: 'disconnected' });
-
-    res.status(200).json({ message: 'connected' });
-}
-router.get('/components/twitter/status', verifyUserToken, getTwitterStatus);
+router.get('/callbackX', callbackX);
 
 module.exports = router;

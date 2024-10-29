@@ -130,5 +130,18 @@
         "action": "checkCurrentlyPlaying",
         "params": [
         ]
-    }
+    },
+    {
+        "component": "X",
+        "type": "reaction",
+        "name": "publishPost",
+        "description": "Publie un message dans l'application X.",
+        "action": "publishPost",
+        "params": [
+            {
+                "name": "content",
+                "type": "string"
+            }
+        ]
+    }    
 ]
