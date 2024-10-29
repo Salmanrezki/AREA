@@ -216,7 +216,7 @@ const getActionFromName = async action => {
  * @param {Object} action - Les informations de l'action necessaire : component, name, action
  */
 const setActions = async action => {
-    const profile = await query(queries.setActions, [action.type, action.component, action.name, action.action, action.params])
+    const profile = await query(queries.setActions, [action.type, action.component, action.name,  action.description, action.action, action.params])
     if (profile.length === 0)
         return { error: 'Action impossible' };
     return profile;
@@ -311,6 +311,135 @@ const getActionReactionForServer = async () => {
     return profile;
 }
 
+/**
+ * Récupère tous les tokens Spotify de la base de données.
+ * @returns
+ * - {Array} Liste des tokens Spotify
+ */
+const getAllSpotifyToken = async () => {
+    const profile = await query(queries.getAllSpotifyToken);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+/**
+ * Récupère le tokens Spotify de la base de données a partir de son Id.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const getSpotifyTokenID = async action => {
+    const profile = await query(queries.getSpotifyTokenID, [action.ID]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+/**
+ * Récupère le tokens Spotify de la base de données a partir de l'Id de l'utilisateur.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const getSpotifyTokenUserID = async action => {
+    const profile = await query(queries.getSpotifyTokenUserID, [action.UserID]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+/**
+ * Récupère le tokens Spotify de la base de données a partir de l'Email de l'utilisateur.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const getSpotifyTokenUserEmail = async action => {
+    const profile = await query(queries.getSpotifyTokenUserEmail, [action.UserEmail]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+/**
+ * Ajoute un token Spotify dans la base de données.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const setSpotifyToken = async action => {
+    const profile = await query(queries.setSpotifyToken, [action.UserId, action.UserEmail, action.access_token, action.refresh_token, action.client_id, action.client_secret]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Supprime un token Spotify dans la base de données.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const deleteSpotifyToken = async action => {
+    const profile = await query(queries.deleteSpotifyToken, [action.UserId]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Verfie si un token Spotify existe dans la base de données.
+ * @returns
+ * - {Array} détails du token Spotify
+ */
+const SpotifyTokenExist = async user => {
+    const profile = await query(queries.getSpotifyTokenUserID, [user.UserId]);
+    return profile.length !== 0;
+}
+
+const getAllDiscordToken = async () => {
+    const profile = await query(queries.getAllDiscordToken);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const getDiscordTokenID = async action => {
+    const profile = await query(queries.getDiscordTokenID, [action.Id]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const getDiscordTokenUserID = async action => {
+    const profile = await query(queries.getDiscordTokenUserID, [action.UserId]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const getDiscordTokenUserEmail = async action => {
+    const profile = await query(queries.getDiscordTokenUserEmail, [action.UserEmail]);
+    if (profile.length === 0)
+        return { error: 'Token non trouvé' };
+    return profile;
+}
+
+const setDiscordToken = async action => {
+    const profile = await query(queries.setDiscordToken, [action.UserId, action.UserEmail, action.webhook]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+const deleteDiscordToken = async action => {
+    const profile = await query(queries.deleteDiscordToken, [action.UserId]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+const DiscordTokenExist = async user => {
+    const profile = await query(queries.getDiscordTokenUserID, [user.UserId]);
+    return profile.length !== 0;
+}
+
 module.exports = {
     loginUser,
     registerUser,
@@ -337,5 +466,19 @@ module.exports = {
     getGoogleToken,
     deleteGoogleToken,
     enableActionReaction,
-    disableActionReaction
+    disableActionReaction,
+    getAllSpotifyToken,
+    getSpotifyTokenID,
+    getSpotifyTokenUserID,
+    getSpotifyTokenUserEmail,
+    setSpotifyToken,
+    deleteSpotifyToken,
+    SpotifyTokenExist,
+    getAllDiscordToken,
+    getDiscordTokenID,
+    getDiscordTokenUserID,
+    getDiscordTokenUserEmail,
+    setDiscordToken,
+    deleteDiscordToken,
+    DiscordTokenExist
 };

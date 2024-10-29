@@ -48,6 +48,26 @@ CREATE TABLE IF NOT EXISTS actions (
     type VARCHAR(255) NOT NULL,
     component VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
+    description VARCHAR(255) NOT NULL,
     action VARCHAR(255) NOT NULL,
     params TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS spotifyToken (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id VARCHAR(255) NOT NULL,
+    user_email VARCHAR(255) NOT NULL,
+    access_token VARCHAR(510) NOT NULL,
+    refresh_token VARCHAR(510) NOT NULL,
+    client_id VARCHAR(255) NOT NULL,
+    client_secret VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS discordToken (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id VARCHAR(255) NOT NULL,
+    user_email VARCHAR(255) NOT NULL,
+    webhook VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
