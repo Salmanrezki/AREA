@@ -49,6 +49,10 @@
         "action": "sendembed",
         "params": [
             {
+                "name": "title",
+                "type": "string"
+            },
+            {
                 "name": "message",
                 "type": "string"
             }
