@@ -246,11 +246,12 @@ export default {
         const reactionDetail = this.selectedReactionDetail || 'none'; // Adjust this based on your reaction selection
 
         const allaction = await this.getallaction();
-
         var actionid, reactionid;
+
         for (let i = 0; i < allaction.length; i++) {
           if (action === allaction[i].component && actionDetail === allaction[i].name) {
             console.log("Action déjà existante, supprimant la précédente");
+            console.log("allaction[i].id ->", allaction[i].id);
             actionid = allaction[i].id;
           }
           if (reaction === allaction[i].component && reactionDetail === allaction[i].name) {
@@ -264,9 +265,10 @@ export default {
           const dataToSend = [
             { name: profileName },
             { action_id: "1", component: actionid, params: JSON.stringify(this.params.actions) },
-            { action_id: "1", component: reactionid, params: JSON.stringify(this.params.reactions) },
+            { action_id: "2", component: reactionid, params: JSON.stringify(this.params.reactions) },
             { link: {"1": ["2"]}}
           ];
+          console.log("dataToSend ->", dataToSend);
           const response = await axios.post(url, dataToSend, {
             headers: {
               'Content-Type': 'application/json',

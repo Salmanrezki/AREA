@@ -102,6 +102,7 @@ async function exec_action_Gmail(params, email, actionres) {
         return res;
     }
     if (actionres[0].action === 'sendMail') {
+        params = JSON.parse(params); 
         const to = params.to;
         const subject = params.subject;
         const body = params.body;
