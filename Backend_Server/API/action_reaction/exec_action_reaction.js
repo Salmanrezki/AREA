@@ -20,7 +20,14 @@ const { sendembed } = require('./discord');
 const { triggerAtSpecificTime } = require('./timer');
 const { triggerEveryXMinutes } = require('./timer');
 const { triggerAtSpecificDate } = require('./timer');
-const { json } = require('express');
+const { checkNewEvent } = require('./calendar');
+
+async function exec_action_Calendar(params, email, actionres) {
+    if (actionres[0].action === 'checkNewEvent') {
+        return checkNewEvent(email);
+    }
+    return false;
+}
 
 /**
  * Exécute une action liée à Timer.
@@ -194,6 +201,13 @@ async function exec_action(actionId, component, params, email) {
     if (timerActions.includes(actionres[0].action)) {
         return await exec_action_Timer(params, email, actionres);
     }
+
+    
+    const calendarActions = ['checkNewEvent'];
+    if (calendarActions.includes(actionres[0].action)) {
+        return await exec_action_Calendar(params, email, actionres);
+    }
+    exec_action_Calendar
     return false;
 }
 
