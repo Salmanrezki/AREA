@@ -15,6 +15,7 @@
           Send Data to Server
         </v-btn>
       </div>
+      <v-icon class="info" @click="showInfo">mdi-information</v-icon>
     </v-container>
   </div>
 </template>
@@ -33,6 +34,10 @@ export default {
     };
   },
   methods: {
+    showInfo() {
+      // redirect to the google documentation
+      window.open('https://developers.google.com/identity/protocols/oauth2', '_blank');
+    },
     readFile() {
       if (!this.selectedFile) {
         this.parsedContent = [{ key: 'Error', value: 'Please select a file.' }];
@@ -144,4 +149,9 @@ li {
   border-radius: 5px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
+.info {
+    color: #2196F3;
+    bottom: -10px;
+    left: 5px;
+  }
 </style>
