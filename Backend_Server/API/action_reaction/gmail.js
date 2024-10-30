@@ -107,7 +107,6 @@ async function checkNewEmails(email) {
         const subject = msg.data.payload.headers.find(header => header.name === 'Subject').value;
         const labels = msg.data.labelIds || [];
         if (labels.includes('IMPORTANT')) {
-            console.log('New email:', subject);
             return true;
         }
     }

@@ -36,7 +36,7 @@ router.use(express.urlencoded({ extended: true }));
  * router.get('/components/Spotify, getSpotifyComponents);
  */
 async function getSpotifyComponents(req, res) {
-    const action = { component: "gmail" };
+    const action = { component: "spotify" };
     const actionList = await getActionFromComponent(action);
     res.status(200).json(actionList);
 }

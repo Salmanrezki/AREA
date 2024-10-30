@@ -36,7 +36,9 @@ const routes = [
     './routes/eraseAccount',
     './routes_components/components',
     './routes_components/gmail',
+    './routes_components/calendar',
     './routes_components/discord',
+    './routes_components/timer',
     './routes_components/spotify',
     './action_reaction/action_reaction',
 ].map(require);

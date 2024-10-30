@@ -15,6 +15,74 @@ const { create_playlist } = require('./spotify');
 const { add_track_in_playlist } = require('./spotify');
 const { start_track } = require('./spotify');
 const { checkCurrentlyPlaying } = require('./spotify');
+const { sendmessage } = require('./discord');
+const { sendembed } = require('./discord');
+const { triggerAtSpecificTime } = require('./timer');
+const { triggerEveryXMinutes } = require('./timer');
+const { triggerAtSpecificDate } = require('./timer');
+const { checkNewEvent } = require('./calendar');
+
+async function exec_action_Calendar(params, email, actionres) {
+    if (actionres[0].action === 'checkNewEvent') {
+        return checkNewEvent(email);
+    }
+    return false;
+}
+
+/**
+ * Exécute une action liée à Timer.
+ * @async
+ * @function exec_action_Discord
+ * @param {Array} params - Paramètres nécessaires pour l'action.
+ * @param {String} email - L'email de l'utilisateur.
+ * @param {Array} actionres - Détails de l'action à exécuter.
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, ou false
+ */
+async function exec_action_Timer(params, email, actionres) {
+    if (actionres[0].action === 'triggerAtSpecificTime') {
+        const hour = params.hour;
+        const minute = params.minute;
+        return triggerAtSpecificTime(hour, minute);
+    }
+    if (actionres[0].action === 'triggerEveryXMinutes') {
+        const intervalMinutes = params.intervalMinutes;
+        return triggerEveryXMinutes(email, intervalMinutes);
+    }
+    if (actionres[0].action === 'triggerAtSpecificDate') {
+        const year = params.year;
+        const month = params.month;
+        const day = params.day;
+        const hour = params.hour;
+        const minute = params.minute;
+        const second = params.second;
+        return triggerAtSpecificDate(year, month, day, hour, minute, second);
+    }
+    return false;
+}
+
+/**
+ * Exécute une action liée à Discord.
+ * @async
+ * @function exec_action_Discord
+ * @param {Array} params - Paramètres nécessaires pour l'action.
+ * @param {String} email - L'email de l'utilisateur.
+ * @param {Array} actionres - Détails de l'action à exécuter.
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, ou false
+ */
+async function exec_action_Discord(params, email, actionres) {
+    if (actionres[0].action === 'sendmessage') {
+        const message = params.message;
+        await sendmessage(email, message);
+        return true;
+    }
+    if (actionres[0].action === 'sendembed') {
+        const title = params.title;
+        const message = params.message;
+        await sendembed(email, title, message);
+        return true;
+    }
+    return false;
+}
 
 /**
  * Exécute une action liée à Spotify.
@@ -23,11 +91,10 @@ const { checkCurrentlyPlaying } = require('./spotify');
  * @param {Array} params - Paramètres nécessaires pour l'action.
  * @param {String} email - L'email de l'utilisateur.
  * @param {Array} actionres - Détails de l'action à exécuter.
- * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, 
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit,
  * ou le résultat de 'checkCurrentlyPlaying', ou faux si aucune action ne correspond.
  */
 async function exec_action_Spotify(params, email, actionres) {
-    // Les paramètres sont maintenant un objet, donc on accède directement aux propriétés
     if (actionres[0].action === 'add_artist') {
         const artist_name = params.artist_name;
         await add_artist_to_favorites(artist_name, email);
@@ -68,7 +135,7 @@ async function exec_action_Spotify(params, email, actionres) {
  * @param {Array} params - Paramètres nécessaires pour l'action.
  * @param {String} email - L'email de l'utilisateur.
  * @param {Array} actionres - Détails de l'action à exécuter.
- * @returns {Promise<Boolean|Object>} Retourne vrai si 'sendMail' réussit, 
+ * @returns {Promise<Boolean|Object>} Retourne vrai si 'sendMail' réussit,
  * ou le résultat de 'checkNewEmails', ou faux si aucune action ne correspond.
  */
 async function exec_action_Gmail(params, email, actionres) {
@@ -94,10 +161,19 @@ async function exec_action_Gmail(params, email, actionres) {
  * @param {String} component - Le composant associé à l'action (Spotify ou Gmail).
  * @param {Array} params - Paramètres nécessaires pour l'action.
  * @param {String} email - L'email de l'utilisateur.
- * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, 
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit,
  * ou le résultat de l'action, ou faux si aucune action ne correspond.
  */
 async function exec_action(actionId, component, params, email) {
+    // Vérifier si les paramètres sont au format JSON
+    if (typeof params === 'string') {
+        try {
+            params = JSON.parse(params);
+        } catch (e) {
+            console.error("Erreur de parsing JSON pour params :", e);
+            return false;
+        }
+    }
     const action = { id: component };
     const actionres = await getActionFromId(action);
     if (!actionres) return false;
@@ -114,9 +190,26 @@ async function exec_action(actionId, component, params, email) {
         return await exec_action_Gmail(params, email, actionres);
     }
 
+    // Vérifier si l'action est une action Discord
+    const discordActions = ['sendmessage','sendembed'];
+    if (discordActions.includes(actionres[0].action)) {
+        return await exec_action_Discord(params, email, actionres);
+    }
+
+    // Vérifier si l'action est une action Timer
+    const timerActions = ['triggerAtSpecificTime', 'triggerEveryXMinutes', 'triggerAtSpecificDate'];
+    if (timerActions.includes(actionres[0].action)) {
+        return await exec_action_Timer(params, email, actionres);
+    }
+
+
+    const calendarActions = ['checkNewEvent'];
+    if (calendarActions.includes(actionres[0].action)) {
+        return await exec_action_Calendar(params, email, actionres);
+    }
+    exec_action_Calendar
     return false;
 }
-
 
 /**
  * Exécute les actions et réactions basées sur les liens et affectations.
