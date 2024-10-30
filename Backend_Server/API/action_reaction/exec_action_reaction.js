@@ -135,7 +135,7 @@ async function exec_action_Spotify(params, email, actionres) {
  * @param {Array} params - Paramètres nécessaires pour l'action.
  * @param {String} email - L'email de l'utilisateur.
  * @param {Array} actionres - Détails de l'action à exécuter.
- * @returns {Promise<Boolean|Object>} Retourne vrai si 'sendMail' réussit, 
+ * @returns {Promise<Boolean|Object>} Retourne vrai si 'sendMail' réussit,
  * ou le résultat de 'checkNewEmails', ou faux si aucune action ne correspond.
  */
 async function exec_action_Gmail(params, email, actionres) {
@@ -161,7 +161,7 @@ async function exec_action_Gmail(params, email, actionres) {
  * @param {String} component - Le composant associé à l'action (Spotify ou Gmail).
  * @param {Array} params - Paramètres nécessaires pour l'action.
  * @param {String} email - L'email de l'utilisateur.
- * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, 
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit,
  * ou le résultat de l'action, ou faux si aucune action ne correspond.
  */
 async function exec_action(actionId, component, params, email) {
@@ -202,7 +202,7 @@ async function exec_action(actionId, component, params, email) {
         return await exec_action_Timer(params, email, actionres);
     }
 
-    
+
     const calendarActions = ['checkNewEvent'];
     if (calendarActions.includes(actionres[0].action)) {
         return await exec_action_Calendar(params, email, actionres);

@@ -26,7 +26,6 @@ async function getNewEvents(calendar, calendarId = 'primary', lastCheckTime) {
         singleEvents: true,
         orderBy: 'startTime',
     });
-  
     const events = response.data.items;
     return events.filter(event => new Date(event.start.dateTime || event.start.date) >= new Date(lastCheckTime));
 }
@@ -41,6 +40,7 @@ async function getNewEvents(calendar, calendarId = 'primary', lastCheckTime) {
  * @returns {Promise<boolean>} Une promesse qui se résout à true si de nouveaux événements sont trouvés ; sinon, elle se résout à false.
  */
 async function checkNewEvent(email) {
+    console.log('Checking new event');
     const user = { user_email: email };
     const token = await getGoogleToken(user);
     if (!token || token.error)
@@ -54,9 +54,9 @@ async function checkNewEvent(email) {
     const calendar = google.calendar({ version: 'v3', auth });
     const newEvents = await getNewEvents(calendar, 'primary', lastCheckTime);
     if (newEvents.length) {
-      newEvents.forEach(event => {
+        newEvents.forEach(event => {
+        });
         return true;
-      });
     }
     return false;
 }
