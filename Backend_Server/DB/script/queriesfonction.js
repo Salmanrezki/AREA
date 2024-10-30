@@ -393,6 +393,11 @@ const SpotifyTokenExist = async user => {
     return profile.length !== 0;
 }
 
+/**
+ * recupére les tokens discord dans la base de données.
+ * @returns
+ * - {Array} détails du token discord
+ */
 const getAllDiscordToken = async () => {
     const profile = await query(queries.getAllDiscordToken);
     if (profile.length === 0)
@@ -400,6 +405,11 @@ const getAllDiscordToken = async () => {
     return profile;
 }
 
+/**
+ * recupére le tokens discord dans la base de données garce a sont ID.
+ * @returns
+ * - {Array} détails du token discord
+ */
 const getDiscordTokenID = async action => {
     const profile = await query(queries.getDiscordTokenID, [action.Id]);
     if (profile.length === 0)
@@ -407,6 +417,11 @@ const getDiscordTokenID = async action => {
     return profile;
 }
 
+/**
+ * recupére le tokens discord dans la base de données garce a l'userID.
+ * @returns
+ * - {Array} détails du token discord
+ */
 const getDiscordTokenUserID = async action => {
     const profile = await query(queries.getDiscordTokenUserID, [action.UserId]);
     if (profile.length === 0)
@@ -414,6 +429,11 @@ const getDiscordTokenUserID = async action => {
     return profile;
 }
 
+/**
+ * recupére le tokens discord dans la base de données garce a l'userEmail.
+ * @returns
+ * - {Array} détails du token discord
+ */
 const getDiscordTokenUserEmail = async action => {
     const profile = await query(queries.getDiscordTokenUserEmail, [action.UserEmail]);
     if (profile.length === 0)
@@ -421,6 +441,12 @@ const getDiscordTokenUserEmail = async action => {
     return profile;
 }
 
+
+/**
+ * ajoute un tokens discord dans la base de données.
+ * @returns
+ * - {Array} détails de la requete
+ */
 const setDiscordToken = async action => {
     const profile = await query(queries.setDiscordToken, [action.UserId, action.UserEmail, action.webhook]);
     if (profile.length === 0)
@@ -428,6 +454,11 @@ const setDiscordToken = async action => {
     return profile;
 }
 
+/**
+ * suprime le tokens discord dans la base de données garce a l'userID.
+ * @returns
+ * - {Array} détails du token discord
+ */
 const deleteDiscordToken = async action => {
     const profile = await query(queries.deleteDiscordToken, [action.UserId]);
     if (profile.length === 0)
@@ -435,9 +466,50 @@ const deleteDiscordToken = async action => {
     return profile;
 }
 
+/**
+ * Verifie si le token discord existe dans la base de données
+ * @returns
+ * - {Array} détails du token discord
+ */
 const DiscordTokenExist = async user => {
     const profile = await query(queries.getDiscordTokenUserID, [user.UserId]);
     return profile.length !== 0;
+}
+
+/**
+ * Ajoute les infos du timer dans la base de données.
+ * @returns
+ * - {Array} détails du Timer
+ */
+const setTimerFonction = async action => {
+    const profile = await query(queries.setTimerFonction, [action.user_email, action.lastTriggerTime]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Récupére les infos du timer dans la base de données grace a l'userEmail.
+ * @returns
+ * - {Array} détails du Timer
+ */
+const getTimerFonction = async action => {
+    const profile = await query(queries.getTimerFonction, [action.user_email]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
+}
+
+/**
+ * Supprime les infos du timer dans la base de données.
+ * @returns
+ * - {Array} détails du Timer
+ */
+const deleteTimerFonction = async action => {
+    const profile = await query(queries.deleteTimerFonction, [action.user_email]);
+    if (profile.length === 0)
+        return { error: 'Action impossible' };
+    return profile;
 }
 
 module.exports = {
@@ -480,5 +552,8 @@ module.exports = {
     getDiscordTokenUserEmail,
     setDiscordToken,
     deleteDiscordToken,
-    DiscordTokenExist
+    DiscordTokenExist,
+    setTimerFonction,
+    getTimerFonction,
+    deleteTimerFonction
 };

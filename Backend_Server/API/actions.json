@@ -135,5 +135,68 @@
         "action": "checkCurrentlyPlaying",
         "params": [
         ]
+    },
+    {
+        "component": "Timer",
+        "type": "action",
+        "name": "Action a un certaine heure",
+        "description":"Si il est une certaine heure, cette action est lancée.",
+        "action": "triggerAtSpecificTime",
+        "params": [
+            {
+                "name": "hour",
+                "type": "int"
+            },
+            {
+                "name": "minute",
+                "type": "int"
+            }
+        ]
+    },
+    {
+        "component": "Timer",
+        "type": "action",
+        "name": "Action tous les certains temps",
+        "description":"Tous les certains temps, cette action est lancée.",
+        "action": "triggerEveryXMinutes",
+        "params": [
+            {
+                "name": "intervalMinutes",
+                "type": "int"
+            }
+        ]
+    },
+    {
+        "component": "Timer",
+        "type": "action",
+        "name": "Date spécifique",
+        "description":"Effectue une action à une date spécifique.",
+        "action": "triggerAtSpecificDate",
+        "params": [
+            {
+                "name": "year",
+                "type": "int"
+            },
+            {
+                "name": "month",
+                "type": "int"
+            },
+            {
+                "name": "day",
+                "type": "int"
+            },
+            {
+                "name": "hour",
+                "type": "int"
+            },
+            {
+                "name": "minute",
+                "type": "int"
+            },
+            {
+                "name": "second",
+                "type": "int"
+            }
+        ]
     }
 ]

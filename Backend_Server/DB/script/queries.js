@@ -43,6 +43,9 @@ const queries = {
     getDiscordTokenUserEmail: 'SELECT * FROM discordToken WHERE user_email = ?',
     setDiscordToken: 'INSERT INTO discordToken (user_id, user_email, webhook) VALUES (?, ?, ?)',
     deleteDiscordToken: 'DELETE FROM discordToken WHERE user_id = ?',
+    setTimerFonction: 'INSERT INTO TimerFonction (user_email, lastTriggerTime) VALUES (?,?)',
+    getTimerFonction: 'SELECT * FROM TimerFonction WHERE user_email =?',
+    deleteTimerFonction: 'DELETE FROM TimerFonction WHERE user_email =?'
 };
 
 module.exports = queries;

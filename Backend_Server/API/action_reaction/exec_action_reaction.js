@@ -17,6 +17,41 @@ const { start_track } = require('./spotify');
 const { checkCurrentlyPlaying } = require('./spotify');
 const { sendmessage } = require('./discord');
 const { sendembed } = require('./discord');
+const { triggerAtSpecificTime } = require('./timer');
+const { triggerEveryXMinutes } = require('./timer');
+const { triggerAtSpecificDate } = require('./timer');
+const { json } = require('express');
+
+/**
+ * Exécute une action liée à Timer.
+ * @async
+ * @function exec_action_Discord
+ * @param {Array} params - Paramètres nécessaires pour l'action.
+ * @param {String} email - L'email de l'utilisateur.
+ * @param {Array} actionres - Détails de l'action à exécuter.
+ * @returns {Promise<Boolean|Object>} Retourne vrai si l'action réussit, ou false
+ */
+async function exec_action_Timer(params, email, actionres) {
+    if (actionres[0].action === 'triggerAtSpecificTime') {
+        const hour = params.hour;
+        const minute = params.minute;
+        return triggerAtSpecificTime(hour, minute);
+    }
+    if (actionres[0].action === 'triggerEveryXMinutes') {
+        const intervalMinutes = params.intervalMinutes;
+        return triggerEveryXMinutes(email, intervalMinutes);
+    }
+    if (actionres[0].action === 'triggerAtSpecificDate') {
+        const year = params.year;
+        const month = params.month;
+        const day = params.day;
+        const hour = params.hour;
+        const minute = params.minute;
+        const second = params.second;
+        return triggerAtSpecificDate(year, month, day, hour, minute, second);
+    }
+    return false;
+}
 
 /**
  * Exécute une action liée à Discord.
@@ -102,7 +137,6 @@ async function exec_action_Gmail(params, email, actionres) {
         return res;
     }
     if (actionres[0].action === 'sendMail') {
-        params = JSON.parse(params); 
         const to = params.to;
         const subject = params.subject;
         const body = params.body;
@@ -124,6 +158,15 @@ async function exec_action_Gmail(params, email, actionres) {
  * ou le résultat de l'action, ou faux si aucune action ne correspond.
  */
 async function exec_action(actionId, component, params, email) {
+    // Vérifier si les paramètres sont au format JSON
+    if (typeof params === 'string') {
+        try {
+            params = JSON.parse(params);
+        } catch (e) {
+            console.error("Erreur de parsing JSON pour params :", e);
+            return false;
+        }
+    }
     const action = { id: component };
     const actionres = await getActionFromId(action);
     if (!actionres) return false;
@@ -146,9 +189,13 @@ async function exec_action(actionId, component, params, email) {
         return await exec_action_Discord(params, email, actionres);
     }
 
+    // Vérifier si l'action est une action Timer
+    const timerActions = ['triggerAtSpecificTime', 'triggerEveryXMinutes', 'triggerAtSpecificDate'];
+    if (timerActions.includes(actionres[0].action)) {
+        return await exec_action_Timer(params, email, actionres);
+    }
     return false;
 }
-
 
 /**
  * Exécute les actions et réactions basées sur les liens et affectations.
