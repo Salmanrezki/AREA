@@ -17,6 +17,14 @@ const { start_track } = require('./spotify');
 const { checkCurrentlyPlaying } = require('./spotify');
 const { sendmessage } = require('./discord');
 const { sendembed } = require('./discord');
+const { checkNewEvent } = require('./calendar');
+
+async function exec_action_Calendar(params, email, actionres) {
+    if (actionres[0].action === 'checkNewEvent') {
+        return checkNewEvent(email);
+    }
+    return false;
+}
 
 /**
  * Exécute une action liée à Discord.
@@ -146,6 +154,11 @@ async function exec_action(actionId, component, params, email) {
         return await exec_action_Discord(params, email, actionres);
     }
 
+    const calendarActions = ['checkNewEvent'];
+    if (calendarActions.includes(actionres[0].action)) {
+        return await exec_action_Calendar(params, email, actionres);
+    }
+    exec_action_Calendar
     return false;
 }
 

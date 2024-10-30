@@ -137,16 +137,12 @@
         ]
     },
     {
-        "component": "X",
-        "type": "reaction",
-        "name": "publishPost",
-        "description": "Publie un message dans l'application X.",
-        "action": "publishPost",
+        "component": "calendar",
+        "type": "action",
+        "name": "Nouvelle evenement",
+        "description": "Reagie yygygtyty",
+        "action": "checkNewEvent",
         "params": [
-            {
-                "name": "content",
-                "type": "string"
-            }
         ]
     }    
 ]
