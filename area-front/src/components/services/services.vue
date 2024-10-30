@@ -53,6 +53,13 @@
               </template>
               <SpotifyParserPage />
             </template>
+          <!-- Verification si le module séléctionné est "Calendar" -->
+          <template v-if="selectedModule === 'calendar'">
+            <template v-if="modules_data_dict['calendar'].status === 'connected'">
+              <v-btn color="red" @click="disconnectCalendar" class="Disconnect">Disconnect</v-btn>
+            </template>
+            <CalendarParserPage />
+          </template>
           </div>
         </v-card-text>
         <v-card-actions>
@@ -69,6 +76,7 @@ import HeaderPage from '../header.vue';
 import FileParserPage from '../Parser/ParseCredentials.vue';
 import DiscordParserPage from '../Parser/ParseDiscord.vue';
 import SpotifyParserPage from '../Parser/ParseSpotify.vue';
+import CalendarParserPage from '../Parser/ParserCalendar.vue';
 import axios from 'axios';
 
 export default {
@@ -77,6 +85,7 @@ export default {
     FileParserPage,
     DiscordParserPage,
     SpotifyParserPage,
+    CalendarParserPage,
   },
   data() {
     return {

@@ -26,8 +26,8 @@ const routes = [
   { path: '/privacy-policies', component: PoliciesPage},
   { path: '/parser', component: FileParserPage},
   { path: '/discord-parser', component: DiscordParserPage},
-  {path: '/spotify-parser', component: ParseSpotify},
-  {path: '/calendar-parser', component: ParserCalendar}
+  { path: '/spotify-parser', component: ParseSpotify},
+  { path: '/calendar-parser', component: ParserCalendar}
 ];
 
 const router = createRouter({
