@@ -9,6 +9,9 @@ import AccountManagePage from '../components/profile/AccountManage.vue';
 import AboutPage from '../components/profile/Aboutpage.vue';
 import ContactPage from '../components/profile/Contactpage.vue';
 import FileParserPage from '../components/Parser/ParseCredentials.vue';
+import DiscordParserPage from '../components/Parser/ParseDiscord.vue';
+import ParseSpotify from '../components/Parser/ParseSpotify.vue';
+import ParserCalendar from '../components/Parser/ParserCalendar.vue';
 import axios from 'axios';
 
 const routes = [
@@ -22,7 +25,9 @@ const routes = [
   { path: '/contact', component: ContactPage},
   { path: '/privacy-policies', component: PoliciesPage},
   { path: '/parser', component: FileParserPage},
-
+  { path: '/discord-parser', component: DiscordParserPage},
+  {path: '/spotify-parser', component: ParseSpotify},
+  {path: '/calendar-parser', component: ParserCalendar}
 ];
 
 const router = createRouter({
