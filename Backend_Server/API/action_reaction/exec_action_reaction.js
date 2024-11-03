@@ -21,10 +21,18 @@ const { triggerAtSpecificTime } = require('./timer');
 const { triggerEveryXMinutes } = require('./timer');
 const { triggerAtSpecificDate } = require('./timer');
 const { checkNewEvent } = require('./calendar');
+const { checkUpdatedEvent } = require('./calendar');
+const { checkDeletedEvent } = require('./calendar');
 
 async function exec_action_Calendar(params, email, actionres) {
     if (actionres[0].action === 'checkNewEvent') {
         return checkNewEvent(email);
+    }
+    if (actionres[0].action === 'checkUpdatedEvent') {
+        return checkUpdatedEvent(email);
+    }
+    if (actionres[0].action === 'checkDeletedEvent') {
+        return checkDeletedEvent(email);
     }
     return false;
 }
@@ -203,7 +211,7 @@ async function exec_action(actionId, component, params, email) {
     }
 
 
-    const calendarActions = ['checkNewEvent'];
+    const calendarActions = ['checkNewEvent', 'checkUpdatedEvent', 'checkDeletedEvent'];
     if (calendarActions.includes(actionres[0].action)) {
         return await exec_action_Calendar(params, email, actionres);
     }

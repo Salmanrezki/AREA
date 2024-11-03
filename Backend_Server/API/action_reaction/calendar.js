@@ -127,7 +127,6 @@ async function checkNewEvent(email) {
  * @returns {Promise<boolean>} Une promesse qui se résout à true si des événements mis à jour sont trouvés ; sinon, elle se résout à false.
  */
 async function checkUpdatedEvent(email) {
-    console.log('Checking updated events');
     const user = { user_email: email };
     const token = await getGoogleToken(user);
     if (!token || token.error) return false;
@@ -161,7 +160,6 @@ async function checkUpdatedEvent(email) {
  * @returns {Promise<boolean>} Une promesse qui se résout à true si des événements supprimés sont trouvés ; sinon, elle se résout à false.
  */
 async function checkDeletedEvent(email) {
-    console.log('Checking deleted events');
     const user = { user_email: email };
     const token = await getGoogleToken(user);
     if (!token || token.error) return false;

@@ -203,8 +203,26 @@
         "component": "calendar",
         "type": "action",
         "name": "Nouvelle evenement",
-        "description": "Reagie yygygtyty",
+        "description": "Reagie si un évenement a ete creer",
         "action": "checkNewEvent",
+        "params": [
+        ]
+    },
+    {
+        "component": "calendar",
+        "type": "action",
+        "name": "Verfie si un evenement a été mis a jour",
+        "description": "Reagie si un évenement a ete modifier",
+        "action": "checkUpdatedEvent",
+        "params": [
+        ]
+    },
+    {
+        "component": "calendar",
+        "type": "action",
+        "name": "Verfie si un evenement a été supprimer",
+        "description": "Reagie si un évenement a ete supprimer",
+        "action": "checkDeletedEvent",
         "params": [
         ]
     }
