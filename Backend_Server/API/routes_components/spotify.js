@@ -83,7 +83,7 @@ async function callbackSpotify(req, res) {
             },
             data: querystring.stringify({
                 code: code,
-                redirect_uri: redirect_uri || "http://localhost:4242/components/spotify/callback",
+                redirect_uri: redirect_uri || "http://localhost:8080/components/spotify/callback",
                 grant_type: 'authorization_code',
                 client_id: client_id,
                 client_secret: client_secret,
@@ -123,7 +123,7 @@ async function connectionSpotify(req, res) {
     try {
         client_id = req.body.client_id;
         client_secret = req.body.client_secret;
-        redirect_uri = req.body.redirect_uri || "http://localhost:4242/callbackSpotify";
+        redirect_uri = req.body.redirect_uri || "http://localhost:8080/callbackSpotify";
 
         if (!client_id || !client_secret || !redirect_uri)
             return res.status(400).json({ error: 'client_id, client_secret et redirect_uri sont requis' });

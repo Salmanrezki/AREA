@@ -14,7 +14,7 @@ RUN npm install googleapis express open mysql2 jsonwebtoken dotenv cors bcrypt n
 COPY . .
 
 # Exposer le port de l'application
-EXPOSE 4242
+EXPOSE 8080
 
 # Commande pour démarrer l'application
 CMD ["npm", "start"]

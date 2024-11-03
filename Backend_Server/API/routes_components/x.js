@@ -13,7 +13,7 @@ async function connectX(req, res) {
     try {
         const clientId = process.env.X_CLIENT_ID;
         const clientSecret = process.env.X_CLIENT_SECRET;
-        const redirectUri = "http://localhost:4242/callbackX";
+        const redirectUri = "http://localhost:8080/callbackX";
 
         if (!clientId || !clientSecret) {
             return res.status(400).json({ error: 'client_id et client_secret sont requis' });
@@ -59,7 +59,7 @@ async function callbackX(req, res) {
     try {
         const clientId = process.env.X_CLIENT_ID;
         const clientSecret = process.env.X_CLIENT_SECRET;
-        const redirectUri = "http://localhost:4242/callbackX";
+        const redirectUri = "http://localhost:8080/callbackX";
 
         const twitterClient = new TwitterApi({ clientId, clientSecret });
         const { accessToken, refreshToken } = await twitterClient.loginWithOAuth2({
