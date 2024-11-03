@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  backend:
+    container_name: backend_server
+    build:
+      context: ./Backend_Server
+    ports:
+      - '${API_PORT}:${API_PORT}'
+    depends_on:
+      - db
+    environment:
+      - DATABASE_HOST=${DATABASE_HOST}
+      - DATABASE_USER=${DATABASE_USER}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD}
+      - DATABASE_NAME=${DATABASE_NAME}
+      - DATABASE_PORT=${DATABASE_PORT}
+    volumes:
+      - ./Backend_Server/DB/db_backups:/home
+
+  db:
+    image: mysql:5.7
+    hostname: db_area
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+    ports:
+      - '3307:3306'
+    volumes:
+      - ./Backend_Server/DB/dump.sql:/docker-entrypoint-initdb.d/dump.sql
+      - db_data:/var/lib/mysql
+
+  frontend:
+    container_name: frontend_server
+    build:
+      context: ./area-front
+    ports:
+      - '5173:5173'
+
+volumes:
+  db_data:
