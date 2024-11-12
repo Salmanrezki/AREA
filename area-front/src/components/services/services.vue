@@ -6,15 +6,12 @@
         <h1>Services</h1>
         <div class="modules-menu">
           <div v-for="(moduleData, moduleName) in modules_data_dict" :key="moduleName">
-            <v-btn class="module-btn">
-              <v-icon class="down">mdi-chevron-down</v-icon>
+            <v-btn class="module-btn"@click.stop="openSettings(moduleName)" style="cursor: pointer;">
               <v-icon class="menu-status" :color="moduleData.status === 'connected' ? 'green' : '#a11'">
                 mdi-circle
               </v-icon>
               {{ moduleName }}
-              <!-- <v-img :src="moduleImageMap[moduleName]" />
-              <v-img :src="moduleImageMap.gmail" /> -->
-              <v-icon small class="Setting" @click.stop="openSettings(moduleName)" style="cursor: pointer;">
+              <v-icon small class="Setting">@click.stop="openSettings(moduleName)" style="cursor: pointer;">
                 mdi-cog
               </v-icon>
             </v-btn>
