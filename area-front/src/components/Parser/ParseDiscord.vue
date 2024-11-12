@@ -31,20 +31,20 @@
         async sendDataToServer() {
             console.log('Sending data to server:', this.discordData);
             try {
+                const data_sent = {
+                    webhooks :this.discordData,
+                };
                 const token = sessionStorage.getItem('authToken');
                 const url = this.serverUrl + '/components/discord/connect';
-                const response = await axios.post(url, { data: this.discordData }, {
+                const response = await axios.post(url, data_sent, {
                     headers: {
                         Authorization: `Bearer ${token}`,
                         'Content-Type': 'application/json',
                     },
                 });
-                // console.log('Sending data to server:', data);
                 console.log('Response of the server:', response.data);
-                console.log('The url of the server:', response.data.authUrl);
-                if (response.data.authUrl) {
-                    window.location.href = response.data.authUrl;
-                }
+                this.showPopupMessage('Data sent to the server successfully.');
+                location.reload();
             } catch (error) {
                 console.error("Error sending data to server:", error);
                 this.showPopupMessage('Failed to send data to the server.');
