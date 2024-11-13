@@ -152,9 +152,10 @@ export default {
         console.error('Erreur lors de la déconnexion de Discord:', error);
       }
     },
-    async disconnectDiscord() {
+
+    async disconnectCalendar() {
       const token = sessionStorage.getItem('authToken');
-      const url = this.serverUrl + '/components/discord/disconnect';
+      const url = this.serverUrl + '/components/calendar/disconnect';
 
       try {
         await axios.get(url, {
@@ -162,14 +163,31 @@ export default {
             Authorization: `Bearer ${token}`,
           },
         });
-        this.modules_data_dict['discord'].status = 'disconnected';
-        console.log('Discord déconnecté avec succès');
+        this.modules_data_dict['calendar'].status = 'disconnected';
+        console.log('Calendar déconnecté avec succès');
         await this.updateData();
       } catch (error) {
-        console.error('Erreur lors de la déconnexion de Discord:', error);
+        console.error('Erreur lors de la déconnexion de Calendar:', error);
       }
     },
+    
+    async disconnectSpotify() {
+      const token = sessionStorage.getItem('authToken');
+      const url = this.serverUrl + '/components/spotify/disconnect';
 
+      try {
+        await axios.get(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        this.modules_data_dict['spotify'].status = 'disconnected';
+        console.log('Spotify déconnecté avec succès');
+        await this.updateData();
+      } catch (error) {
+        console.error('Erreur lors de la déconnexion de Spotify:', error);
+      }
+    },
     async getComponents() {
       try {
         const token = sessionStorage.getItem('authToken');
